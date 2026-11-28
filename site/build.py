@@ -8978,6 +8978,190 @@ def _install_v019_i18n() -> None:
         for _lang, _text in _names.items():
             I18N.setdefault(_lang, {})[_key] = _text
 
+
+# ── R1（v1.2.10，用户 2026-11-26 走查）：结果页三层「你查的是 / 想查哪里 / 当地记录」──────
+# 与 V019_I18N / MARKET_EXTRA_I18N 同一条路：构建期注入 11 语，不改 684 条全键表
+# （全键表 + zh-Hant 派生链一动，历史「684 键」口径就漂）。**必须在 _install_nb_ms() 之后**
+# 调用，否则 nb/ms 已按旧 en 键集建表、新键会缺。
+R1_I18N: dict[str, dict[str, str]] = {
+    "r1.card_title": {
+        "en": "You searched",
+        "es": "Has buscado",
+        "zh": "你查的是",
+        "zh-Hant": "你查的是",
+        "fr": "Vous avez cherché",
+        "ko": "검색한 약",
+        "ja": "探した薬",
+        "cs": "Hledáte",
+        "lv": "Jūs meklējāt",
+        "nb": "Du søkte på",
+        "ms": "Anda mencari",
+    },
+    "r1.spec_label": {
+        "en": "Pick the form / strength on your pack",
+        "es": "Elige la forma / concentración de tu caja",
+        "zh": "选你手里那条（剂型 / 规格）",
+        "zh-Hant": "選你手上那條（劑型 / 規格）",
+        "fr": "Choisissez la forme / le dosage de votre boîte",
+        "ko": "가지고 계신 제품의 제형 / 함량을 선택하세요",
+        "ja": "お手元の製品の剤形・含量を選んでください",
+        "cs": "Vyberte formu / sílu z vaší krabičky",
+        "lv": "Izvēlieties formu / stiprumu no sava iepakojuma",
+        "nb": "Velg formen / styrken på pakken din",
+        "ms": "Pilih bentuk / kekuatan pada kotak anda",
+    },
+    "r1.where_title": {
+        "en": "Look up where?",
+        "es": "¿Dónde quieres buscarlo?",
+        "zh": "想查哪里",
+        "zh-Hant": "想查哪裡",
+        "fr": "Chercher où ?",
+        "ko": "어디에서 찾을까요?",
+        "ja": "どこで調べますか？",
+        "cs": "Kde hledat?",
+        "lv": "Kur meklēt?",
+        "nb": "Hvor vil du lete?",
+        "ms": "Cari di mana?",
+    },
+    "r1.where_ph": {
+        "en": "Search a country or region",
+        "es": "Buscar un país o región",
+        "zh": "搜索国家或地区",
+        "zh-Hant": "搜尋國家或地區",
+        "fr": "Rechercher un pays ou une région",
+        "ko": "국가 또는 지역 검색",
+        "ja": "国・地域を検索",
+        "cs": "Hledat zemi nebo oblast",
+        "lv": "Meklēt valsti vai reģionu",
+        "nb": "Søk etter land eller region",
+        "ms": "Cari negara atau wilayah",
+    },
+    "r1.more_filters": {
+        "en": "More filters",
+        "es": "Más filtros",
+        "zh": "更多筛选",
+        "zh-Hant": "更多篩選",
+        "fr": "Plus de filtres",
+        "ko": "추가 필터",
+        "ja": "その他の絞り込み",
+        "cs": "Další filtry",
+        "lv": "Vairāk filtru",
+        "nb": "Flere filtre",
+        "ms": "Penapis lain",
+    },
+    "r1.records_title": {
+        "en": "Records in {market}",
+        "es": "Registros en {market}",
+        "zh": "{market}的相关记录",
+        "zh-Hant": "{market}的相關紀錄",
+        "fr": "Enregistrements en {market}",
+        "ko": "{market} 관련 기록",
+        "ja": "{market}の関連記録",
+        "cs": "Záznamy v {market}",
+        "lv": "Ieraksti {market}",
+        "nb": "Poster i {market}",
+        "ms": "Rekod di {market}",
+    },
+    "r1.group_same": {
+        "en": "Same active ingredients",
+        "es": "Mismos principios activos",
+        "zh": "全部活性成分一致",
+        "zh-Hant": "全部活性成分一致",
+        "fr": "Mêmes principes actifs",
+        "ko": "모든 활성 성분이 같음",
+        "ja": "有効成分がすべて一致",
+        "cs": "Stejné účinné látky",
+        "lv": "Tādas pašas aktīvās vielas",
+        "nb": "Samme virkestoffer",
+        "ms": "Bahan aktif yang sama",
+    },
+    "r1.group_extra": {
+        "en": "Combinations with extra ingredients",
+        "es": "Combinaciones con ingredientes adicionales",
+        "zh": "含额外成分的复方",
+        "zh-Hant": "含額外成分的複方",
+        "fr": "Associations avec des ingrédients supplémentaires",
+        "ko": "추가 성분이 있는 복합제",
+        "ja": "追加の成分を含む配合剤",
+        "cs": "Kombinace s dalšími složkami",
+        "lv": "Kombinācijas ar papildu sastāvdaļām",
+        "nb": "Kombinasjoner med ekstra innholdsstoffer",
+        "ms": "Gabungan dengan bahan tambahan",
+    },
+    "r1.group_extra_note": {
+        "en": "These records contain the same ingredients plus extras — not the same composition.",
+        "es": "Estos registros contienen los mismos principios activos y además otros: no es la misma composición.",
+        "zh": "这些记录在你查的成分之外还含别的成分——不是同一配方。",
+        "zh-Hant": "這些紀錄在你查的成分之外還含別的成分——不是同一配方。",
+        "fr": "Ces enregistrements contiennent les mêmes principes actifs, plus d'autres : ce n'est pas la même composition.",
+        "ko": "이 기록은 같은 성분에 다른 성분이 더해진 것으로, 같은 조성은 아닙니다.",
+        "ja": "同じ成分に別の成分が加わった記録で、同じ組成ではありません。",
+        "cs": "Tyto záznamy obsahují stejné látky a navíc další — nejde o stejné složení.",
+        "lv": "Šajos ierakstos ir tās pašas vielas un papildu vielas — tas nav vienāds sastāvs.",
+        "nb": "Disse postene har de samme virkestoffene pluss flere — ikke samme sammensetning.",
+        "ms": "Rekod ini mengandungi bahan yang sama serta bahan tambahan — bukan komposisi yang sama.",
+    },
+    "r1.extra_label": {
+        "en": "also contains",
+        "es": "además contiene",
+        "zh": "多了",
+        "zh-Hant": "多了",
+        "fr": "contient aussi",
+        "ko": "추가 성분",
+        "ja": "追加成分",
+        "cs": "navíc obsahuje",
+        "lv": "papildus satur",
+        "nb": "inneholder også",
+        "ms": "juga mengandungi",
+    },
+    "r1.manufacturer": {
+        "en": "Manufacturer",
+        "es": "Fabricante",
+        "zh": "厂商",
+        "zh-Hant": "廠商",
+        "fr": "Fabricant",
+        "ko": "제조사",
+        "ja": "製造販売元",
+        "cs": "Výrobce",
+        "lv": "Ražotājs",
+        "nb": "Produsent",
+        "ms": "Pengeluar",
+    },
+    "r1.loading": {
+        "en": "Looking up records in {market}…",
+        "es": "Buscando registros en {market}…",
+        "zh": "正在查找{market}的记录…",
+        "zh-Hant": "正在查找{market}的紀錄…",
+        "fr": "Recherche des enregistrements en {market}…",
+        "ko": "{market} 기록을 찾는 중…",
+        "ja": "{market}の記録を検索中…",
+        "cs": "Hledám záznamy v {market}…",
+        "lv": "Meklēju ierakstus {market}…",
+        "nb": "Ser opp poster i {market}…",
+        "ms": "Mencari rekod di {market}…",
+    },
+    "r1.pick_candidate": {
+        "en": "Which one is yours?",
+        "es": "¿Cuál es la tuya?",
+        "zh": "哪条是你的？",
+        "zh-Hant": "哪條是你的？",
+        "fr": "Lequel est le vôtre ?",
+        "ko": "어느 것이 당신 것인가요?",
+        "ja": "どれがお手元の製品ですか？",
+        "cs": "Který je váš?",
+        "lv": "Kurš ir jūsējais?",
+        "nb": "Hvilken er din?",
+        "ms": "Yang mana milik anda?",
+    },
+}
+
+
+def _install_r1_i18n() -> None:
+    """R1（v1.2.10）：结果页三层文案注入 11 语（必须在 _install_nb_ms 之后调用）。"""
+    for _key, _names in R1_I18N.items():
+        for _lang, _text in _names.items():
+            I18N.setdefault(_lang, {})[_key] = _text
+
 def _install_market_extra_i18n() -> None:
     """v0.18.0：把 MARKET_EXTRA_I18N 注入 9 份 I18N（必须在 zh-Hant 安装之后调用）。"""
     for key, names in MARKET_EXTRA_I18N.items():
@@ -10384,8 +10568,8 @@ table.res.rows tr.br.picked:hover{background:var(--accent-weak)}
   #reswrap{overflow-x:visible}
   table.res.rows .pickbtn,table.res.rows .detbtn{border:0;background:none;padding:0 10px 0 0;
    text-decoration:underline;color:var(--accent);min-height:24px}
-  /* 结果页 390：身份卡与首条结果重复（同一候选），收掉它，把首屏让给结果卡（A5：390 items ≥3） */
-  html.has-q #identity{display:none}
+  /* R1（v1.2.10）：390 也保留身份卡 —— 用户走查要求「结果区最上先说你查的是哪条」，
+     卡已收紧成一行标题 + 一行成分（.has-q .idcard 规则），不再与首条结果重复全部字段。 */
   html.has-q .searchwrap .t11row{margin-top:2px}
   html.has-q .searchwrap{padding:2px 0}
   html.has-q .searchwrap #meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
@@ -10398,6 +10582,8 @@ table.res.rows tr.br.picked:hover{background:var(--accent-weak)}
   html.has-q .searchwrap #meta{display:none}
   /* 搜索后示例行不再需要（它只在「还没输入」时有用），手机首屏让给结果卡 */
   html.has-q .tryrow{display:none}
+html.has-q .u2bar{display:none}   /* R1：国家选择只留「想查哪里」下拉 + 当地记录 */
+html.has-q .forkbox{display:none}   /* R1：「哪条配方」已收进身份卡候选 chips */
   table.res.rows td{line-height:1.4}
   .res-more{margin:6px 0 0}
 }
@@ -10554,6 +10740,76 @@ table.res.rows .rowform{display:block;color:var(--muted);font-size:14px}
  background-size:400% 100%;animation:skfade 1.2s ease-in-out infinite}
 @keyframes skfade{0%{background-position:100% 50%}100%{background-position:0 50%}}
 @media (prefers-reduced-motion:reduce){.res-skeleton .sk-row{animation:none}}
+/* ── R1（v1.2.10，用户 2026-11-26 走查）：结果页三层 = 你查的是 / 想查哪里 / 当地记录 ──
+   只加结构样式：每块都用「边框 + 空白」分层，不做第二层底色（deploy/ui_surface_check 的
+   「嵌套表面 == 容器填充色」规则不触发）；390 上把三层压紧，身份卡与选择器各占一行。 */
+.r1card{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;
+ background:#fff;padding:10px 12px;margin:8px 0 6px;font-size:16px}
+.r1card .r1title{margin:0;font-size:var(--fs-md);line-height:1.3;color:var(--muted)}
+.r1card .r1title b{color:var(--fg);font-size:var(--fs-md);font-weight:700}
+.r1card .r1title .r1mk{color:var(--fg);font-weight:600;white-space:nowrap}
+.r1card .r1sub{display:flex;flex-wrap:wrap;gap:2px 10px;margin:2px 0 0;font-size:14px;color:var(--muted)}
+.r1card .r1sub b{color:var(--fg);font-weight:600}
+.r1card .r1label{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.r1card .idmore>summary{min-height:24px;font-size:13px}
+.r1spec{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0;padding:0;list-style:none}
+.r1spec button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;
+ padding:2px 10px;font-size:13px;font-family:inherit;cursor:pointer;min-height:28px}
+.r1spec button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-weak)}
+.r1where{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0 4px}
+.r1where>label{font-size:15px;font-weight:600;color:var(--fg);margin:0;flex:0 0 auto}
+.r1combo{position:relative;flex:1 1 220px;max-width:420px;min-width:0}
+.r1combo input{width:100%;min-height:38px;padding:6px 30px 6px 10px;border:1px solid var(--line);
+ border-radius:12px;font-size:16px;font-family:inherit;color:var(--fg);background:#fff}
+.r1combo input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.r1combo .r1caret{position:absolute;right:11px;top:50%;transform:translateY(-50%);
+ color:var(--muted);pointer-events:none;font-size:13px}
+.r1combo .r1list{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);max-height:300px;
+ overflow:auto;margin:0;padding:4px;list-style:none;background:#fff;border:1px solid var(--line);
+ border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.r1combo .r1list li{padding:9px 10px;border-radius:8px;cursor:pointer;font-size:15px;color:var(--fg)}
+.r1combo .r1list li[aria-selected="true"]{background:var(--accent-weak);color:var(--accent)}
+.r1grp{margin:10px 0 0}
+.r1head{margin:6px 0 0;font-size:var(--fs-md);line-height:1.3;color:var(--fg)}
+.r1grp>h2{margin:0 0 2px;font-size:var(--fs-md);line-height:1.3}
+.r1grp>h2 .r1cnt{color:var(--muted);font-weight:400;font-size:14px}
+.r1grp>.r1note{margin:0 0 2px;font-size:14px;color:var(--muted)}
+.r1list2{margin:0;padding:0;list-style:none}
+.r1row{padding:6px 0;border-top:1px solid var(--line-soft)}
+.r1list2>.r1row:first-child{border-top:0}
+.r1row .r1name{font-size:16px;font-weight:700;line-height:1.25;color:var(--fg);overflow-wrap:anywhere}
+.r1row .r1name a{color:var(--fg);text-decoration:none}
+.r1row .r1name a:hover{text-decoration:underline}
+.r1row .r1name .tag{margin-left:6px;vertical-align:1px}
+.r1row .r1ing{margin:0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.r1row .r1mk{margin:0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.r1row .r1mk a{color:var(--muted)}
+.r1row .r1plus{display:inline-block;margin-left:6px;color:var(--warn);font-size:13px}
+.r1loading{margin:12px 0 0}
+@media (max-width:767px){
+  .r1card{padding:8px 10px;margin:6px 0 4px}
+  .r1card .r1title{font-size:16px}
+  .r1card .r1title b{font-size:16px}
+  .r1where>label{font-size:15px}
+  .r1combo{flex:1 1 60%;max-width:none}
+  .r1row{padding:5px 0}
+  .r1row .r1name{font-size:16px}
+}
+/* R1（v1.2.10）：390 首屏 —— 卡内标题单行省略、工具条与间距收紧，让第 5 条结果也在首屏。
+   只在结果态生效；宽屏不受影响（卡与工具条保持原字号与可读性）。 */
+@media (max-width:767px){
+  .r1card .r1title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .r1card .r1title b,.r1card .r1title .r1mk{white-space:nowrap}
+  html.has-q #identity{margin:0}
+  .r1where{margin:4px 0 2px}
+  html.has-q .restools{margin:4px 0 0;gap:8px}
+  html.has-q .restools .linkbtn{min-height:22px;font-size:13px;padding:0 6px 0 0}
+  .r1row .r1mk{line-height:1.2}
+}
+/* R1：厂商不再混进「商品名」列 —— 结果表名称格里另起一行小字（旧表与新列表同一口径）。 */
+.rowmk{display:block;margin-top:1px;font-size:13px;font-weight:400;color:var(--muted);
+ line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowmk a{color:var(--muted)}
 @media (max-width:767px){
   /* v0.10.2 M-4：sticky 区从「只有输入框」扩到「输入框 + 命中数 + 国家/地区」。
      手机滚到第 3 屏后仍能看到「共多少条」并直接换国家（原来要一路滚回顶部）。 */
@@ -12305,8 +12561,12 @@ function flatRowHTML(e, T){
   // 手机（<768px）卡片式只放 1 个 + 「+N」（单元格允许换行，见 CSS）。
   const mkBudget = window.innerWidth >= 768 ? 27 : 0;
   const mkMax = window.innerWidth >= 768 ? 2 : 1;
+  // R1（v1.2.10）：商品名列只放药名；厂商行另起小字（修「厂商名混进 Product name 列」）。
+  const r1Name = r1NameOnlyHTML(e, T);
+  const r1Mk = e.m
+    ? `<span class="rowmk">${esc(T('r1.manufacturer'))} · ${makerLinkHTML(e.m, T)}</span>` : '';
   return `<tr class="br${isPicked ? ' picked' : ''}" data-k="${esc(e.k)}">
-    <td class="c-brand" data-label="${esc(T('res.col_product'))}">${brandHTML(e, false)}${badge}${combo}${exp}${relTag}${isPicked ? ' <span class="tag picked-tag">' + esc(T('res.picked')) + '</span>' : ''}</td>
+    <td class="c-brand" data-label="${esc(T('res.col_product'))}">${r1Name}${r1Mk}${badge}${combo}${exp}${relTag}${isPicked ? ' <span class="tag picked-tag">' + esc(T('res.picked')) + '</span>' : ''}</td>
     <td class="c-ing" data-label="${esc(T('col.ing'))}">${esc(ingredientLabel(e)) || '—'}</td>
     <td class="c-dose" data-label="${esc(T('res.col_spec'))}">${doseCell}</td>
     <td class="c-market" data-label="${esc(T('res.col_market'))}">${marketTags(e.c, mkMax, mkBudget) || '—'}</td>
@@ -13524,8 +13784,346 @@ function g3PreferBase(hits){
   });
 }
 
+// ── R1（v1.2.10，用户 2026-11-26 走查）：结果页三层固定顺序 ─────────────────────
+//   ① 你查的是 `原名 · 市场`（多规格在此选剂型 / 规格；多配方在此问「哪条是你的」）
+//   ② 想查哪里 [中国大陆 ▾]（可搜索下拉，替掉一排 US / GB / CN 按钮）
+//   ③ {目标市场}的相关记录：第一眼本地药名，次行成分 / 规格 / 剂型，厂商次要；
+//      全部活性成分一致的一组在前，含额外成分的复方另起一组并标出多了哪些成分。
+// 数据来源不变（core 索引 IDX），只用成分 id（vs/v）做集合比较 —— 跨市场同一成分的名字
+// 语言不同，按名字比会漏。没有成分的条目（名称层）不进列表（避免「同名不同药」被当成对应）。
+var R1_Q = '';
+var R1_SPEC = 0;
+var R1_PICK = '';
+function r1SidSet(e){
+  return ((e && e.vs && e.vs.length) ? e.vs : [e && e.v]).filter(Boolean);
+}
+function r1SetKey(e){ return r1SidSet(e).slice().sort().join('|'); }
+function r1MarketCode(){
+  var s = document.getElementById('country');
+  return s ? (s.value || '') : '';
+}
+function r1SourceMarket(e){
+  var s = document.getElementById('src');
+  var src = s ? (s.value || '') : '';
+  var cs = (e && e.c) || [];
+  if(src && cs.indexOf(src) >= 0) return src;
+  return cs[0] || '';
+}
+function r1QueryName(){ return parseQuery(box.value.trim()).name || box.value.trim(); }
+function r1Anchor(cands){
+  // 候选条目（[score, tier, entry]）里挑「你查的是」那一条：显式选择 > 已选候选 > 精确同名 > 第一条有成分的。
+  if(!cands || !cands.length) return null;
+  function entryOf(x){ return (x && x.length === 3) ? x[2] : x; }
+  if(R1_PICK){
+    for(var i=0;i<cands.length;i++){ var e0 = entryOf(cands[i]); if(e0 && e0.k === R1_PICK && e0.d) return e0; }
+  }
+  var t11 = (window.T11 && T11.entry) ? T11.entry() : null;
+  if(t11 && t11.d){
+    for(var j=0;j<cands.length;j++){ var e1 = entryOf(cands[j]); if(e1 && e1.k === t11.k) return e1; }
+  }
+  var qn = norm(r1QueryName());
+  for(var k=0;k<cands.length;k++){
+    var e2 = entryOf(cands[k]) || {};
+    if(e2.d && norm(e2.d) === qn && (e2.x || e2.d)) return e2;
+  }
+  for(var m=0;m<cands.length;m++){
+    var e3 = entryOf(cands[m]) || {};
+    if(e3.x || e3.d) return e3;
+  }
+  return null;
+}
+function r1SpecPairs(e){
+  var sp = specPairsOf(e, 12);
+  if(sp.hasFs) return sp.pairs;
+  var specs = (e && e.s) ? e.s.slice(0, 12) : [];
+  var f = formLabelOf(e);
+  if(!specs.length && !f) return [];
+  return [{form: f, specs: specs}];
+}
+function r1SpecLabel(g, T){
+  var val = ((g.form ? g.form + ' ' : '') + ((g.specs || []).join(' / '))).trim();
+  return val || T('res.spec_unconfirmed');
+}
+function r1CardHTML(anchor, cands, T){
+  if(!anchor) return '';
+  var src = r1SourceMarket(anchor);
+  var name = anchor.d || anchor.x || anchor.k || r1QueryName();
+  var pairs = r1SpecPairs(anchor);
+  var multiSpec = pairs.length > 1;
+  var specIdx = (R1_SPEC >= 0 && R1_SPEC < pairs.length) ? R1_SPEC : 0;
+  var cur = pairs[specIdx] || null;
+  // 同一查询名在源市场对应多个配方（不同成分集合）→ 在卡里先问「哪条是你的」，不另起一屏。
+  var cand = [], seenK = {}, seenSet = {};
+  for(var i=0;i<cands.length;i++){
+    var x = cands[i], e = (x && x.length === 3) ? x[2] : x;
+    if(!e || !e.k || !e.x || seenK[e.k]) continue;
+    seenK[e.k] = 1;
+    cand.push(e);
+    seenSet[r1SetKey(e)] = 1;
+  }
+  var multiCand = Object.keys(seenSet).length > 1;
+  var specHTML = '';
+  if(multiSpec){
+    specHTML = '<p class="sub r1label">' + esc(T('r1.spec_label')) + '</p>'
+      + '<ul class="r1spec" role="group" aria-label="' + esc(T('r1.spec_label')) + '">'
+      + pairs.map(function(g, gi){
+          return '<li><button type="button" data-r1spec="' + gi + '" aria-pressed="'
+            + (gi === specIdx ? 'true' : 'false') + '">' + esc(r1SpecLabel(g, T)) + '</button></li>';
+        }).join('') + '</ul>';
+  }
+  var candHTML = '';
+  // 只有选了目标市场才问「哪条是你的」：没选目标国时下面本来就是全市场清单，
+  // 再问一遍只会把首屏推下去（用户 2026-11-26 走查：先把三层顺序摆出来）。
+  if(multiCand && r1MarketCode()){
+    candHTML = '<p class="sub r1label">' + esc(T('r1.pick_candidate')) + '</p>'
+      + '<ul class="r1spec" role="group" aria-label="' + esc(T('r1.pick_candidate')) + '">'
+      + cand.slice(0, 4).map(function(ce){
+          return '<li><button type="button" data-r1pick="' + esc(ce.k) + '" aria-pressed="'
+            + (ce.k === anchor.k ? 'true' : 'false') + '">' + esc(ce.d || ce.k) + '</button></li>';
+        }).join('') + '</ul>';
+  }
+  var chosen = (multiSpec && cur) ? ' · <b>' + esc(r1SpecLabel(cur, T)) + '</b>' : '';
+  // 有规格选择时，副行由「选项 chip」承担，不再重复写「多剂型」；单规格才在这里写剂型。
+  var subForm = multiSpec ? '' : (formLabelOf(anchor) || T('res.spec_unconfirmed'));
+  var drugHref = anchor.cu ? (BASE + anchor.cu)
+    : (anchor.v ? (BASE + 'drug/' + encodeURIComponent(anchor.v) + '.html') : '');
+  var more = '<details class="idmore"><summary>' + esc(T('res.more_detail')) + '</summary>'
+    + '<div class="idbody"><p class="idfields"><span>' + esc(T('col.ing')) + ' <b>'
+    + esc(ingredientLabel(anchor)) + '</b></span>'
+    + (((anchor.c || []).length) ? '<span>' + marketTags(anchor.c, 4) + '</span>' : '')
+    + '</p><div class="idwarn">' + esc(T('res.not_interchangeable')) + ' · '
+    + esc(T('res.identity_note')) + '</div><div class="idacts">'
+    + (drugHref ? '<a class="primary" href="' + drugHref + '">' + esc(T('res.action_drug')) + '</a>' : '')
+    + '<a href="' + esc(reportURL(box.value.trim())) + '" target="_blank" rel="noopener">'
+    + esc(T('report.cta')) + '</a></div></div></details>';
+  return '<section class="r1card" aria-label="' + esc(T('r1.card_title')) + '">'
+    + '<p class="r1title">' + esc(T('r1.card_title')) + ' <b>' + esc(name) + '</b>'
+    + (src ? '<span class="r1mk"> · ' + esc(mktName(src)) + ' · ' + esc(src) + '</span>' : '')
+    + '</p><p class="sub r1sub"><span>' + esc(ingredientLabel(anchor))
+    + (subForm ? ' · ' + esc(subForm) : '') + chosen + '</span></p>'
+    + specHTML + candHTML + more + '</section>';
+}
+function r1WhereHTML(T){
+  var c = r1MarketCode();
+  var cur = c ? (mktName(c) + ' · ' + c) : T('home.all');
+  return '<div class="r1where"><label for="r1mk">' + esc(T('r1.where_title')) + '</label>'
+    + '<div class="r1combo"><input id="r1mk" type="text" role="combobox" autocomplete="off"'
+    + ' spellcheck="false" aria-expanded="false" aria-controls="r1mklist" aria-autocomplete="list"'
+    + ' value="' + esc(cur) + '" data-code="' + esc(c) + '" placeholder="' + esc(T('r1.where_ph')) + '">'
+    + '<span class="r1caret" aria-hidden="true">▾</span>'
+    + '<ul class="r1list" id="r1mklist" role="listbox" hidden></ul></div>'
+    + '<button type="button" class="linkbtn" data-morefilters="1">'
+    + esc(T('r1.more_filters')) + '</button></div>';
+}
+function r1MkOptions(){
+  var sel = document.getElementById('country'), out = [];
+  var T = window.T || function(k){ return k; };
+  if(!sel) return out;
+  for(var i=0;i<sel.options.length;i++){
+    var o = sel.options[i], code = o.value || '';
+    out.push({code: code,
+              label: code ? (mktName(code) + ' · ' + code) : T('home.all'),
+              text: String(o.textContent || '')});
+  }
+  return out;
+}
+function r1MkRender(filter){
+  var list = document.getElementById('r1mklist'), inp = document.getElementById('r1mk');
+  if(!list || !inp) return;
+  var f = String(filter || '').toLowerCase().trim();
+  var opts = r1MkOptions().filter(function(o){
+    return !f || (o.label + ' ' + o.code + ' ' + o.text).toLowerCase().indexOf(f) >= 0;
+  }).slice(0, 40);
+  var cur = inp.getAttribute('data-code') || '';
+  list.innerHTML = opts.map(function(o){
+    return '<li role="option" data-mk="' + esc(o.code) + '" aria-selected="'
+      + (o.code === cur ? 'true' : 'false') + '">' + esc(o.label) + '</li>';
+  }).join('') || '<li class="sub">—</li>';
+  list.hidden = false;
+  inp.setAttribute('aria-expanded', 'true');
+}
+function r1MkClose(){
+  var list = document.getElementById('r1mklist'), inp = document.getElementById('r1mk');
+  if(list) list.hidden = true;
+  if(inp) inp.setAttribute('aria-expanded', 'false');
+}
+function r1MkApply(code){
+  var sel = document.getElementById('country');
+  r1MkClose();
+  if(!sel) return;
+  sel.value = code || '';
+  sel.dispatchEvent(new Event('change', {bubbles: true}));
+}
+function r1ExtraNames(e, anchorSet, nameById){
+  var ids = r1SidSet(e), out = [];
+  ids.forEach(function(id){
+    if(anchorSet.indexOf(id) >= 0) return;
+    var nm = nameById[id] || id;
+    if(out.indexOf(nm) < 0) out.push(nm);
+  });
+  return out;
+}
+function r1NameOnlyHTML(e, T){
+  // R1（v1.2.10）：商品名列只放药名 —— 无商品名的条目放本语言成分名 +「无商品名」，
+  // 厂商改到下一行小字（.rowmk），不再出现「厂家：X」冒充产品名（用户 2026-11-26 走查）。
+  if(e && e.t === 1){
+    var d = (e.d != null) ? String(e.d) : '';
+    var title = (e.d != null) ? e.d : '';
+    if(e.u) return '<a data-brand="1" title="' + esc(title) + '" href="' + BASE + 'name/' + esc(e.u) + '">' + esc(d) + '</a>';
+    return '<span data-brand="1" title="' + esc(title) + '" class="brand-plain">' + esc(d) + '</span>';
+  }
+  return '<span data-brand="0" class="brand-none">' + esc(ingredientLabel(e)) + '</span>'
+    + ' <span class="st-text">' + esc(T('brand.none')) + '</span>';
+}
+function r1RowHTML(e, T, extras){
+  var isTrade = e.t === 1;
+  var nm = isTrade ? (e.d || e.k) : (ingredientLabel(e) || e.d || e.k);
+  var name = (isTrade && e.u) ? ('<a href="' + BASE + 'name/' + esc(e.u) + '">' + esc(nm) + '</a>') : esc(nm);
+  var flags = '';
+  if(!isTrade) flags += ' <span class="st-text">' + esc(T('brand.none')) + '</span>';
+  if(String(e.x || '').indexOf(' + ') >= 0) flags += ' <span class="tag combo">' + esc(T('badge.combo')) + '</span>';
+  if(e.eo) flags += ' <span class="badge export">' + esc(T('badge.export_only')) + '</span>';
+  var sp = specPairsOf(e, 3), bits = [];
+  if(sp.hasFs){
+    sp.pairs.forEach(function(g){ bits.push(((g.form ? g.form + ' ' : '') + (g.specs || []).join(' / ')).trim()); });
+    if(sp.restGroups) bits.push('+' + sp.restGroups + ' ' + T('matrix.multi_form'));
+  } else {
+    var ds = (e.s || []).slice().sort(function(a, b){ return doseNum(a) - doseNum(b); });
+    if(ds.length) bits.push(ds.join(' / '));
+    var f = formLabelOf(e);
+    if(f) bits.push(f);
+  }
+  var sub = [ingredientLabel(e), bits.filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
+  var extra = (extras && extras.length)
+    ? ' <span class="r1plus">' + esc(T('r1.extra_label')) + ' ' + esc(extras.join(' / ')) + '</span>' : '';
+  var mk = e.m ? ('<p class="sub r1mk">' + esc(T('r1.manufacturer')) + ' · '
+    + makerLinkHTML(e.m, T) + '</p>') : '';
+  return '<li class="r1row"><div class="r1name">' + name + flags + '</div>'
+    + '<p class="sub r1ing">' + esc(sub) + extra + '</p>' + mk + '</li>';
+}
+function r1RecordsHTML(anchor, target, T){
+  var aset = r1SidSet(anchor).slice().sort();
+  if(!aset.length) return '';
+  var nameById = {}, seen = {}, same = [], extra = [], part = [];
+  for(var i = 0; i < IDX.length; i++){
+    var e = IDX[i];
+    if(!e) continue;
+    // 成分 id → 本语言可读名（额外成分标注用；同名只取第一次遇到的写法）
+    var eids = r1SidSet(e);
+    if(eids.length && !e.vs && eids[0] && !nameById[eids[0]]){
+      nameById[eids[0]] = ingredientLabel(e) || e.x || e.d || eids[0];
+    }
+    if(!e.c || e.c.indexOf(target) < 0) continue;
+    if(!eids.length) continue;
+    var inter = eids.filter(function(x){ return aset.indexOf(x) >= 0; });
+    if(!inter.length) continue;
+    var key = (e.d || e.k || '') + '|' + ((e.s || []).join(',')) + '|' + r1SetKey(e);
+    if(seen[key]) continue;
+    seen[key] = 1;
+    if(eids.length === aset.length) same.push(e);
+    else if(aset.every(function(x){ return eids.indexOf(x) >= 0; })) extra.push(e);
+    else part.push(e);
+  }
+  function byCount(a, b){
+    return (b.n || 0) - (a.n || 0) || String(a.d || '').localeCompare(String(b.d || ''));
+  }
+  same.sort(byCount); extra.sort(byCount); part.sort(byCount);
+  var LIMIT = 30;
+  function group(title, note, rows, withExtra){
+    if(!rows.length) return '';
+    var body = rows.slice(0, LIMIT).map(function(e){
+      return r1RowHTML(e, T, withExtra ? r1ExtraNames(e, aset, nameById) : null);
+    }).join('');
+    var more = rows.length > LIMIT
+      ? '<p class="r1note">' + esc(T('atc.more').replace('{n}', String(rows.length - LIMIT))) + '</p>' : '';
+    return '<section class="r1grp"><h2>' + esc(title) + ' <span class="r1cnt">'
+      + rows.length + ' ' + esc(T('res.records_noun')) + '</span></h2>'
+      + (note ? '<p class="r1note">' + esc(note) + '</p>' : '')
+      + '<ul class="r1list2">' + body + '</ul>' + more + '</section>';
+  }
+  if(!same.length && !extra.length && !part.length) return '';
+  return '<h2 class="r1head">'
+    + esc(T('r1.records_title').replace('{market}', mktName(target))) + '</h2>'
+    + group(T('r1.group_same'), '', same, false)
+    + group(T('r1.group_extra'), T('r1.group_extra_note'), extra, true)
+    + group(T('same.related'), T('same.related_note'), part, false);
+}
+function r1LoadingHTML(q, c, T){
+  // 加载期：原药卡（用查询名占位）不动，结果区原位说「正在查找{市场}的记录」——
+  // 同一位置始终对同一地区，不会先出骨架再换成另一国的列表。
+  var name = parseQuery(String(q || '')).name || String(q || '');
+  return '<section class="r1card" aria-label="' + esc(T('r1.card_title')) + '">'
+    + '<p class="r1title">' + esc(T('r1.card_title')) + ' <b>' + esc(name) + '</b>'
+    + (c ? '<span class="r1mk"> · ' + esc(mktName(c)) + ' · ' + esc(c) + '</span>' : '')
+    + '</p></section>';
+}
+document.addEventListener('input', function(ev){
+  if(ev.target && ev.target.id === 'r1mk') r1MkRender(ev.target.value);
+});
+document.addEventListener('focusin', function(ev){
+  if(ev.target && ev.target.id === 'r1mk') r1MkRender('');
+});
+document.addEventListener('keydown', function(ev){
+  var inp = ev.target;
+  if(!inp || inp.id !== 'r1mk') return;
+  var list = document.getElementById('r1mklist');
+  if(!list) return;
+  var items = list.querySelectorAll('li[data-mk]');
+  var cur = list.querySelector('li[aria-selected="true"]');
+  var idx = -1;
+  for(var i = 0; i < items.length; i++){ if(items[i] === cur) idx = i; }
+  if(ev.key === 'ArrowDown' || ev.key === 'ArrowUp'){
+    ev.preventDefault();
+    if(list.hidden) r1MkRender('');
+    var n = idx + (ev.key === 'ArrowDown' ? 1 : -1);
+    if(n < 0) n = 0;
+    if(n >= items.length) n = items.length - 1;
+    if(items[n]){
+      Array.prototype.forEach.call(items, function(el){ el.setAttribute('aria-selected', 'false'); });
+      items[n].setAttribute('aria-selected', 'true');
+      if(items[n].scrollIntoView) items[n].scrollIntoView({block: 'nearest'});
+    }
+  } else if(ev.key === 'Enter'){
+    if(!list.hidden && cur && cur.hasAttribute('data-mk')){
+      ev.preventDefault();
+      r1MkApply(cur.getAttribute('data-mk') || '');
+    }
+  } else if(ev.key === 'Escape'){
+    r1MkClose();
+  }
+});
+document.addEventListener('click', function(ev){
+  var tg = ev.target;
+  var opt = (tg && tg.closest) ? tg.closest('#r1mklist li[data-mk]') : null;
+  if(opt){ ev.preventDefault(); r1MkApply(opt.getAttribute('data-mk') || ''); return; }
+  var spec = (tg && tg.closest) ? tg.closest('[data-r1spec]') : null;
+  if(spec){
+    ev.preventDefault();
+    R1_SPEC = parseInt(spec.getAttribute('data-r1spec') || '0', 10) || 0;
+    render();
+    return;
+  }
+  var pick = (tg && tg.closest) ? tg.closest('[data-r1pick]') : null;
+  if(pick){
+    ev.preventDefault();
+    // R1 自己的候选选择：只换「你查的是」那一条与下面的分组基准，不去动旧的 T11.pick 套餐条
+    R1_PICK = pick.getAttribute('data-r1pick') || '';
+    render();
+    return;
+  }
+  var more = (tg && tg.closest) ? tg.closest('[data-morefilters]') : null;
+  if(more){
+    ev.preventDefault();
+    var d = document.getElementById('ctrydetails');
+    if(d){ d.open = true; if(d.scrollIntoView) d.scrollIntoView({block: 'start'}); }
+    return;
+  }
+  if(!(tg && tg.closest && tg.closest('#r1mk'))) r1MkClose();
+});
+
 function render(){
   const q = box.value.trim();
+  if(R1_Q !== q){ R1_Q = q; R1_SPEC = 0; R1_PICK = ''; }   // R1：换查询 = 重选规格/候选
   setCatsHidden(!!q);   // v0.8.2 task-116：有查询（结果/零结果）即收起大类块；清空恢复
   if(q && u1El){
     // v0.9.1 P0-3：首次搜索后自动收起「三步看懂」，移动端首屏直接看到结果/零结果。
@@ -13535,6 +14133,8 @@ function render(){
   if(!q){ out.innerHTML=''; meta.textContent=''; syncURL('');
     document.documentElement.classList.remove('has-q');
     if(identityEl) identityEl.innerHTML='';
+    var tb0 = document.getElementById('targetbar');
+    if(tb0){ tb0.hidden = true; tb0.innerHTML = ''; }
     setH1('', 'home.h1');
     document.title = TITLE_DEFAULT;
     const r0 = document.getElementById('report'); if(r0) r0.style.display='none'; return; }
@@ -13657,11 +14257,8 @@ function render(){
   // 俗称命中：先说清「这不是商品名，是某个成分的叫法」，再列该成分的商品名。
   // v0.6.3 U2：各国叫法横排——只在结果能唯一锚定单成分时显示；
   // 多成分/多结果（gaviscon、benadryl）与 partial/模糊一律不渲染，避免误配。
-  let countryBarHTML = '';
-  if(!partial && !countryMiss && display.length){
-    const anchor = anchorSubstance(display, nicks);
-    if(anchor) countryBarHTML = countryNamesHTML(anchor, c, T);
-  }
+  // R1（v1.2.10）：旧的「各国叫法」chip 条（countryBarHTML）已由「想查哪里」下拉 + 当地记录
+  // 列表替代，结果页不再渲染它（省掉 143px 首屏高度，也避免两套国家控件并存）。
   let nickHTML = '';
   if(nicks.length){
     nickHTML = nicks.slice(0,3).map(a=>{
@@ -13848,12 +14445,19 @@ function render(){
   if(!partial && !countryMiss && !display.length && !nicks.length && !confs.length){
     scheduleSearch0(q);
   }
-  // ── v0.9.7 task-12：身份卡（表前）+ H1=查询名 + 零结果三动作 ──
+  // ── R1（v1.2.10）：身份卡放最上（你查的是 `原名 · 市场`），再接「想查哪里」；H1=查询名 ──
   const hasResult = !!(display.length && !countryMiss);
   const isBlank = !hits.length && !nicks.length && !confs.length && !countryMiss && !partial;
+  const r1AnchorE = hasResult ? r1Anchor(shown) : null;
   if(identityEl){
-    identityEl.innerHTML = hasResult
-      ? identityCardHTML(parsed.name || q, display, nicks, confs, T) : '';
+    // 身份卡永远描述**源市场那一条**（shown），不是目标国家的候选；多规格/多配方在卡里选。
+    identityEl.innerHTML = (hasResult && r1AnchorE) ? r1CardHTML(r1AnchorE, shown, T) : '';
+  }
+  const targetbarEl = document.getElementById('targetbar');
+  if(targetbarEl){
+    const showWhere = hasResult || countryMiss;
+    targetbarEl.hidden = !showWhere;
+    targetbarEl.innerHTML = showWhere ? r1WhereHTML(T) : '';
   }
   if(hasResult || !isBlank){
     setH1(parsed.name || q);
@@ -13890,8 +14494,22 @@ function render(){
   F19_DIRECT = _exactName || (_setKeys.length === 1);
   var resHTML2 = _exactName ? (_directRows.length ? f19TargetTable(_directRows, T) : resHTML)
     : ((_setKeys.length === 1 && _directRows.length) ? f19TargetTable(_directRows, T) : resHTML);
-  out.innerHTML = (_exactName ? '' : f1f2ForkHTML(display, T, _tgt)) + countryBarHTML + confHTML + nickHTML + warnHTML
-    + countryMissHTML + resHTML2 + sameHTML + extraHTML + emptyHTML;
+  // R1（v1.2.10）：选了目标市场 → 给「{market}的相关记录」列表（同一组 / 多成分复方 / 部分相同）；
+  // 列表为空（例如目标国只有名称层条目）时退回老视图，不静默丢内容。
+  var r1HTML = (hasResult && c && r1AnchorE && !partial) ? r1RecordsHTML(r1AnchorE, c, T) : '';
+  if(r1HTML){
+    out.innerHTML = confHTML + nickHTML + warnHTML + r1HTML + extraHTML + emptyHTML;
+  } else if(c && partial && coreLoadPending()){
+    // R1：目标市场已选、完整索引还在拉 → 结果区原位说「正在查找{市场}的记录」，
+    // 不再先铺一张各市场的表（那正是「candidate 1 of 180 与地区不一致」的来源）。
+    out.innerHTML = '<p class="sub r1loading" role="status">'
+      + esc(T('r1.loading').replace('{market}', mktName(c))) + '</p>';
+  } else {
+    // R1（v1.2.10）：结果页不再铺「各国叫法」chip 条与「哪条配方」问答块 —— 前者被
+    // 「想查哪里」下拉替代，后者的选择已收进身份卡（多配方候选）；三层顺序因此不被推下去。
+    out.innerHTML = confHTML + nickHTML + warnHTML
+      + countryMissHTML + resHTML2 + sameHTML + extraHTML + emptyHTML;
+  }
   out.setAttribute('aria-busy', 'false');
   // T11（v0.11.7）：三步确认的「已选」条 + 目标市场 chips + 逐项对照块（无 pick 时什么都不做，
   // 老深链 `?country=` 仍走上面的 countryView 老路径，行为逐字节不变）。
@@ -14293,7 +14911,19 @@ function startSearch(){
     meta.textContent = (window.T || function(k){ return k; })('home.loading');
   }
   if(out && !POOL_READY && q){
-    out.innerHTML = skeletonHTML(window.T || function(k){ return k; });
+    const T0 = window.T || function(k){ return k; };
+    const c0 = r1MarketCode();
+    if(c0 && identityEl){
+      // R1（v1.2.10）：加载期保留原药卡（查询名占位）+ 结果区原位「正在查找{市场}的记录」，
+      // 同一位置始终对同一地区；不再先出骨架、加载完再换成另一国的列表。
+      identityEl.innerHTML = r1LoadingHTML(q, c0, T0);
+      const tb = document.getElementById('targetbar');
+      if(tb){ tb.hidden = false; tb.innerHTML = r1WhereHTML(T0); }
+      out.innerHTML = '<p class="sub r1loading" role="status">'
+        + esc(T0('r1.loading').replace('{market}', mktName(c0))) + '</p>';
+    } else {
+      out.innerHTML = skeletonHTML(T0);
+    }
     out.setAttribute('aria-busy', 'true');
   }
   document.documentElement.classList.add('has-q');
@@ -20698,8 +21328,6 @@ def build_index_page(entries, stats, coverage) -> None:
 <a class="hero-try" href="?q=Tylenol&amp;country=CN" data-i18n="hero.try">@@HERO_TRY@@</a>
 <div class="t11row">
 <p class="sub search-status" id="meta" role="status" aria-live="polite" aria-atomic="true"></p>
-<a class="mkopen" href="#ctrydetails" data-i18n="home.country_label">Target market</a>
-<div class="mkchips" id="mkchips" role="group" data-i18n-aria="home.country_label"></div>
 </div>
 <div id="pickbar" class="pickbar" hidden></div>
 </div>
@@ -20716,6 +21344,8 @@ def build_index_page(entries, stats, coverage) -> None:
 <span class="try-lbl" data-i18n="home.try_pack">By pack text:</span>{{pack_examples}}</div>
 <div id="srcnote" class="srcnote" hidden role="status" aria-live="polite"></div>
 <div id="identity"></div>
+<!-- R1（v1.2.10）：三层固定顺序 = 你查的是（#identity）→ 想查哪里（#targetbar）→ 当地记录（#out）。 -->
+<div id="targetbar" class="r1bar" hidden></div>
 <p class="sub f2hint" id="f2hint" hidden></p>
 <div id="out"></div>
 <details class="mf-details advfilter ctry-details" id="ctrydetails">
@@ -24701,6 +25331,8 @@ def main() -> None:
     _install_about_thanks_i18n()
     # LANG1-A（v1.2.8）：nb/ms 必须放在上面四批动态注入之后（键集要含那 52 个键）。
     _install_nb_ms()
+    # R1（v1.2.10）：结果页三层文案必须在 nb/ms 建表之后注入（否则 nb/ms 缺这 13 个键）。
+    _install_r1_i18n()
     # R4（v0.12.1）：首页「最近更新」的一句话变化改走 data-i18n（键 `rel.<version>`），
     # 让根页被 ?lang=/localStorage 切语言时也跟随界面语言（原来只有服务端按路径渲染的静态度）。
     _inject_release_liners()
