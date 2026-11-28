@@ -1,17 +1,19 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""三语（en/es/zh）检索一致性测试集。
+"""三语（en/es/zh）检索一致性测试集（v1.2.9 起附 KR/JP 本地文字用例）。
 
 目的
 ----
 验证「同一种药，用英文名 / 西语名 / 中文名查询，都落到同一 substance，
-并且不指定国家也能带出其他国家商品名」。
+并且不指定国家也能带出其他国家商品名」。v1.2.9 L1/L3 另加 `ko` / `ja` 两个
+语言槽：只放**库里真实存在的本地文字主名**（韩文 Hangul / 日文假名），
+锁住「本地文字名能被服务端检索命中」这条回归（见 2026-11-28 LANG1-B 评估 §1.3/§1.4）。
 
 做法
 ----
 - 只读打开 data/drugs.db（用 sqlite3 URI mode=ro，绝不写库）；
 - 直接复用站点检索层 `lib/search.py`（SearchIndex），不另写 SQL 复刻，保证测的就是线上行为；
-- 每个案例：en/es/zh 各 1–2 条查询（INN / 本地商品名 / 中文通用名 / 盐型名 / 复方名），
+- 每个案例：en/es/zh 各 1–2 条查询（ko/ja 用例只有本地文字 1 条），
   记录每条查询的 Top-5 命中、Top-1、结果卡里的成分集合、结果卡覆盖的国家；
 - 另做两项附加检查：
   1) 国家视图：按该语言的主场国家（en→US/GB/CA/AU 中第一个有产品的，es→ES/MX，zh→CN）
@@ -329,7 +331,31 @@ CASES = [
          en=["wegovy"], es=[], zh=[],
          foreign=["LV"],
          note="英文原名；LV 卡 rank 4，另有 CZ/US/…"),
+    # ---- KR / JP 本地文字（v1.2.9 L1/L3；查询名是库内真实主名，见 LANG1-B 评估 §1.2）----
+    dict(sid="bimatoprost", cat="ko",
+         ko=["간포트점안액"], foreign=["KR"],
+         note="韩国点眼剂复方（Bimatoprost + Timolol，KR-200805356）；浏览器 P0 用例"),
+    dict(sid="aspirin", cat="ko",
+         ko=["종근당아스피린정"], foreign=["KR"],
+         note="韩国单方（Aspirin，KR-195500004）；script 回填 hangul 后 exact 命中"),
+    dict(sid="estazolam", cat="ja",
+         ja=["ユーロジン散1%"], foreign=["JP"],
+         note="日本薬価基準（JP-1124001B1039）；混合名 script=han，检索走 exact"),
+    dict(sid="amobarbital", cat="ja",
+         ja=["アモバルビタール"], foreign=["JP"],
+         note="日本纯假名名（JP-1125001X1017）；v1.2.9 前 script 误标 latin"),
 ]
+
+# 语言槽：en/es/zh 是三语主线；ko/ja 只给「本地文字主名」用例（v1.2.9 L1/L3）。
+LANGS = ("en", "es", "zh", "ko", "ja")
+# 各语言的主场国家（国家视图检查用）。
+LANGS_HOME = {
+    "en": ["US", "GB", "CA", "AU"],
+    "es": ["ES", "MX"],
+    "zh": ["CN"],
+    "ko": ["KR"],
+    "ja": ["JP"],
+}
 
 
 def pick_country(idx, sid, prefs):
@@ -356,7 +382,7 @@ def run_case(idx, case):
     out = {"sid": sid, "cat": case["cat"], "inn_en": inn, "langs": {}}
     expected_countries = case.get("foreign", [])
 
-    for lang in ("en", "es", "zh"):
+    for lang in LANGS:
         queries = case.get(lang) or []
         lang_rows = []
         resolved_any = False
@@ -391,8 +417,7 @@ def run_case(idx, case):
         country = None
         country_row = None
         if queries:
-            prefs = {"en": ["US", "GB", "CA", "AU"], "es": ["ES", "MX"],
-                     "zh": ["CN"]}[lang]
+            prefs = LANGS_HOME[lang]
             country = pick_country(idx, sid, prefs)
             if country:
                 res_c = idx.search(queries[0], country=country)
@@ -545,7 +570,7 @@ def main() -> int:
         d["queries"] += r["summary"]["queries"]
         d["hit5"] += r["summary"]["queries_hit_top5"]
         d["hit1"] += r["summary"]["queries_hit_top1"]
-    for lang in ("en", "es", "zh"):
+    for lang in LANGS:
         q = h5 = h1 = 0
         for r in results:
             lv = r["langs"][lang]

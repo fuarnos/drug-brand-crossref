@@ -14,7 +14,7 @@
    同成分同国家 active/withdrawn 并存。
 5. 来源与市场错配：`source_id × country` 非对角项。
 6. 同名不同药被命名差异放大：`collision` severe 里本应同一成分的候选。
-7. `name_key.script` 与文本实际字符集不符。
+7. `name_key.script` 与文本实际字符集不符（按 `name_variant.raw` 判，不按 `norm`）。
 8. 重复名称：同一 `norm` / `raw` / `compact` 对应多个 key。
 
 用法：
@@ -105,7 +105,11 @@ UNKNOWN_FORMS = frozenset({"", "(空)", "unknown", "other"})
 CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 HAN_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u3005]")
 KANA_RE = re.compile(r"[\u3040-\u30ff]")
-HANGUL_RE = re.compile(r"[\uac00-\ud7af]")
+# 韩文音节 + Jamo（U+1100–11FF / U+3130–318F / U+A960–A97F / U+D7B0–D7FF）：
+# 入库键是 NFD 拆开的 Jamo，只认音节会让韩文 key 在 R7 里完全不可见（v1.2.9 L1 修）。
+HANGUL_RE = re.compile(
+    r"[\uac00-\ud7af\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\ud7b0-\ud7ff]"
+)
 CYRILLIC_RE = re.compile(r"[\u0400-\u04ff]")
 # 中文制剂通用名常见剂型后缀：这类名称天然不等于单一成分名，不算「对不上」。
 FORM_SUFFIX_RE = re.compile(
@@ -1059,25 +1063,32 @@ def rule6_collision_false_severe(data: dict) -> dict:
 
 
 def rule7_script(data: dict) -> dict:
+    """按 `name_variant.raw`（NFC 原文）复核 script 标签。
+
+    为什么不用 `norm`：`normalize()` 会把「錠 / 片 / 顆…」等剂型词从 norm 删掉，
+    日文「ユーロジン錠」这类名字的 norm 只剩假名；script 是按 raw 判的（含汉字 → han），
+    用 norm 复核会得到 6 条 han→kana 的假阳性（2026-11-28 评估 §1.3）。
+    """
     keys = data["name_key"]
     bad = []
     for kid, k in keys.items():
-        text = k["norm"] or (data["key_raw"].get(kid) or [""])[0]
+        raws = [r for r in (data["key_raw"].get(kid) or []) if r]
+        text = raws[0] if raws else (k["norm"] or "")
         exp = expected_script(text)
         if exp != k["script"]:
             bad.append(
                 {
                     "key_id": kid,
-                    "norm": text[:40],
+                    "norm": k["norm"][:40],
                     "script": k["script"],
                     "expected": exp,
-                    "raw": (data["key_raw"].get(kid) or [""])[0][:40],
+                    "raw": text[:40],
                 }
             )
     by_pair = Counter((b["script"], b["expected"]) for b in bad)
     return {
         "id": "R7",
-        "title": "name_key.script 与实际字符集不符",
+        "title": "name_key.script 与实际字符集不符（按 raw 判）",
         "count": len(bad),
         "parts": {
             "by_pair": [

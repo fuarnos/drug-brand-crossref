@@ -19,6 +19,7 @@
   关键页面 drug/tirzepatide.html、drug/atorvastatin.html、name/lipitor.html、confused.html；
   **REL2 增量发布契约（v1.0.0 起）**：assets/style.css 带 `Cache-Control: public, max-age=300`；
   长尾页用稳定名 assets/style.css / assets/boot.js + whats-new 链接，不含 hashed 资源、不含页脚版本号；
+  **REL8（v1.2.9 起）**：长尾六类抽样页的 `?lang=` 链接恒为 9 条（固定清单，不随注册表增长）+ assets/boot.js 200；
   **H1（v1.2.7 起）**：9 语首页 + 长尾页 boot.js 的语言包 URL 必须带非空数字 `?v=`（防「新 HTML + 旧语言包」显示键名）；
   9 语首页 hero 文案必须是直出文本，不得出现 `hero.title` 这类裸露键名；
   sitemap.xml URL 数（v1.2.3 起支持 **sitemap index + 分片**：逐片 200/可解析后求和；旧版单文件 urlset 仍按旧逻辑）、
@@ -65,6 +66,30 @@ LONGTAIL_STABLE_REFS = ("assets/style.css", "assets/boot.js", "whats-new.html")
 LONGTAIL_HASHED_RE = re.compile(r"assets/(?:style|boot)\.[0-9a-f]{8,}\.(?:css|js)")
 # 方案原文正则 `v\d+\.\d+\.\d+ · \d{4}-\d{2}-\d{2}`；\s* 只是容忍空白变体，语义不变。
 LONGTAIL_VER_RE = re.compile(r"v\d+\.\d+\.\d+\s*·\s*\d{4}-\d{2}-\d{2}")
+# REL8（v1.2.9）：长尾六类页（name / drug / combo / maker / atc / cat，约 35 万页）的 HTML
+# 语言切换器**固定 9 语**（v1.2.7 清单，顺序固定），不随 data/languages.json 增长；
+# nb / ms 只在运行期由 assets/boot.js 重建页头壳时出现。为什么必须钉死：长尾页一旦跟着
+# 注册表变 10 / 11 语，每加一种语言 = 这 35 万页 HTML 全部重传（AGENTS §6 增量契约）。
+# 反过来说，boot.js 404 时长尾页连这 9 语的入口都没有 → 两条断言同属一道门禁。
+# 口径与构建期单测 tests/test_longtail_langs.py 同源（那里断言 site/build.py 的常量 == 这份清单）。
+LONGTAIL_SWITCHER_LANGS = ("en", "es", "zh", "zh-Hant", "fr", "ko", "ja", "cs", "lv")
+LONGTAIL_SWITCHER_RE = re.compile(r'href="\?lang=([A-Za-z-]+)"')
+# 六类各 2 页，固定清单（长尾页只增不减，见 AGENTS §6）：用线上真实路径，不依赖本地 site/dist，
+# 巡检 / 发布门槛都跑得起来；都是小页（3.9 KB – 34 KB），12 页合计约 0.13 MB。
+LONGTAIL_SWITCHER_SAMPLES = (
+    ("name", "name/anliq.html"),
+    ("name", "name/tylenol-8-hr-arthritis-pain.html"),
+    ("drug", "drug/sen.html"),
+    ("drug", "drug/mx-es-sp.html"),
+    ("combo", "combo/factor-ix+factor-x.html"),
+    ("combo", "combo/divalproex+valproate.html"),
+    ("maker", "maker/lohxa.html"),
+    ("maker", "maker/lek-s-a.html"),
+    ("atc", "atc/G04BA.html"),
+    ("atc", "atc/H03BC.html"),
+    ("cat", "cat/statins.html"),
+    ("cat", "cat/beta-blockers.html"),
+)
 # H1（v1.2.7）：语言包 URL 的构建号必须是**非空数字**。
 # 事故（用户 2026-11-26 截图「hero.title 裸露」）：首页内联的 i18n 引导脚本里
 # `assets/i18n.<lang>.js?v=__BUILD_V__` 被「剥版本号」一起剥成 `?v=` → 语言包 URL 不随版本变，
@@ -607,6 +632,42 @@ def main() -> int:
     if lt_ok:
         detail += "; 稳定名 3/3 + 无 hashed 资源 + 无版本号"
     checks.add("longtail-footer", lt_ok, detail, lt["ms"])
+
+    # ── 6c. REL8：长尾页语言切换器固定 9 语 + 运行期壳可加载（v1.2.9 起）──
+    # 六类各抽 2 页：HTML 里 `?lang=` 链接必须是固定的 9 项（顺序 = v1.2.7 清单），
+    # 不能出现 nb / ms —— 多一项就说明长尾 HTML 开始跟注册表走，下一版加语言 = 35 万页重传。
+    # boot.js 必须 200（它是长尾页唯一的页头壳来源；挂了整页只剩页脚）。
+    lt_bad: list[str] = []
+    lt_pages = 0
+    lt_ms = 0
+    for cls, rel in LONGTAIL_SWITCHER_SAMPLES:
+        res = get(rel)
+        lt_ms += res["ms"]
+        found = LONGTAIL_SWITCHER_RE.findall(text_of(res))
+        uniq = tuple(dict.fromkeys(found))
+        if res["status"] != 200:
+            lt_bad.append(f"{cls}/{rel} HTTP {res['status']}")
+            continue
+        if uniq != LONGTAIL_SWITCHER_LANGS:
+            extra = [c for c in uniq if c not in LONGTAIL_SWITCHER_LANGS]
+            miss = [c for c in LONGTAIL_SWITCHER_LANGS if c not in uniq]
+            lt_bad.append(f"{cls}/{rel} ?lang= {len(uniq)} 项"
+                          + (f"，多出 {','.join(extra)}（注册表漂进长尾 HTML）" if extra else "")
+                          + (f"，缺 {','.join(miss)}" if miss else ""))
+            continue
+        if len(found) != len(LONGTAIL_SWITCHER_LANGS):
+            lt_bad.append(f"{cls}/{rel} ?lang= 重复（{len(found)} 条链接 / 9 项）")
+            continue
+        lt_pages += 1
+    boot = get("assets/boot.js")
+    boot_ok = boot["status"] == 200 and len(boot.get("body") or b"") > 1000
+    lt_detail = (f"{lt_pages}/{len(LONGTAIL_SWITCHER_SAMPLES)} 页 ?lang= 恒 "
+                 f"{len(LONGTAIL_SWITCHER_LANGS)} 项（en/es/zh/zh-Hant/fr/ko/ja/cs/lv，无 nb/ms）"
+                 f"；assets/boot.js HTTP {boot['status']}"
+                 + (f" {len(boot.get('body') or b''):,} B" if boot_ok else "（长尾页页头壳依赖它）"))
+    if lt_bad:
+        lt_detail = "；".join(lt_bad[:4]) + f"（共 {len(lt_bad)} 页异常）；" + lt_detail
+    checks.add("longtail-lang-switcher", not lt_bad and boot_ok, lt_detail, lt_ms + boot["ms"])
 
     # ── 7. sitemap / robots / 404 ───────────────────────────────────
     # v1.2.3 起 sitemap.xml 是 <sitemapindex>（分片 sitemap-1.xml…，每片 ≤50,000 URL）：

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import unicodedata
 import unittest
 
 from normalize_name import normalize
@@ -34,6 +35,18 @@ class TestNormalize(unittest.TestCase):
         self.check("立普妥 20mg", "立普妥", (("20", "mg"),))
         self.check("泰诺", "泰诺")
         self.check("鹽酸氨氯地平 5mg", "盐酸氨氯地平", (("5", "mg"),))
+
+    def test_script_tag(self):
+        # v1.2.9 L1：Hangul（含 NFD 拆开的 Jamo）/ Kana / Cyrillic，Han 仍优先
+        self.assertEqual(normalize("간포트점안액").script, "hangul")
+        self.assertEqual(
+            normalize(unicodedata.normalize("NFD", "간포트점안액")).script, "hangul"
+        )
+        self.assertEqual(normalize("동인당아세피필린정").script, "hangul")
+        self.assertEqual(normalize("バルビタール").script, "kana")  # 库内真实纯假名名
+        self.assertEqual(normalize("ユーロジン散1%").script, "han")  # 混合名：Han 优先
+        self.assertEqual(normalize("СОРТИС 20 мг").script, "cyrillic")
+        self.assertEqual(normalize("Losec 20 mg").script, "latin")
 
     def test_combinations(self):
         self.check("Augmentin 875/125 mg", "augmentin", (("875", "mg"), ("125", "mg")))

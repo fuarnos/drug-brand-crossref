@@ -94,12 +94,31 @@ def _unit(u: str) -> str:
     return _UNIT.get(u.lower(), u.lower())
 
 
+# --- 文字系统判定（Han 优先；Hangul 必须认 Jamo） ---------------------------
+_HAN_RE = re.compile(r"[\u4e00-\u9fff]")
+_KANA_RE = re.compile(r"[\u3040-\u30ff]")
+# 韩文音节 + Jamo（兼容字母 / 字母扩展 A·B / 半角字母）：
+# `_strip_diacritics()` 对整串做 NFD，音节会被拆成 Jamo（U+1100–11FF）且不重组，
+# 所以入库键的实际文字是 Jamo；只认音节会让 10.6 万个韩文 key 落到 latin（v1.2.9 L1）。
+_HANGUL_RE = re.compile(
+    r"[\uac00-\ud7af\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\ud7b0-\ud7ff]"
+)
+_CYRILLIC_RE = re.compile(r"[\u0400-\u04ff]")
+
+
 def _script(s: str) -> str:
-    for ch in s:
-        if "\u4e00" <= ch <= "\u9fff":
-            return "han"
-        if "\u0400" <= ch <= "\u04ff":
-            return "cyrillic"
+    """按字符集判文字系统：Han → Kana → Hangul（含 Jamo）→ Cyrillic → latin。
+
+    Han 优先保持历史口径：日文混合名（汉字 + 假名）仍记 han，不因假名比例改标签。
+    """
+    if _HAN_RE.search(s):
+        return "han"
+    if _KANA_RE.search(s):
+        return "kana"
+    if _HANGUL_RE.search(s):
+        return "hangul"
+    if _CYRILLIC_RE.search(s):
+        return "cyrillic"
     return "latin"
 
 

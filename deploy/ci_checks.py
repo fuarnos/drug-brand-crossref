@@ -10,6 +10,7 @@
 
     fast（≤25 s）   i18n · py_compile(缓存) · unittest:etl/lib/mobile/markets-registry ·
                     unittest:lib-atc-category（快照同步那组，0.01 s）·
+                    unittest:longtail-langs（REL8 长尾清单解耦，0.8 s）·
                     dist-integrity(抽样) · workflow
     全量（≤4 min）  fast 的全部（dist 全扫 0 字节）+ unittest:lib-atc-category 整模块（重，47 s）·
                     trilingual（8 线程）· check_data · first-screen（**独占机器**，Q11）·
@@ -92,8 +93,9 @@ TIMINGS: list[dict] = []
 # 汇总打印顺序（并行跑的三项按这个顺序排版，不受完成先后影响）
 SUMMARY_ORDER = [
     "i18n", "py_compile", "unittest:etl", "unittest:lib", "unittest:mobile",
-    "unittest:markets-registry", "unittest:lib-atc-category", "trilingual",
-    "check_data", "dist-integrity", "ui-surface", "first-screen", "ui-sort", "workflow",
+    "unittest:markets-registry", "unittest:lib-atc-category", "unittest:longtail-langs",
+    "trilingual", "check_data", "dist-integrity", "ui-surface", "first-screen", "ui-sort",
+    "workflow",
 ]
 
 results: list[tuple[str, str, str]] = []  # (状态, 名称, 明细)
@@ -280,6 +282,12 @@ def check_unittests(fast: bool) -> None:
                       ["tests.test_lib_atc_category.CategoryMatchTest"])
     else:
         _run_unittest("unittest:lib-atc-category", ["tests.test_lib_atc_category"])
+    # 2026-11-29（v1.2.9，REL8）：长尾六类页（约 35 万页）的 HTML 语言切换器固定 9 语，
+    # 第 10/11 语只由 assets/boot.js 运行期重建壳 —— 如果哪天有人把长尾清单改成跟 LANGS 走，
+    # 每加一种语言就要重传 35 万页（AGENTS §6）。用例只读 site/build.py 常量 + 渲染一次壳，
+    # 0.8 s、不碰 DB/产物/网络，fast 与全量都跑；verify_live 的 longtail-lang-switcher 门禁
+    # 与它共用同一份 9 语清单（两处漂了会红）。
+    _run_unittest("unittest:longtail-langs", ["tests.test_longtail_langs"])
 
 
 # ── 3. trilingual（需要 data/drugs.db；CI 无库则 SKIP；8 线程并行）────────
