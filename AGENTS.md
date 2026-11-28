@@ -84,7 +84,8 @@
     `deploy/publish.ps1`（以及双击它的 `发布网站.cmd`）标注为**「历史 / 不再用于发布」**，只有回滚旧产物时由人拍板临时使用。
   - **`SITE_URL` 一律写主域** `https://drugcrossref.com/`：canonical / hreflang / sitemap / robots / OG / datapackage 都从它生成。
 - 顺序：① `CHANGELOG.md` 最上面加一节 `## vX.Y.Z — YYYY-MM-DD`（2–5 条用户能感知的变化）→
-  ② `& $py site/build.py` 等 `== done ==` → ③ `& .\deploy\sync_r2.ps1`（**唯一通道**）→ ④ `git tag -a vX.Y.Z` + GitHub Release（正文用 CHANGELOG 那一节）。
+  ② `& .\deploy\collect_legacy_assets.ps1`（**必须在 build 之前跑**：把当前 `site/dist` 里仍可能被浏览器/边缘缓存的 hashed 资源（`assets/style.<hash>.css` / `assets/boot.<hash>.js`）并入 `data/legacy_assets.json` 与 `sync_r2.ps1` 的精确保活清单；**漏跑 = build 清空 dist 后旧哈希失去保活、sync 会把它们删掉 → 缓存旧页 404**。2026-11-29 REL6b 实测 v1.2.8/v1.2.9/v1.2.10 连续三版漏跑，线上 `assets/boot.4e1a157387.js` 已 404）→
+  ③ `& $py site/build.py` 等 `== done ==` → ④ `& .\deploy\sync_r2.ps1`（**唯一通道**）→ ⑤ `git tag -a vX.Y.Z` + GitHub Release（正文用 CHANGELOG 那一节）。
   **git commit / push 只是源码备份，不代表上线。**
 - 版本号唯一来源是 CHANGELOG 第一节；站点页脚、`whats-new.html`、GitHub Release 都从它生成。
 - **增量发布契约（v1.0.0 起生效，2026-11-21）**：日常发版**只上传变化文件**（v1.0.0 后实测 **78 文件/版**，重构前每次 147,348）。硬约束：

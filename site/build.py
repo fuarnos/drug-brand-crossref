@@ -10809,6 +10809,28 @@ table.res.rows .rowform{display:block;color:var(--muted);font-size:14px}
 /* R1：厂商不再混进「商品名」列 —— 结果表名称格里另起一行小字（旧表与新列表同一口径）。 */
 .rowmk{display:block;margin-top:1px;font-size:13px;font-weight:400;color:var(--muted);
  line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* R1b（v1.2.11）：390 结果页首屏条目回到 ≥5 —— 只在 ≤480px 压牌面/行高/间距，
+   不动字号、不动 R1 列表的三行结构（药名 → 成分·规格·剂型 → 厂商）。 */
+@media (max-width:480px){
+  .r1card{padding:6px 8px;margin:4px 0 2px}
+  .r1card .r1sub{margin:0}
+  .r1card .idmore>summary{min-height:22px}
+  #identity{margin:0}
+  .r1where{margin:2px 0 1px}
+  html.has-q .restools{margin:2px 0 0}
+  /* 厂商行折叠（手机平表）：厂商收进行 title，行高从 ~17px 让出；有目标市场的 R1 列表
+     仍是三行结构（药名 / 成分·规格·剂型 / 厂商），不受影响。 */
+  #reswrap .rowmk{display:none}
+  .has-q table.res.rows tr.br{margin-bottom:0}
+  .has-q table.res.rows tr.br td.c-brand{line-height:1.05}
+  /* 剂型/规格 chips：一行横向滚动（可滑动看全），不再换行占第二行 */
+  .r1spec{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .r1spec li{flex:0 0 auto}
+  /* R1 列表：三行结构不变，只收紧行距 */
+  .r1row{padding:4px 0}
+  .r1row .r1name{line-height:1.2}
+}
+
 .rowmk a{color:var(--muted)}
 @media (max-width:767px){
   /* v0.10.2 M-4：sticky 区从「只有输入框」扩到「输入框 + 命中数 + 国家/地区」。
@@ -12565,7 +12587,9 @@ function flatRowHTML(e, T){
   const r1Name = r1NameOnlyHTML(e, T);
   const r1Mk = e.m
     ? `<span class="rowmk">${esc(T('r1.manufacturer'))} · ${makerLinkHTML(e.m, T)}</span>` : '';
-  return `<tr class="br${isPicked ? ' picked' : ''}" data-k="${esc(e.k)}">
+  // R1b（v1.2.11）：390 上厂商行折叠（CSS 隐藏 .rowmk）后，厂商仍能从行 title 读到。
+  const rowTitle = e.m ? `${T('r1.manufacturer')} · ${e.m}` : '';
+  return `<tr class="br${isPicked ? ' picked' : ''}" data-k="${esc(e.k)}"${rowTitle ? ` title="${esc(rowTitle)}"` : ''}>
     <td class="c-brand" data-label="${esc(T('res.col_product'))}">${r1Name}${r1Mk}${badge}${combo}${exp}${relTag}${isPicked ? ' <span class="tag picked-tag">' + esc(T('res.picked')) + '</span>' : ''}</td>
     <td class="c-ing" data-label="${esc(T('col.ing'))}">${esc(ingredientLabel(e)) || '—'}</td>
     <td class="c-dose" data-label="${esc(T('res.col_spec'))}">${doseCell}</td>
