@@ -10240,6 +10240,29 @@ padding:14px 16px;margin:10px 0}
 #covtable .covgap summary::after{content:"▾";margin-left:4px;font-size:12px}
 #covtable .covgap[open] summary::after{content:"▴"}
 }
+/* v1.2.12（COV1）：coverage@390 首屏条目 3.5 → 5.5（阈值 5）。只动 ≤480 一档，桌面/平板零变化：
+   ①「本页怎么读」intro 与「只列数据事实」notice 在手机上折成一行 <details>（点开是全文；同一份
+      data-i18n 键，不新增文案、不改措辞），桌面仍用 .covwide 原样平铺；
+   ② 卡片行高收紧（行距 4→1px、单元格 0 padding、行高 1.15–1.2）——正文仍 16px、市场名 17px，
+      列与数据一个不少（不删行、不改数字口径）。
+   为什么手机要折叠：390×844 下这两段灰色说明占 177px，把首屏条目压到 3.5；折成两行摘要后
+   首屏多出 2 条市场，且「不表示可互换 / 在售」这句仍以摘要首行常驻在表格上方。 */
+.covfold{display:none}
+@media (max-width:480px){
+  .covwide{display:none}
+  .covfold{display:block;margin:4px 0}
+  .covfold>summary{cursor:pointer;list-style:none;display:block;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;padding-right:16px;position:relative;
+    min-height:22px;color:var(--muted);font-size:14px;line-height:1.5}
+  .covfold>summary::-webkit-details-marker{display:none}
+  .covfold>summary::after{content:"▾";position:absolute;right:0;top:0;color:var(--accent);font-size:12px}
+  .covfold[open]>summary::after{content:"▴"}
+  .covfold[open]>summary{color:var(--fg)}
+  .covfold>.covfoldbody{margin:4px 0 0}
+  #covtable tr{margin:0 0 1px;padding:2px 0 2px}
+  #covtable td{padding:0;line-height:1.2}
+  #covtable td:first-child{padding:0;line-height:1.15}
+}
 .mktxt{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* v0.13.3（R1）：国家从「US」变成「美国 · US」后更长 ——
    ① 手机上（<768px 卡片式）允许换行，否则单行 nowrap 会把 390 撑出横向滚动；
@@ -21603,6 +21626,51 @@ _UI_LANG_SHORT = {
     "ms": ("Bahasa antara muka ✅", "bahasa ibunda {gaps} belum diliputi"),
 }
 
+# v1.2.12（COV1 / DOC-4 第二段）：覆盖页「官方查询入口」块里的韩国说明 —— 原文写
+# 「韩国数据需本人注册 data.go.kr，本站暂不入库」，与现库 KR 97,356 已入库矛盾。改走 i18n 键
+# （与 R1_I18N 同一条路：11 语各一份、不改 684 条全键表），由 `_official_links_html()` 把
+# `@@COV_KR@@` 换成带 data-i18n 的 <span>；口径沿用 `docs/许可清单.md` §2.16 Route B
+# （HIRA 약가마스터 / 数据来自 data.go.kr / 공공누리 제1유형 / 是医保药价清单而非注册库全量）。
+COV1_I18N: dict[str, dict[str, str]] = {
+    "coverage.kr_official": {
+        "en": (": official search entry only; this site does not copy its data. Korean products "
+               "here come from HIRA 약가마스터 via data.go.kr under KOGL Type 1 (a reimbursement "
+               "price list, not the full Korean register; see About)."),
+        "es": (": solo enlace a la consulta oficial; este sitio no copia sus datos. Los productos "
+               "coreanos proceden de HIRA 약가마스터, vía data.go.kr, bajo KOGL Type 1 (lista de "
+               "precios de reembolso, no el registro coreano completo; ver «Acerca de»)."),
+        "zh": ("：只提供官方查询入口，本站不复制其数据。本站韩国产品数据来自 HIRA「약가마스터」"
+               "（医保药价清单），经 data.go.kr 以 공공누리 第1유형（KOGL Type 1）发布、已归一化入库；"
+               "这不是韩国注册库全量（无 허가번호），许可与署名见「关于」。"),
+        "zh-Hant": ("：只提供官方查詢入口，本站不複製其資料。本站韓國產品資料來自 HIRA「약가마스터」"
+                    "（醫保藥價清單），經 data.go.kr 以 공공누리 第1型（KOGL Type 1）發布、已正規化入庫；"
+                    "這不是韓國註冊庫全量（無 허가번호），許可與署名見「關於」。"),
+        "fr": (" : lien vers la recherche officielle uniquement ; ce site ne copie pas ses données. "
+               "Les produits coréens proviennent de HIRA 약가마스터, via data.go.kr, sous KOGL Type 1 "
+               "(liste des prix remboursés, pas le registre coréen complet ; voir « À propos »)."),
+        "ko": (": 공식 조회 입구만 제공하며, 이 사이트는 해당 데이터를 복제하지 않습니다. 한국 제품 데이터는 "
+               "HIRA 약가마스터(건강보험 약가 목록)를 data.go.kr에서 공공누리 제1유형(KOGL Type 1)으로 "
+               "제공받아 정규화해 수집했습니다. 한국 등록 전체가 아니며(허가번호 없음), 라이선스·출처는 "
+               "«소개»를 참고하세요."),
+        "ja": ("：公式の検索入口のみを掲載し、当サイトはデータを複製していません。韓国の製品データは HIRA"
+               "「약가마스터」（医療保険の薬価リスト）を data.go.kr 経由で공공누리 第1유형（KOGL Type 1）"
+               "として収録しています。韓国の登録全体ではなく（허가번호なし）、ライセンスと出典は"
+               "「このサイトについて」をご覧ください。"),
+        "cs": (": pouze odkaz na oficiální vyhledávání; tento web tato data nekopíruje. Korejské "
+               "produkty pocházejí z HIRA 약가마스터 přes data.go.kr pod KOGL Type 1 (seznam úhradových "
+               "cen, nikoli celý korejský registr; viz „O projektu“)."),
+        "lv": (": tikai saite uz oficiālo meklēšanu; šī vietne šos datus nekopē. Korejas produkti iegūti "
+               "no HIRA 약가마스터 ar data.go.kr starpniecību saskaņā ar KOGL Type 1 (atlīdzības cenu "
+               "saraksts, nevis viss Korejas reģistrs; sk. „Par vietni“)."),
+        "nb": (": kun lenke til det offisielle søket; dette nettstedet kopierer ikke dataene. Koreanske "
+               "produkter kommer fra HIRA 약가마스터 via data.go.kr under KOGL Type 1 (en "
+               "refusjonsprisliste, ikke hele det koreanske registeret; se «Om»)."),
+        "ms": (": pautan ke carian rasmi sahaja; laman ini tidak menyalin datanya. Data produk Korea "
+               "diambil daripada HIRA 약가마스터 melalui data.go.kr di bawah KOGL Type 1 (senarai harga "
+               "pembayaran balik, bukan daftar Korea penuh; lihat «Tentang»)."),
+    },
+}
+
 # v0.15.0（Q19/K2）：MO ISAF / KR MFDS 官方查询入口 —— 只链接、不复制数据；同样放在页内六语块。
 _OFFICIAL_LINKS = {
     "en": ('<h2>Official look-up entries</h2><ul>'
@@ -21610,63 +21678,53 @@ _OFFICIAL_LINKS = {
            'Macao Health Bureau (ISAF) — Macao SAR drug search</a>: official search entry only; '
            'this site does not copy its data.</li>'
            '<li><a href="https://nedrug.mfds.go.kr/" target="_blank" rel="noopener">'
-           'MFDS 의약품안전나라 (Korea)</a>: official search entry only; Korean data requires '
-           'personal registration on data.go.kr and is not imported here yet.</li></ul>'),
+           'MFDS 의약품안전나라 (Korea)</a></li></ul>'),
     "es": ('<h2>Accesos oficiales</h2><ul>'
            '<li><a href="https://www.isaf.gov.mo" target="_blank" rel="noopener">'
            'Servicios de Salud (ISAF), Macao — consulta de medicamentos de la RAEM</a>: solo enlace '
            'a la consulta oficial; este sitio no copia sus datos.</li>'
            '<li><a href="https://nedrug.mfds.go.kr/" target="_blank" rel="noopener">'
-           'MFDS 의약품안전나라 (Corea)</a>: solo enlace a la consulta oficial; los datos coreanos '
-           'requieren registro personal en data.go.kr y aún no se importan aquí.</li></ul>'),
+           'MFDS 의약품안전나라 (Corea)</a></li></ul>'),
     "zh": ('<h2>官方查询入口</h2><ul>'
            '<li><a href="https://www.isaf.gov.mo" target="_blank" rel="noopener">'
            '澳门药物监督局 · 澳门特区药品查询（ISAF）</a>：只提供官方查询入口，本站不复制其数据。</li>'
            '<li><a href="https://nedrug.mfds.go.kr/" target="_blank" rel="noopener">'
-           '韩国 MFDS 의약품안전나라（식품의약품안전처）</a>：只提供官方查询入口；'
-           '韩国数据需本人注册 data.go.kr，本站暂不入库。</li></ul>'),
+           '韩国 MFDS 의약품안전나라（식품의약품안전처）</a></li></ul>'),
     "zh-Hant": ('<h2>官方查詢入口</h2><ul>'
                 '<li><a href="https://www.isaf.gov.mo" target="_blank" rel="noopener">'
                 '澳門藥物監督局 · 澳門特區藥品查詢（ISAF）</a>：只提供官方查詢入口，本站不複製其資料。</li>'
                 '<li><a href="https://nedrug.mfds.go.kr/" target="_blank" rel="noopener">'
-                '韓國 MFDS 의약품안전나라（식품의약품안전처）</a>：只提供官方查詢入口；'
-                '韓國資料需本人註冊 data.go.kr，本站暫不入庫。</li></ul>'),
+                '韓國 MFDS 의약품안전나라（식품의약품안전처）</a></li></ul>'),
     "fr": ('<h2>Accès officiels</h2><ul>'
            '<li><a href="https://www.isaf.gov.mo" target="_blank" rel="noopener">'
            'Bureau de la santé (ISAF), Macao — recherche des médicaments de la RAEM</a> : lien vers '
            'la recherche officielle uniquement ; ce site ne copie pas ses données.</li>'
            '<li><a href="https://nedrug.mfds.go.kr/" target="_blank" rel="noopener">'
-           'MFDS 의약품안전나라 (Corée)</a> : lien vers la recherche officielle uniquement ; '
-           "l'accès aux données coréennes nécessite une inscription personnelle sur data.go.kr "
-           'et elles ne sont pas encore importées ici.</li></ul>'),
+           'MFDS 의약품안전나라 (Corée)</a></li></ul>'),
     "ko": ('<h2>공식 조회 안내</h2><ul>'
            '<li><a href="https://www.isaf.gov.mo" target="_blank" rel="noopener">'
            '마카오 약물감독국 · 마카오 특별행정구 의약품 조회(ISAF)</a>: 공식 조회 입구만 제공하며, '
            '이 사이트는 해당 데이터를 복제하지 않습니다.</li>'
            '<li><a href="https://nedrug.mfds.go.kr/" target="_blank" rel="noopener">'
-           'MFDS 의약품안전나라(대한민국)</a>: 공식 조회 입구만 제공합니다. 한국 데이터는 '
-           'data.go.kr 개인 가입이 필요하며 아직 수집하지 않습니다.</li></ul>'),
+           'MFDS 의약품안전나라(대한민국)</a></li></ul>'),
     "ja": ('<h2>公式の検索入口</h2><ul>'
            '<li><a href="https://www.isaf.gov.mo" target="_blank" rel="noopener">'
            'マカオ薬物監督局・マカオ特別行政区の医薬品検索（ISAF）</a>：公式の検索入口のみを掲載し、'
            '当サイトはデータを複製していません。</li>'
            '<li><a href="https://nedrug.mfds.go.kr/" target="_blank" rel="noopener">'
-           '韓国・食品医薬品安全処（MFDS）の「의약품안전나라」</a>：公式の検索入口のみを掲載しています。'
-           '韓国のデータは data.go.kr での本人登録が必要で、当サイトには未収録です。</li></ul>'),
+           '韓国・食品医薬品安全処（MFDS）の「의약품안전나라」</a></li></ul>'),
     "cs": ('<h2>Oficiální vyhledávací vstupy</h2><ul>'
            '<li><a href="https://www.isaf.gov.mo" target="_blank" rel="noopener">'
            'Zdravotní úřad Macao (ISAF) — vyhledávání léčivých přípravků v Macau</a>: pouze odkaz na '
            'oficiální vyhledávání; tento web tato data nekopíruje.</li>'
            '<li><a href="https://nedrug.mfds.go.kr/" target="_blank" rel="noopener">'
-           'MFDS 의약품안전나라 (Korea)</a>: pouze odkaz na oficiální vyhledávání; korejská data '
-           'vyžadují osobní registraci na data.go.kr a zatím zde nejsou zahrnuta.</li></ul>'),
+           'MFDS 의약품안전나라 (Korea)</a></li></ul>'),
     "lv": ('<h2>Oficiālās meklēšanas vietnes</h2><ul>'
            '<li><a href="https://www.isaf.gov.mo" target="_blank" rel="noopener">'
            'Makao Veselības pārvalde (ISAF) — zāļu meklēšana Makao īpašajā administratīvajā reģionā</a>: '
            'tikai saite uz oficiālo meklēšanu; šī vietne šos datus nekopē.</li>'
            '<li><a href="https://nedrug.mfds.go.kr/" target="_blank" rel="noopener">'
-           'MFDS 의약품안전나라 (Koreja)</a>: tikai saite uz oficiālo meklēšanu; Korejas datiem '
-           'nepieciešama personīga reģistrācija data.go.kr vietnē, un tie šeit vēl nav iekļauti.</li></ul>'),
+           'MFDS 의약품안전나라 (Koreja)</a></li></ul>'),
     # LANG1-A（v1.2.8）：nb / ms 同规则（`_official_links_html()` 按 I18N_REQUIRED_LANGS
     # 逐语取块，缺一种语言就直接 KeyError 掐掉整次构建）。
     "nb": ('<h2>Offisielle søkeinnganger</h2><ul>'
@@ -21674,24 +21732,46 @@ _OFFICIAL_LINKS = {
            'Macao helsemyndighet (ISAF) — legemiddelsøk for Macao SAR</a>: kun lenke til det '
            'offisielle søket; dette nettstedet kopierer ikke dataene.</li>'
            '<li><a href="https://nedrug.mfds.go.kr/" target="_blank" rel="noopener">'
-           'MFDS 의약품안전나라 (Sør-Korea)</a>: kun lenke til det offisielle søket; koreanske data '
-           'krever personlig registrering på data.go.kr og er ikke innlest her ennå.</li></ul>'),
+           'MFDS 의약품안전나라 (Sør-Korea)</a></li></ul>'),
     "ms": ('<h2>Pintu carian rasmi</h2><ul>'
            '<li><a href="https://www.isaf.gov.mo" target="_blank" rel="noopener">'
            'Jabatan Kesihatan Macao (ISAF) — carian ubat SAR Macao</a>: pautan ke carian rasmi '
            'sahaja; laman ini tidak menyalin datanya.</li>'
            '<li><a href="https://nedrug.mfds.go.kr/" target="_blank" rel="noopener">'
-           'MFDS 의약품안전나라 (Korea)</a>: pautan ke carian rasmi sahaja; data Korea memerlukan '
-           'pendaftaran peribadi di data.go.kr dan belum dimasukkan di sini.</li></ul>'),
+           'MFDS 의약품안전나라 (Korea)</a></li></ul>'),
 }
 
 
 
 
+_KR_NOTE_KEY = "coverage.kr_official"
+_KR_NOTE_ATTR = "data-i18n"
+
+
 def _official_links_html() -> str:
-    """MO ISAF / KR MFDS 官方查询入口（六语块；只链接、不复制数据）。"""
-    return "".join(f'<div class="lang-block" data-lang-block="{lang}">{_OFFICIAL_LINKS[lang]}</div>'
-                   for lang in I18N_REQUIRED_LANGS)
+    """MO ISAF / KR MFDS 官方查询入口（11 语块；只链接、不复制数据）。
+
+    v1.2.12（COV1）：韩国说明不再写死在 `_OFFICIAL_LINKS` 里，而是在这里插到每个语块的
+    最后一条 <li> 内，做成带 data-i18n 的 span（键 `coverage.kr_official`，文案在 COV1_I18N、
+    11 语各一份，构建期 `_assert_i18n_complete()` 会校验键集齐全），切语言时跟着界面语言走。
+    """
+    blocks = []
+    for lang in I18N_REQUIRED_LANGS:
+        note = COV1_I18N[_KR_NOTE_KEY][lang]
+        span = f'<span {_KR_NOTE_ATTR}="{_KR_NOTE_KEY}">{note}</span>'
+        html = _OFFICIAL_LINKS[lang]
+        cut = html.rfind("</li></ul>")
+        if cut >= 0:
+            html = html[:cut] + span + html[cut:]
+        blocks.append(f'<div class="lang-block" data-lang-block="{lang}">{html}</div>')
+    return "".join(blocks)
+
+
+def _install_cov1_i18n() -> None:
+    """v1.2.12（COV1）：覆盖页韩国说明注入 11 份 I18N（与 R1_I18N 同一条路）。"""
+    for _key, _names in COV1_I18N.items():
+        for _lang, _text in _names.items():
+            I18N.setdefault(_lang, {})[_key] = _text
 
 
 def _market_ui_meta(code: str) -> dict:
@@ -21845,9 +21925,23 @@ def build_coverage_page(db: sqlite3.Connection, coverage, source_cover=()) -> No
     head = _page_head("../", f'<h1 data-i18n="coverage.title">{esc(T["coverage.title"])}</h1>',
                       crumb="coverage")
     official_blocks = _official_links_html()
+    # v1.2.12（COV1）：同一份文案渲两遍 —— 桌面平铺版（.covwide）+ 手机折叠版（.covfold）。
+    # 只在 ≤480 用 CSS 切换（见样式表 .covwide/.covfold），不新增 i18n 键、不改文案。
+    intro_wide = (f'<p class="sub covwide" data-i18n="coverage.intro">'
+                  f'{esc(T["coverage.intro"])}</p>')
+    intro_fold = (f'<details class="covfold"><summary data-i18n="coverage.intro">'
+                  f'{esc(T["coverage.intro"])}</summary>'
+                  f'<p class="sub covfoldbody" data-i18n="coverage.intro">'
+                  f'{esc(T["coverage.intro"])}</p></details>')
+    notice_wide = (f'<div class="notice covwide" data-i18n="coverage.notice">'
+                   f'{esc(T["coverage.notice"])}</div>')
+    notice_fold = (f'<details class="covfold covfold-notice"><summary data-i18n="coverage.notice">'
+                   f'{esc(T["coverage.notice"])}</summary>'
+                   f'<div class="notice covfoldbody" data-i18n="coverage.notice">'
+                   f'{esc(T["coverage.notice"])}</div></details>')
     body = f"""{head}
-<p class="sub" data-i18n="coverage.intro">{esc(T["coverage.intro"])}</p>
-<div class="notice" data-i18n="coverage.notice">{esc(T["coverage.notice"])}</div>
+{intro_wide}{intro_fold}
+{notice_wide}{notice_fold}
 <div class="covtools"><button type="button" data-covsort="products" data-i18n="coverage.sort_products">By products</button>
 <button type="button" data-covsort="market" data-i18n="coverage.sort_market">By market</button></div>
 <div class="tablewrap"><table class="res coverage-table" id="covtable"><thead><tr>
@@ -25357,6 +25451,8 @@ def main() -> None:
     _install_nb_ms()
     # R1（v1.2.10）：结果页三层文案必须在 nb/ms 建表之后注入（否则 nb/ms 缺这 13 个键）。
     _install_r1_i18n()
+    # v1.2.12（COV1）：覆盖页韩国的官方入口说明（同样必须在 nb/ms 之后）。
+    _install_cov1_i18n()
     # R4（v0.12.1）：首页「最近更新」的一句话变化改走 data-i18n（键 `rel.<version>`），
     # 让根页被 ?lang=/localStorage 切语言时也跟随界面语言（原来只有服务端按路径渲染的静态度）。
     _inject_release_liners()
