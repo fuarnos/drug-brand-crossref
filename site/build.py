@@ -1201,6 +1201,13 @@ FR_I18N: dict[str, str] = {
     "nav.crumbs": "Fil d’Ariane",
     "drug.summary": "Enregistrements de ce principe actif, par pays (identité uniquement).",
     "name.summary": "Produits enregistrés sous ce nom, par marché (identité uniquement).",
+    "name.sec_overview": "Aperçu des produits",
+    "name.sec_preps": "Préparations",
+    "name.sec_markets": "Différences entre marchés",
+    "name.sec_reg": "Détails d'enregistrement",
+    "name.ov_products": "produits",
+    "name.ov_ingredients": "principes actifs",
+    "name.ov_forms": "formes galéniques",
     "maker.summary": "Produits enregistrés par ce fabricant, par marché.",
     "about.summary": "Ce qu’est ce site, les règles qu’il suit et l’origine des données.",
     "lf.applied": "Filtres appliqués",
@@ -2170,6 +2177,13 @@ UI_I18N = {
         "nav.crumbs": "Breadcrumb",
         "drug.summary": "Records for this ingredient, by country (identity only).",
         "name.summary": "Products recorded under this name, by market (identity only).",
+        "name.sec_overview": "Product overview",
+        "name.sec_preps": "Preparations",
+        "name.sec_markets": "Market differences",
+        "name.sec_reg": "Registration details",
+        "name.ov_products": "products",
+        "name.ov_ingredients": "active ingredients",
+        "name.ov_forms": "dosage forms",
         "maker.summary": "Products registered by this manufacturer, by market.",
         "about.summary": "What this site is, the rules it follows, and where the data comes from.",
         # L9（v0.12.2）：成分页「已选条件」标签条
@@ -2381,6 +2395,13 @@ UI_I18N = {
         "nav.crumbs": "Ruta de navegación",
         "drug.summary": "Registros de este principio activo, por país (solo identidad).",
         "name.summary": "Productos registrados con este nombre, por mercado (solo identidad).",
+        "name.sec_overview": "Resumen de productos",
+        "name.sec_preps": "Preparaciones",
+        "name.sec_markets": "Diferencias por mercado",
+        "name.sec_reg": "Datos de registro",
+        "name.ov_products": "productos",
+        "name.ov_ingredients": "principios activos",
+        "name.ov_forms": "formas farmacéuticas",
         "maker.summary": "Productos registrados por este fabricante, por mercado.",
         "about.summary": "Qué es este sitio, qué reglas sigue y de dónde vienen los datos.",
         "lf.applied": "Filtros aplicados",
@@ -2562,6 +2583,13 @@ UI_I18N = {
         "nav.crumbs": "面包屑导航",
         "drug.summary": "这个成分在各国的登记记录（只做身份对应）。",
         "name.summary": "这个名称下登记的各国产品（只做身份对应）。",
+        "name.sec_overview": "产品概览",
+        "name.sec_preps": "具体制剂",
+        "name.sec_markets": "市场差异",
+        "name.sec_reg": "登记详情",
+        "name.ov_products": "产品",
+        "name.ov_ingredients": "活性成分",
+        "name.ov_forms": "剂型",
         "maker.summary": "这个厂家登记的各国产品。",
         "about.summary": "这个站点是什么、遵循哪些规则、数据从哪里来。",
         "lf.applied": "已选条件",
@@ -2848,6 +2876,13 @@ UI_I18N = {
         "nav.crumbs": "麵包屑導覽",
         "drug.summary": "這個成分在各國的登記記錄（只做身分對應）。",
         "name.summary": "這個名稱下登記的各國產品（只做身分對應）。",
+        "name.sec_overview": "產品概覽",
+        "name.sec_preps": "具體製劑",
+        "name.sec_markets": "市場差異",
+        "name.sec_reg": "登記詳情",
+        "name.ov_products": "產品",
+        "name.ov_ingredients": "活性成分",
+        "name.ov_forms": "劑型",
         "maker.summary": "這個廠家登記的各國產品。",
         "about.summary": "這個站點是什麼、遵循哪些規則、資料從哪裡來。",
         "lf.applied": "已選條件",
@@ -4307,6 +4342,13 @@ KO_I18N: dict[str, str] = {
     'name.single_note': '이 이름에는 아직 제품 기록이 하나뿐입니다.',
     'name.strength': '함량',
     'name.summary': '이 이름으로 등록된 제품을 시장별로(정체성 정보만).',
+    'name.sec_overview': '제품 개요',
+    'name.sec_preps': '구체적 제형',
+    'name.sec_markets': '시장별 차이',
+    'name.sec_reg': '등록 세부 정보',
+    'name.ov_products': '제품',
+    'name.ov_ingredients': '유효 성분',
+    'name.ov_forms': '제형',
     'name.warning': '이름은 같지만 즉시방출과 서방출 — 호환되지 않습니다.',
     'nav.about': '소개',
     'nav.all_categories': '전체 카테고리 및 ATC',
@@ -5008,6 +5050,13 @@ JA_I18N: dict[str, str] = {
     'name.specs_one': '含量 1 種',
     'name.strength': '含量',
     'name.summary': 'この名前で記録された製品を市場別に表示（同一性のみ）。',
+    'name.sec_overview': '製品の概要',
+    'name.sec_preps': '具体的な製剤',
+    'name.sec_markets': '市場ごとの違い',
+    'name.sec_reg': '登録の詳細',
+    'name.ov_products': '製品',
+    'name.ov_ingredients': '有効成分',
+    'name.ov_forms': '剤形',
     'name.warning': '同じ名前でも即放性と徐放性は異なり、互換性はありません。',
     'nav.about': 'このサイトについて',
     'nav.all_categories': 'すべてのカテゴリと ATC',
@@ -5707,6 +5756,13 @@ CS_I18N: dict[str, str] = {
     'name.specs_one': '1 síla',
     'name.strength': 'Síla',
     'name.summary': 'Produkty evidované pod tímto názvem, podle trhu (pouze identita).',
+    'name.sec_overview': 'Přehled produktů',
+    'name.sec_preps': 'Přípravky',
+    'name.sec_markets': 'Rozdíly mezi trhy',
+    'name.sec_reg': 'Podrobnosti o registraci',
+    'name.ov_products': 'produkty',
+    'name.ov_ingredients': 'účinné látky',
+    'name.ov_forms': 'lékové formy',
     'name.warning': 'Stejný název, ale okamžité versus upravené uvolňování — nejsou vzájemně zaměnitelné.',
     'nav.about': 'O projektu',
     'nav.all_categories': 'Všechny kategorie a ATC',
@@ -6402,6 +6458,13 @@ LV_I18N: dict[str, str] = {
     'name.specs_one': '1 stiprums',
     'name.strength': 'Stiprums',
     'name.summary': 'Produkti, kas reģistrēti ar šo nosaukumu, pa tirgiem (tikai identitāte).',
+    'name.sec_overview': 'Produktu pārskats',
+    'name.sec_preps': 'Zāļu formas',
+    'name.sec_markets': 'Atšķirības tirgos',
+    'name.sec_reg': 'Reģistrācijas informācija',
+    'name.ov_products': 'produkti',
+    'name.ov_ingredients': 'aktīvās vielas',
+    'name.ov_forms': 'zāļu formas',
     'name.warning': 'Vienāds nosaukums, bet tūlītēja vai modificēta izdalīšanās — nav savstarpēji aizstājami.',
     'nav.about': 'Par vietni',
     'nav.all_categories': 'Visas kategorijas un ATC',
@@ -7121,6 +7184,13 @@ NB_I18N: dict[str, str] = {
     "name.specs_one": "1 styrke",
     "name.strength": "Styrke",
     "name.summary": "Produkter registrert under dette navnet, per marked (bare identitet).",
+    "name.sec_overview": "Produktoversikt",
+    "name.sec_preps": "Preparater",
+    "name.sec_markets": "Forskjeller mellom markeder",
+    "name.sec_reg": "Registreringsdetaljer",
+    "name.ov_products": "produkter",
+    "name.ov_ingredients": "virkestoffer",
+    "name.ov_forms": "doseformer",
     "name.warning": "Samme navn, men hurtig- mot depottilsetting — ikke utskiftbart.",
     "nav.about": "Om",
     "nav.all_categories": "Alle kategorier og ATC",
@@ -7867,6 +7937,13 @@ MS_I18N: dict[str, str] = {
     "name.specs_one": "1 kekuatan",
     "name.strength": "Kekuatan",
     "name.summary": "Produk direkodkan di bawah nama ini, mengikut pasaran (identiti sahaja).",
+    "name.sec_overview": "Gambaran produk",
+    "name.sec_preps": "Persediaan",
+    "name.sec_markets": "Perbezaan pasaran",
+    "name.sec_reg": "Butiran pendaftaran",
+    "name.ov_products": "produk",
+    "name.ov_ingredients": "bahan aktif",
+    "name.ov_forms": "bentuk dos",
     "name.warning": "Nama sama, tetapi pelepasan segera berbanding pelepasan diubah — tidak boleh ditukar ganti.",
     "nav.about": "Tentang",
     "nav.all_categories": "Semua kategori dan ATC",
@@ -11477,6 +11554,11 @@ nav a{min-height:44px;display:inline-flex;align-items:center}
 .name-more>summary::-webkit-details-marker{display:none}
 .name-more>summary:after{content:"▾";margin-left:6px;color:var(--muted);font-size:14px}
 .name-more[open]>summary:after{content:"▴"}
+.nsec{margin:20px 0 4px}
+.nsec>h2{font-size:16px;margin:0 0 8px}
+.nstats{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:0}
+.nstats li{display:flex;align-items:baseline;gap:6px;font-size:16px;color:var(--muted)}
+.nstats b{font-size:18px;color:var(--text);font-variant-numeric:tabular-nums}
 /* P0-9：成分页筛选器默认收起（details 由 JS 包） */
 .mf-slot{min-height:44px}
 .mf-details{margin:10px 0 6px;border:1px solid var(--line);border-radius:12px;background:#fff}
@@ -18828,6 +18910,54 @@ def _name_product_table(rows: list, T: dict) -> str:
             f'</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
 
 
+def _name_reg_table(rows: list, T: dict) -> str:
+    """L10（v1.2.14）：商品名页「登记详情」——每个市场取前几条记录（市场/剂型/包装/批准号/状态/持有人/来源）。
+
+    与 `_name_product_table` 的区别：这里按产品取行、不展开成分规格，用于
+    多包装名字页（`single_table` 只覆盖「只有 1 个包装」的名字）。
+    """
+    if not rows:
+        return ""
+    body = []
+    for (mk, pid, approval, status, mah, src, dosage, form_base, pack) in rows:
+        form_html = _form_display(form_base or "", dosage or "")
+        maker = ""
+        if mah:
+            info = MAKERS.get(norm_maker(mah))
+            if info and info["has"]:
+                maker = (f'<a class="maker-link" href="../maker/{esc(info["slug"])}.html">'
+                         f'{esc(mah)}</a>')
+            else:
+                maker = f'<span class="maker-plain">{esc(mah)}</span>'
+        else:
+            maker = "—"
+        src_html = (f'<a href="{esc(src)}" target="_blank" rel="noopener">'
+                    f'{esc(src.split("//")[-1].split("/")[0])}</a>') if src else "—"
+        body.append(
+            f'<tr><td data-label="{esc(T["a1.market"])}" data-i18n-label="a1.market">'
+            f'<a class="p-rec" href="{product_href(pid, "../")}" title="{esc(pid)}" '
+            f'{_pa("product.record", "aria")} aria-label="{esc(T["product.record"])}">'
+            f'{esc(mk)}</a></td>'
+            f'<td data-label="{esc(T["name.form"])}" data-i18n-label="name.form">{form_html}</td>'
+            f'<td data-label="{esc(T["a1.pack"])}" data-i18n-label="a1.pack">'
+            f'{esc(pack) if pack else "—"}</td>'
+            f'<td data-label="{esc(T["a1.approval"])}" data-i18n-label="a1.approval">'
+            f'{esc(approval) if approval else "—"}</td>'
+            f'<td data-label="{esc(T["a1.status"])}" data-i18n-label="a1.status">'
+            f'{_status_span_html(status, T)}</td>'
+            f'<td data-label="{esc(T["col.mah"])}" data-i18n-label="col.mah">{maker}</td>'
+            f'<td data-label="{esc(T["a1.source"])}" data-i18n-label="a1.source">{src_html}</td></tr>')
+    return ('<div class="tablewrap"><table class="res"><thead><tr>'
+            f'<th data-i18n="a1.market">{esc(T["a1.market"])}</th>'
+            f'<th data-i18n="name.form">{esc(T["name.form"])}</th>'
+            f'<th data-i18n="a1.pack">{esc(T["a1.pack"])}</th>'
+            f'<th data-i18n="a1.approval">{esc(T["a1.approval"])}</th>'
+            f'<th data-i18n="a1.status">{esc(T["a1.status"])}</th>'
+            f'<th data-i18n="col.mah">{esc(T["col.mah"])}</th>'
+            f'<th data-i18n="a1.source">{esc(T["a1.source"])}</th>'
+            f'</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
+
+
 def _release_variant_notice(subs: dict) -> str:
     """名字页顶部「释放方式」提示（T16/H1）：锁不到具体记录时只描述记录状况，不下结论。
 
@@ -18975,6 +19105,19 @@ def build_name_pages(db: sqlite3.Connection, entries, data: dict,
                    GROUP BY key_id HAVING COUNT(DISTINCT product_id) = 1)
                ORDER BY pn.key_id, p.country, p.product_id, pc.ord"""):
         single_rows.setdefault(r[0], []).append(tuple(r[1:]))
+    # L10（v1.2.14）：登记详情段的数据 —— 每个名称最多 8 条产品记录（多包装名字页用）。
+    _trade_rows: dict[str, list[tuple]] = {}
+    for r in db.execute(
+            """SELECT * FROM (
+                   SELECT pn.key_id, COALESCE(p.country, p.region) AS mk, p.product_id,
+                          p.approval_id, p.status, p.mah, p.source_url,
+                          p.dosage_form, p.form_base, p.pack,
+                          ROW_NUMBER() OVER (PARTITION BY pn.key_id
+                                             ORDER BY (p.approval_id IS NULL), p.product_id) AS rn
+                     FROM product_name pn JOIN product p ON p.product_id = pn.product_id
+                    WHERE pn.name_type = 'trade'
+               ) WHERE rn <= 8"""):
+        _trade_rows.setdefault(r[0], []).append(tuple(r[1:10]))  # 丢掉 rn
 
     for e in entries:
         if not e["u"]:
@@ -19078,12 +19221,71 @@ def build_name_pages(db: sqlite3.Connection, entries, data: dict,
         alts = _dedupe_variants(e["d"], variants.get(e["k"], []))
         also_bit = ('<span data-i18n="name.also">Also written as</span>: '
                     + esc('、'.join(alts)) + ' · ') if alts else ""
+        # L10（v1.2.14）：四段结构 —— 产品概览 → 具体制剂 → 市场差异 → 登记详情。
+        # 只渲染已聚合的事实（e["n"] / d["subs"] / d["countries"] / _trade_rows），不新查数、不猜。
+        _T = I18N["en"]
+        _subs = d.get("subs") or {}
+        _forms_all: set = set()
+        for _g in _subs.values():
+            _forms_all |= set(_g.get("f") or ())
+        _stats = []
+        for _n, _k in ((e.get("n") or 0, "name.ov_products"),
+                       (len(_subs), "name.ov_ingredients"),
+                       (len(d.get("countries") or ()), "name.countries"),
+                       (len(_forms_all), "name.ov_forms")):
+            if _n:
+                _stats.append(f'<li><b>{_n:,}</b><span data-i18n="{_k}">{esc(_T[_k])}</span></li>')
+        _overview = (f'<section class="nsec"><h2 data-i18n="name.sec_overview">'
+                     f'{esc(_T["name.sec_overview"])}</h2>'
+                     f'<ul class="nstats">{"".join(_stats)}</ul></section>') if _stats else ""
+        _mk_rows = []
+        for _mk in sorted(d.get("countries") or ()):
+            _sids = [_sid for _sid, _g in _subs.items() if _mk in (_g.get("country") or ())]
+            if not _sids:
+                continue
+            _nm: list[str] = []
+            for _sid in _sids:
+                _inn = (_subs[_sid].get("inn") or "").strip()
+                if _inn and _inn not in _nm:
+                    _nm.append(_inn)
+            _fm: set = set()
+            _sp_all: set = set()
+            for _sid in _sids:
+                _fm |= set(_subs[_sid].get("f") or ())
+                _sp_all |= set(_subs[_sid].get("s") or ())
+            _mk_rows.append((_mk, _nm, _fm, _sp_all))
+        _market_sec = ""
+        if len(_mk_rows) >= 2:
+            _rows = []
+            for _mk, _nm, _fm, _sp_all in _mk_rows:
+                _nmtxt = "、".join(_nm[:3])
+                if len(_nm) > 3:
+                    _nmtxt += f" +{len(_nm) - 3}"
+                _rows.append(
+                    f'<tr><td>{esc(_country_label(_mk, "en"))}</td><td>{esc(_nmtxt)}</td>'
+                    f'<td>{_label_join("form", sorted(_fm))}</td>'
+                    f'<td>{len(_sp_all) if _sp_all else "—"}</td></tr>')
+            _market_sec = (f'<section class="nsec"><h2 data-i18n="name.sec_markets">'
+                           f'{esc(_T["name.sec_markets"])}</h2><div class="tablewrap">'
+                           f'<table class="res"><thead><tr>'
+                           f'<th data-i18n="a1.market">{esc(_T["a1.market"])}</th>'
+                           f'<th data-i18n="col.ing">{esc(_T["col.ing"])}</th>'
+                           f'<th data-i18n="name.form">{esc(_T["name.form"])}</th>'
+                           f'<th data-i18n="name.strength">{esc(_T["name.strength"])}</th>'
+                           f'</tr></thead><tbody>{"".join(_rows)}</tbody></table></div></section>')
+        _preps_sec = (f'<section class="nsec"><h2 data-i18n="name.sec_preps">'
+                      f'{esc(_T["name.sec_preps"])}</h2>{cards_html}{none_ing}{cn_granularity}</section>')
+        _reg_html = single_table or (_name_reg_table(_trade_rows.get(e["k"], []), _T)
+                                     if _trade_rows.get(e["k"]) else "")
+        _reg_sec = (f'<section class="nsec"><h2 data-i18n="name.sec_reg">'
+                    f'{esc(_T["name.sec_reg"])}</h2>{_reg_html}</section>') if _reg_html else ""
+
         # L7（v0.12.1）：统一页头四件套（名字页 77k 页，页头保持极简：不传 summary 之外的块）
         head = _page_head("../", f'<h1>{esc(e["d"])}</h1>', summary_key="name.summary",
                           search_mode="quiet", prefill=e["d"])
         body = f"""{head}<p class="sub">{('<span class="st-text" data-i18n="brand.none">'
                  + esc(I18N["en"]["brand.none"]) + '</span> · ') if e.get("t") != 1 else ''}{also_bit}<span data-i18n="name.found">Found in</span>: {esc('、'.join(sorted(d['countries'])))}</p>
-{banner}{gen_notice}{cards_html}{none_ing}{cn_granularity}{_family_block(e, families, displays, variants, page_keys, data)}{single_table}"""
+{banner}{gen_notice}{_overview}{_preps_sec}{_market_sec}{_reg_sec}{_family_block(e, families, displays, variants, page_keys, data)}"""
         if single:
             # v0.13.8：六语块（name.single_note 在 fr/ko 字典里已存在）
             # LANG1-A（v1.2.8）：长尾页只出 v1.2.7 的 9 语。
