@@ -113,6 +113,12 @@
                         "added":  "2026-12-17",
                         "expires":  "2027-01-16",
                         "source":  "collect"
+                    },
+                    {
+                        "name":  "boot.fd71cf4d17.js",
+                        "added":  "2026-12-17",
+                        "expires":  "2027-01-16",
+                        "source":  "collect"
                     }
                 ]
 }
