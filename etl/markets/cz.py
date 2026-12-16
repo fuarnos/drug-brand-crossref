@@ -96,10 +96,10 @@ UA = {"User-Agent": "drug-brand-crossref/0.2 (public-data research)"}
 DATASET_PAGE = ("https://opendata.sukl.gov.cz/katalog-otevrenych-dat/"
                 "databaze-lecivych-pripravku-dlp")
 TERMS_PAGE = "https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat"
-ZIP_URL = "https://opendata.sukl.gov.cz/soubory/SOD20261027/DLP20261027.zip"
+ZIP_URL = "https://opendata.sukl.gov.cz/soubory/SOD20261215/DLP20261215.zip"
 DICT_URL = "https://opendata.sukl.gov.cz/soubory/DLP_datove_rozhrani20260701.csv"
-RAW = ROOT / "data" / "raw" / "cz_sukl_20261112"
-ZIP_PATH = RAW / "DLP20261027.zip"
+RAW = ROOT / "data" / "raw" / "cz_sukl_20261215"
+ZIP_PATH = RAW / "DLP20261215.zip"
 WORK = ROOT / ".tmp" / "cz-ingest"
 LICENSE_DIR = RAW / "license"
 CSV_ENCODING = "cp1250"          # 实测；按 UTF-8 读会出替换字符
@@ -673,8 +673,8 @@ def dry_run(db_path: Path) -> int:
 # 写库 / 回滚（M1 数据窗口，2026-11-16；照 etl/ingest_eu.py 三段式）
 # ---------------------------------------------------------------------------
 SOURCE_ID = "sukl_dlp"
-RETRIEVED_AT = "2026-11-11"          # fetch_meta.json 的抓取日（快照 DLP20261027）
-DATA_AS_OF = "2026-11-01"            # dlp_platnost.platnost_od = 01.11.2026（源自己的有效期）
+RETRIEVED_AT = "2026-12-16"          # fetch_meta.json 抓取日（2026-12-16T19:23Z；快照 DLP20261215）
+DATA_AS_OF = "2026-12-15"            # dlp_platnost.platnost_od = 15.12.2026（源自己的有效期）
 REAL_DB = ROOT / "data" / "drugs.db"
 WHO_CSV = ROOT / "data" / "who_inn_names.csv"
 MANIFEST_DEFAULT = ROOT / "data" / "sources" / "cz_ingest_manifest_20261116.json"
@@ -685,7 +685,7 @@ SOURCE_META = {
     "license_url": TERMS_PAGE,
     "retrieved_at": RETRIEVED_AT,
     "data_as_of": DATA_AS_OF,
-    "data_as_of_note": "DLP 快照 DLP20261027 的 dlp_platnost.platnost_od=01.11.2026；抓取 2026-11-11",
+    "data_as_of_note": "DLP 快照 DLP20261215 的 dlp_platnost.platnost_od=15.12.2026（platnost_do=31.12.2026）；抓取 2026-12-16",
     "notes": "捷克药品注册库 DLP 事实表（商品名/成分/规格/剂型/途径/ATC/状态）；"
              "SPC/PIL/OBALY 第三方文档不取不发布；排除 FSMP/PZLU；注册 ≠ 当前在售。",
 }

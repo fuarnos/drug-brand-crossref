@@ -124,7 +124,7 @@ URL_STATUS = "https://dati.zva.gov.lv/zalu-registrs/export/zr-prd-status.csv"
 URL_DATASET = "https://data.gov.lv/dati/lv/dataset/latvijas-zalu-registrs"
 URL_CKAN = ("https://data.gov.lv/api/3/action/package_search"
             "?q=Latvijas%20Z%C4%81%C4%BCu%20re%C4%A3istrs")
-RAW = ROOT / "data" / "raw" / "lv_zalu_20261112"
+RAW = ROOT / "data" / "raw" / "lv_zalu_20261216"
 ZIP_PATH = RAW / "HumanProducts.xml.zip"
 STATUS_PATH = RAW / "zr-prd-status.csv"
 FETCH_META = RAW / "fetch_meta.json"
@@ -829,8 +829,8 @@ def cmd_dry_run(args: argparse.Namespace) -> int:
 # 口径（不猜）：一条 XML `<product>` 是**包装级**条目，同一 `authorisation_no` 只写 1 个产品
 # （40,600 包装 → 18,766 注册号）；成分全部映射成功才写；强度只按来源 `strength` 原文，
 # 解析段数与成分数对不上就留空；不建新成分（LV 这一轮只做「已有成分精确映射」）。
-RETRIEVED_AT = "2026-11-11"          # fetch_meta.json 抓取日（ZIP Last-Modified 2026-11-11）
-DATA_AS_OF = "2026-11-11"
+RETRIEVED_AT = "2026-12-16"          # 抓取日（UTC，2026-12-16）；ZIP Last-Modified 2026-12-16 06:40 UTC
+DATA_AS_OF = "2026-12-16"
 REAL_DB = DEFAULT_DB
 MANIFEST_DEFAULT = ROOT / "data" / "sources" / "lv_ingest_manifest_20261116.json"
 SOURCE_META = {
@@ -840,7 +840,7 @@ SOURCE_META = {
     "license_url": LICENCE["url"],
     "retrieved_at": RETRIEVED_AT,
     "data_as_of": DATA_AS_OF,
-    "data_as_of_note": "导出文件 Last-Modified 2026-11-11；快照抓取 2026-11-11T17:58Z（fetch_meta.json）",
+    "data_as_of_note": "导出文件 Last-Modified 2026-12-16（ZIP 06:40 UTC / status 18:31 UTC）；快照抓取 2026-12-16（fetch_meta.json）",
     "notes": "拉脱维亚国家药品注册库（包装级 40,600 行 → 按注册号 18,766 个产品）；"
              "CC0 仍按惯例署名 ZVA；授权/收载 ≠ 当前在售"
              "（status/prd_removed/sell_stop_date 三开关联合判）。",

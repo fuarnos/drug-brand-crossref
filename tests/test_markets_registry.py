@@ -312,7 +312,7 @@ class TestMarkets(RegistryBase):
         # NLOD 2.0 的署名义务不变；母语界面到位后不再登记 nb/no 缺口
         self.assertEqual([], row["ui_language_gaps"])
         self.assertEqual(11, len(row["ui_languages"]))
-        self.assertEqual("2026-11-10", row["data_as_of"])
+        self.assertEqual("2026-12-08", row["data_as_of"])
         for lang in ("en", "es", "zh", "zh-Hant", "fr", "ko", "ja", "cs", "lv"):
             self.assertTrue((m.name.get(lang) or "").strip(),
                             f"NO 缺 name.{lang}")
@@ -332,7 +332,7 @@ class TestMarkets(RegistryBase):
         row = self.market_dict("KR")
         self.assertEqual([], row["ui_language_gaps"])
         self.assertEqual(11, len(row["ui_languages"]))
-        self.assertEqual("2026-08-31", row["data_as_of"])
+        self.assertEqual("2026-11-30", row["data_as_of"])
         for lang in ("en", "es", "zh", "zh-Hant", "fr", "ko", "ja", "cs", "lv"):
             self.assertTrue((m.name.get(lang) or "").strip(), f"KR 缺 name.{lang}")
 

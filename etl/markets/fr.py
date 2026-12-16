@@ -105,7 +105,7 @@ DATAGOUV_PAGE = ("https://www.data.gouv.fr/datasets/"
                  "base-de-donnees-publique-des-medicaments-base-officielle")
 LICENCE_URL = "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
 LICENCE_TEXT_URL = "https://www.data.gouv.fr/fr/licences"
-RAW = ROOT / "data" / "raw" / "fr_bdpm_20261112"
+RAW = ROOT / "data" / "raw" / "fr_bdpm_20261217"
 LICENSE_DIR = RAW / "license"
 FETCH_META = RAW / "fetch_meta.json"
 WORK = ROOT / ".tmp" / "fr-ingest"
@@ -121,8 +121,8 @@ SOURCE_META = {
     "url": DOWNLOAD_PAGE,
     "license": "Licence Ouverte / Open Licence 2.0 (etalab-2.0)",
     "license_url": DOWNLOAD_PAGE,
-    "data_as_of": "2026-11-03",
-    "data_as_of_note": "BDPM 下载页「Dernière mise à jour le 03/11/2026」",
+    "data_as_of": "2026-11-30",
+    "data_as_of_note": "BDPM 下载页「Dernière mise à jour le 30/11/2026」（fetch_meta.page_last_update；文件条目另标 16/12/2026）",
     "notes": "法国 BDPM 整库文件（CIS / CIS_COMPO / CIS_CIP / CIS_GENER）：商品名/剂型/途径/"
              "成分+剂量/包装；页面须署名 + 数据更新日期；不是「在售」记录",
 }

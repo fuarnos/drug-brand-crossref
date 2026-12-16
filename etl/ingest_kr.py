@@ -97,11 +97,11 @@ UA = ("drug-brand-crossref/0.2 (public-data research; +https://drugcrossref.com/
 
 RAW = ROOT / "data" / "raw" / "kr"
 SNAPSHOT_SUBDIR = "20261122"          # data-scout 2026-11-22 的落盘目录（复用，不重复下载）
-STD_NAME = "hira_yakga_stdcode_20260831.csv"
+STD_NAME = "hira_yakga_stdcode_20261130.csv"
 ING_NAME = "hira_yakga_ingredient_20261105.csv"
-DATA_AS_OF = "2026-08-31"             # 标准码文件基准日（파일명 …20260831）
+DATA_AS_OF = "2026-11-30"             # 标准码文件基准日（파일명 …20261130）
 ING_DATA_AS_OF = "2026-11-05"         # 成分文件（연간）发布日期
-RETRIEVED_AT = "2026-11-22"           # 北京时间抓取日（data-scout 落盘 2026-11-21 本地 / 11-22 北京）
+RETRIEVED_AT = "2026-12-17"           # 北京时间抓取日（2026-12-17 窗口下载）
 FETCH_META = RAW / "fetch_meta.json"
 WORK = ROOT / ".tmp" / "kr-ingest"
 DB = ROOT / "data" / "drugs.db"
@@ -110,7 +110,7 @@ REAL_DB = DB
 # 超过 data/sources 的「小快照」口径 → 放 data/raw/kr/（gitignored，不入库）。
 MANIFEST_DIR = RAW
 STD_DOWNLOAD = ("https://www.data.go.kr/cmm/cmm/fileDownload.do"
-                "?atchFileId=FILE_000000007666876&fileDetailSn=1")
+                "?atchFileId=FILE_000000007784724&fileDetailSn=1")
 ING_DOWNLOAD = ("https://www.data.go.kr/cmm/cmm/fileDownload.do"
                 "?atchFileId=FILE_000000007759104&fileDetailSn=1")
 ENCODING = "cp949"                    # 实测：UTF-8 解码会出替换字符

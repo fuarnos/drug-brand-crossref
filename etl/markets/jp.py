@@ -85,7 +85,7 @@ LIST_PAGE = f"{BASE}/topics/2026/04/tp20260401-01.html"
 FILE_URL = f"{BASE}/topics/2026/04/xls/{{name}}"
 COPYRIGHT_PAGE = f"{BASE}/chosakuken/index.html"
 PDL_URL = "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
-RAW = ROOT / "data" / "raw" / "jp_yakka_20261112"
+RAW = ROOT / "data" / "raw" / "jp_yakka_20261215"
 LICENSE_DIR = RAW / "license"
 FETCH_META = RAW / "fetch_meta.json"
 WORK = ROOT / ".tmp" / "jp-ingest"
@@ -94,13 +94,13 @@ DB_COPY = WORK / "drugs_jp_copy.db"
 SOURCE_ID = "jp_yakka"
 COUNTRY = "JP"
 UA = "drug-brand-crossref/0.1 (dry-run only; +https://github.com/fuarnos/drug-brand-crossref)"
-LIST_DATE = "2026-11-01"
+LIST_DATE = "2026-12-15"
 
 # 4 个官方 Excel：key → (文件名, 区分)
 FILES: dict[str, dict] = {
-    "naisho": {"name": "tp20261101-01_01.xlsx", "kubun": "内用薬"},
-    "chusha": {"name": "tp20261101-01_02.xlsx", "kubun": "注射薬"},
-    "gaiyo": {"name": "tp20261014-01_03.xlsx", "kubun": "外用薬"},
+    "naisho": {"name": "tp20261215-01_01.xlsx", "kubun": "内用薬"},
+    "chusha": {"name": "tp20261215-01_02.xlsx", "kubun": "注射薬"},
+    "gaiyo": {"name": "tp20261204-01_03.xlsx", "kubun": "外用薬"},
     "shika": {"name": "tp20260401-01_04.xlsx", "kubun": "歯科用薬剤"},
 }
 SHEET = "ＨＰ用"
@@ -1395,7 +1395,8 @@ def _load_new_substances(path: Path = SUBSTANCE_CSV) -> list[dict]:
 
 
 def cmd_apply(args: argparse.Namespace) -> int:
-    """把 JP 12,442 品目写进库（单事务）。默认只跑副本；真库要 --confirm-real-db。"""
+    """把 JP 品目写进库（单事务）。默认只跑副本；真库要 --confirm-real-db。
+    --replace-existing 时替换已有 JP（只删 country='JP' 的 product/component/name）。"""
     db_path = args.db if args.db.is_absolute() else (ROOT / args.db)
     real = db_path.resolve() == REAL_DB.resolve()
     if real and not args.confirm_real_db:
@@ -1420,10 +1421,30 @@ def cmd_apply(args: argparse.Namespace) -> int:
         con.execute("BEGIN IMMEDIATE")
         have = con.execute("SELECT COUNT(*) FROM product WHERE country = ?",
                            (COUNTRY,)).fetchone()[0]
-        if have:
+        if have and not args.replace_existing:
             con.rollback()
             print(f"JP 已有 {have:,} 条产品，幂等退出（未写库）")
             return 0
+        if have:
+            # 刷新（--replace-existing）：只删 JP 自己的 product/component/name 行；
+            # 不删共享 substance/variant/name_key（96 个 JP 新增 substance 已被 KR/LV/MY/NO/CZ 引用），
+            # 新快照会复用仍在库里的 variant（JpMapper / _variant_resolver 旧逻辑不变）。
+            pids_sql = "SELECT product_id FROM product WHERE country = ?"
+            old_comp = con.execute(
+                f"DELETE FROM product_component WHERE product_id IN ({pids_sql})",
+                (COUNTRY,)).rowcount
+            old_names = con.execute(
+                f"DELETE FROM product_name WHERE product_id IN ({pids_sql})",
+                (COUNTRY,)).rowcount
+            old_corr = con.execute(
+                f"DELETE FROM corroboration WHERE product_id IN ({pids_sql})",
+                (COUNTRY,)).rowcount
+            old_prod = con.execute(
+                "DELETE FROM product WHERE country = ?", (COUNTRY,)).rowcount
+            manifest["replaced"] = {"products": old_prod, "components": old_comp,
+                                    "product_names": old_names, "corroboration": old_corr}
+            print(f"刷新：先删旧 JP product {old_prod:,} / component {old_comp:,} / "
+                  f"product_name {old_names:,} / corroboration {old_corr:,}")
         if not con.execute("SELECT 1 FROM source WHERE source_id = ?",
                            (SOURCE_ID,)).fetchone():
             con.execute(
@@ -1434,6 +1455,10 @@ def cmd_apply(args: argparse.Namespace) -> int:
                  "出典：厚生労働省ウェブサイト、PDL1.0；本サイトは加工して作成。"
                  "収載≠在售。", LIST_DATE))
             manifest["source_created"] = True
+        else:
+            con.execute(
+                "UPDATE source SET retrieved_at = ?, data_as_of = ? WHERE source_id = ?",
+                (LIST_DATE, LIST_DATE, SOURCE_ID))
         # ① 新增 substance + base variant
         for r in subs_new:
             sid = (r.get("substance_id") or "").strip()
@@ -1494,6 +1519,12 @@ def cmd_apply(args: argparse.Namespace) -> int:
             " release, pack, mah, approval_id, category, is_branded, status,"
             " status_date, source_id, source_url, retrieved_at, note)"
             " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", prods)
+        existing_keys = {r[0] for r in con.execute("SELECT key_id FROM name_key")}
+        existing_pairs = {(r[0], r[1]) for r in con.execute(
+            "SELECT key_id, raw FROM name_variant WHERE source_id = ?", (SOURCE_ID,))}
+        new_key_ids = sorted(k for k in keys if k not in existing_keys)
+        new_pairs = [(nm.norm, nm.raw) for nm in keys.values()
+                     if (nm.norm, nm.raw) not in existing_pairs]
         con.executemany(
             "INSERT OR IGNORE INTO name_key (key_id, norm, compact, script, lang)"
             " VALUES (?,?,?,?,NULL)",
@@ -1510,9 +1541,9 @@ def cmd_apply(args: argparse.Namespace) -> int:
             comps)
         manifest.update(
             products_added=len(prods), components_added=len(comps),
-            name_keys_added=len(keys), name_variants_added=len(keys),
+            name_keys_added=len(new_key_ids), name_variants_added=len(new_pairs),
             product_names_added=len(pnames),
-            new_name_key_ids=sorted(keys), )
+            new_name_key_ids=new_key_ids, )
         args.manifest.parent.mkdir(parents=True, exist_ok=True)
         args.manifest.write_text(json.dumps(manifest, ensure_ascii=False, indent=1),
                                  encoding="utf-8")
@@ -1603,14 +1634,14 @@ def self_check(raw: Path = RAW) -> int:
         check("厚労省条款原文已落盘", (raw / "license" / "mhlw_terms_pdl.txt").exists())
         check("PDL1.0 原文已落盘", (raw / "license" / "pdl_1.0.html").exists())
         check("列表页原文已落盘", (raw / "license" / "yakka_list_page.txt").exists())
-        check("品目数 = 12,442", meta.get("rows_total") == 12442, str(meta.get("rows_total")))
+        check("品目数 = 12,590", meta.get("rows_total") == 12590, str(meta.get("rows_total")))
     else:
         check("fetch_meta.json 存在", False, f"缺 {meta_path}")
 
     snap = None
     if all((raw / spec["name"]).exists() for spec in FILES.values()):
         snap = load_snapshot(raw)
-        check("4 个 Excel 行数合计 12,442", len(snap["rows"]) == 12442, f"{len(snap['rows']):,}")
+        check("4 个 Excel 行数合计 12,590", len(snap["rows"]) == 12590, f"{len(snap['rows']):,}")
         check("列数 15 且全行有コード", all(r["code"] for r in snap["rows"]))
         nfkc_row = next((r for r in snap["rows"] if "１" not in r["spec"] and r["spec"]), None)
         check("已做 NFKC（原表全角 → 半角）", nfkc_row is not None,
@@ -1698,6 +1729,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--apply", action="store_true",
                     help="写库（默认只跑副本；真库需 --confirm-real-db）")
     ap.add_argument("--confirm-real-db", action="store_true", help="确认对真库写入")
+    ap.add_argument("--replace-existing", action="store_true",
+                    help="刷新已有 JP：先删旧 JP product/component/name（仅 country=JP），再按新快照重插")
     ap.add_argument("--manifest", type=Path,
                     default=WORK / "jp_ingest_manifest.json", help="撤销清单路径")
     ap.add_argument("--rollback", type=Path, default=None, help="按 manifest 回滚")

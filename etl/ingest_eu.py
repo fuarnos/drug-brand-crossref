@@ -67,7 +67,7 @@ try:  # pragma: no cover - 只影响终端显示
 except (AttributeError, ValueError):
     pass
 
-RAW = ROOT / "data" / "raw" / "ema_20261107"
+RAW = ROOT / "data" / "raw" / "refresh-20261217" / "eu"
 UR_JSON = RAW / "ods_products.json"
 EMA_JSON = RAW / "ema_medicines.json"
 DEFAULT_DB = ROOT / "data" / "drugs.db"
@@ -102,8 +102,8 @@ SOURCES = {
         "url": "https://ec.europa.eu/health/documents/community-register/html/index_en.htm",
         "license": "CC BY 4.0",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
-        "data_as_of": "2026-11-03",
-        "data_as_of_note": "snapshot：ods_products.json 的 HTTP Last-Modified（2026-11-03 08:24 UTC）",
+        "data_as_of": "2026-12-14",
+        "data_as_of_note": "snapshot：ods_products.json 的 HTTP Last-Modified（2026-12-14 07:51:51 UTC）",
         "notes": "EU 中心审批（Centralised procedure）法律注册表；本 ETL 的产品主源。"
                  "再发布须署名 European Commission / Union Register 并链 CC BY 4.0。",
     },
@@ -113,8 +113,8 @@ SOURCES = {
         "license": "© European Medicines Agency; re-use permitted with acknowledgement "
                    "(EMA legal notice)",
         "license_url": "https://www.ema.europa.eu/en/about-us/about-website/legal-notice",
-        "data_as_of": "2026-11-06",
-        "data_as_of_note": "snapshot：JSON meta.timestamp = 2026-11-06T18:02:08Z（每日 2 次重生成）",
+        "data_as_of": "2026-12-16",
+        "data_as_of_note": "snapshot：JSON meta.timestamp = 2026-12-16T18:02:11Z（每日 2 次重生成）",
         "notes": "对账/补充源（EMA 号、INN、medicine_status）；可再发布，须每份内容署名 EMA，"
                  "不得使用 EMA logo。",
     },

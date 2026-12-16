@@ -85,8 +85,8 @@ REAL_DB = DEFAULT_DB
 WORK = ROOT / ".tmp" / "my-ingest"
 DEFAULT_MANIFEST = SOURCES / "my_npra_ingest_manifest_20261120.json"
 SOURCE_ID = "my_npra_products"
-RETRIEVED_AT = "2026-11-20"
-DATA_AS_OF = "2026-11-18"
+RETRIEVED_AT = "2026-12-17"
+DATA_AS_OF = "2026-12-15"
 LICENSE = {
     "spdx": "CC-BY-4.0",
     "title": "Creative Commons Attribution 4.0 International",
@@ -104,8 +104,8 @@ SOURCE_META = {
     "license_url": LICENSE_URL,
     "retrieved_at": RETRIEVED_AT,
     "data_as_of": DATA_AS_OF,
-    "data_as_of_note": "data.gov.my 数据集页 Last updated 2026-11-19 03:00；"
-                       "数据截止 2026-11-18；每日更新",
+    "data_as_of_note": "data.gov.my 数据集页 Last updated 2026-12-16 03:00；"
+                       "数据截止 2026-12-15；每日更新",
     "notes": "马来西亚 NPRA QUEST3+ 行政记录，经 data.gov.my 开放数据门户发布；"
              "商品名/注册号/活性成分+含量/通用名；CC BY 4.0（署名 NPRA/data.gov.my、"
              "标明修改）；行政记录不得作为法律行动依据；剂型无独立列，按品名派生。",
@@ -246,18 +246,18 @@ def cmd_fetch(args: argparse.Namespace) -> int:
 
     gz_approved = _gzip_copy(
         RAW / "pharmaceutical_products.csv",
-        SOURCES / "my_npra_products_20261120.csv.gz")
+        SOURCES / "my_npra_products_20261217.csv.gz")
     gz_cancelled = _gzip_copy(
         RAW / "pharmaceutical_products_cancelled.csv",
-        SOURCES / "my_npra_products_cancelled_20261120.csv.gz")
-    licence_md = f"""# 马来西亚 NPRA / QUEST3+ 开放数据快照（2026-11-20）
+        SOURCES / "my_npra_products_cancelled_20261217.csv.gz")
+    licence_md = f"""# 马来西亚 NPRA / QUEST3+ 开放数据快照（2026-12-17）
 
 - 来源：National Pharmaceutical Regulatory Agency (NPRA), Ministry of Health Malaysia
 - 数据集：Approved Pharmaceutical Products / Cancelled Pharmaceutical Products（QUEST3+ 行政记录）
 - 门户：<{URL_DATASET}> / <{URL_DATASET_CANCELLED}>
 - 数据文件：<{URL_CSV}> / <{URL_CSV_CANCELLED}>
 - 许可：**CC BY 4.0** <{LICENSE_URL}>
-- 抓取日期：2026-11-20；数据截止：2026-11-18（数据集页 Last updated 2026-11-19 03:00，每日更新）
+- 抓取日期：2026-12-17；数据截止：2026-12-15（数据集页 Last updated 2026-12-16 03:00，每日更新）
 - 条数：已批准 **{meta['approved_rows']:,}**；已注销 **{meta['cancelled_rows']:,}**
 - 已批准 CSV sha256：`{meta['files']['products']['sha256']}`
 - 已注销 CSV sha256：`{meta['files']['cancelled']['sha256']}`
@@ -270,11 +270,11 @@ Source: National Pharmaceutical Regulatory Agency (NPRA), Malaysia / data.gov.my
 > 这是 **CC BY 4.0 开放许可**，直接按许可再发布；不要写成「已获 NPRA 逐项许可」。
 > 官方说明：数据为行政记录，不得作为法律行动依据；本站只做身份对应，不给用药建议。
 """
-    (SOURCES / "my_npra_products_20261120.license.md").write_text(
+    (SOURCES / "my_npra_products_20261217.license.md").write_text(
         licence_md, encoding="utf-8")
     print(f"  快照：{gz_approved['path']} ({gz_approved['bytes']:,} B)")
     print(f"  快照：{gz_cancelled['path']} ({gz_cancelled['bytes']:,} B)")
-    print(f"  许可说明：{SOURCES / 'my_npra_products_20261120.license.md'}")
+    print(f"  许可说明：{SOURCES / 'my_npra_products_20261217.license.md'}")
     return 0
 
 

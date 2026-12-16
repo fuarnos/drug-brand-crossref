@@ -219,7 +219,7 @@ class TinyCsvSnapshot(unittest.TestCase):
 @unittest.skipUnless(STD is not None and ING is not None,
                      "没有 data/raw/kr 快照（CI 无快照时跳过）")
 class SnapshotCounts(unittest.TestCase):
-    """整包快照：条数与评估报告一致（2026-11-22 快照）。"""
+    """整包快照：条数与评估报告一致（2026-12-17 窗口，标准码 2026-11-30 版）。"""
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -227,21 +227,21 @@ class SnapshotCounts(unittest.TestCase):
         cls.items = ingest_kr.load_items(cls.ingredients)
 
     def test_rows(self):
-        self.assertEqual(len(self.items), 97356)
+        self.assertEqual(len(self.items), 97968)
         self.assertEqual(len(self.ingredients), 20465)
-        self.assertEqual(ingest_kr._csv_rows(STD), 309889)
+        self.assertEqual(ingest_kr._csv_rows(STD), 312086)
         self.assertEqual(ingest_kr._csv_rows(ING), 60750)
 
     def test_join_coverage(self):
         with_code = sum(1 for r in self.items.values() if r["codes"])
-        self.assertEqual(with_code, 50595)
+        self.assertEqual(with_code, 50323)
         missing = sum(1 for r in self.items.values() if r["missing_codes"])
-        self.assertEqual(missing, 69)
+        self.assertEqual(missing, 133)
 
     def test_status_counts(self):
         active = sum(1 for r in self.items.values() if not r["real_cancel"])
         unknown = sum(1 for r in self.items.values() if r["real_cancel"])
-        self.assertEqual((active, unknown), (65086, 32270))
+        self.assertEqual((active, unknown), (65306, 32662))
 
 
 if __name__ == "__main__":

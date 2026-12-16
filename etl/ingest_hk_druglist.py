@@ -238,8 +238,8 @@ def _require_hk_schema(db: sqlite3.Connection) -> None:
 
 def _ensure_source(db: sqlite3.Connection, last_update: str) -> None:
     if db.execute("SELECT 1 FROM source WHERE source_id=?", (SOURCE_ID,)).fetchone():
-        db.execute("UPDATE source SET data_as_of=? WHERE source_id=? AND (data_as_of IS NULL OR data_as_of='')",
-                   (last_update, SOURCE_ID))
+        db.execute("UPDATE source SET retrieved_at=?, data_as_of=?, data_as_of_note=? WHERE source_id=?",
+                   (TODAY, last_update, "as when necessary（官方 XML lastUpdate）", SOURCE_ID))
         return
     db.execute(
         "INSERT INTO source (source_id, name, url, license, license_url, retrieved_at,"

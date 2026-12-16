@@ -258,18 +258,18 @@ class StatusAndPack(unittest.TestCase):
 
 @unittest.skipUnless(ZIP.exists(), "没有 data/raw/no/fest251.zip（CI 无快照时跳过）")
 class SnapshotCounts(unittest.TestCase):
-    """整包解析：条数与引用解析率必须与评估报告一致（2026-11-10 快照）。"""
+    """整包解析：条数与引用解析率必须与评估报告一致（2026-12-08 快照；原 2026-11-10 基线）。"""
 
     @classmethod
     def setUpClass(cls) -> None:
         cls.snap = ingest_no.load_snapshot()
 
     def test_counts(self):
-        self.assertEqual(len(self.snap["brands"]), 8985)
-        self.assertEqual(len(self.snap["packages"]), 10867)
-        self.assertEqual(len(self.snap["vms"]), 7652)
-        self.assertEqual(len(self.snap["virk"]), 8645)
-        self.assertEqual(self.snap["hentet"][:10], "2026-11-10")
+        self.assertEqual(len(self.snap["brands"]), 9010)
+        self.assertEqual(len(self.snap["packages"]), 10877)
+        self.assertEqual(len(self.snap["vms"]), 7635)
+        self.assertEqual(len(self.snap["virk"]), 8672)
+        self.assertEqual(self.snap["hentet"][:10], "2026-12-08")
 
     def test_every_ref_resolves(self):
         brand_ids = set(self.snap["brands"])

@@ -224,11 +224,7 @@ I18N = {
         "home.fr": "France",
         "coverage.gap.fr": ("BDPM (ANSM) — Licence Ouverte / etalab-2.0, attribution required; "
                             "update date in the data package; authorisation ≠ on sale."),
-        "about.fr_source": ('<p class="sub"><b>France</b> : BDPM (Base de données publique des '
-                            'médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b>; attribution '
-                            'and update date required. Data as of <b>2026-11-03</b>. Facts only '
-                            '(name, ingredient, form, manufacturer, authorisation). '
-                            '<a href="https://base-donnees-publique.medicaments.gouv.fr/">BDPM</a>.</p>'),
+        "about.fr_source": ("<p class=\"sub\"><b>France</b> : BDPM (Base de données publique des médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b>; attribution and update date required. Data as of <b>2026-11-30</b>. Facts only (name, ingredient, form, manufacturer, authorisation). <a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>.</p>"),
         "eu.region_title": "EU centralised authorisation (EMA)",
         "eu.region_note": ("Authorised at EU level — not a record of sale in any single country. "
                            "The EU register carries no strength, dosage form or pack size."),
@@ -475,11 +471,7 @@ I18N = {
         "home.fr": "Francia",
         "coverage.gap.fr": ("BDPM (ANSM) — Licence Ouverte / etalab-2.0, atribución obligatoria; "
                             "fecha de actualización en el paquete de datos; autorización ≠ venta."),
-        "about.fr_source": ('<p class="sub"><b>Francia</b> : BDPM (Base de données publique des '
-                            'médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b>; atribución y '
-                            'fecha de actualización obligatorias. Datos a <b>2026-11-03</b>. Solo '
-                            'hechos (nombre, principio, forma, fabricante, autorización). '
-                            '<a href="https://base-donnees-publique.medicaments.gouv.fr/">BDPM</a>.</p>'),
+        "about.fr_source": ("<p class=\"sub\"><b>Francia</b> : BDPM (Base de données publique des médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b>; atribución y fecha de actualización obligatorias. Datos a <b>2026-11-30</b>. Solo hechos (nombre, principio, forma, fabricante, autorización). <a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>.</p>"),
         "eu.region_title": "Autorización centralizada de la UE (EMA)",
         "eu.region_note": ("Autorizado a nivel de la UE: no es un registro de venta en ningún país "
                            "concreto. El registro de la UE no incluye dosis, forma farmacéutica "
@@ -719,10 +711,7 @@ I18N = {
         "home.lv": "拉脱维亚",
         "home.fr": "法国",
         "coverage.gap.fr": "BDPM（ANSM）— Licence Ouverte / etalab-2.0，须署名；更新日期见数据包；授权有效 ≠ 在售。",
-        "about.fr_source": ('<p class="sub"><b>法国</b>：BDPM（Base de données publique des médicaments，ANSM），'
-                            '<b>Licence Ouverte / etalab-2.0</b>，须署名并注明更新日期；数据截至 <b>2026-11-03</b>。'
-                            '只存事实栏位（名称、成分、剂型、厂家、授权号）。'
-                            '<a href="https://base-donnees-publique.medicaments.gouv.fr/">BDPM</a>。</p>'),
+        "about.fr_source": ("<p class=\"sub\"><b>法国</b>：BDPM（Base de données publique des médicaments，ANSM），<b>Licence Ouverte / etalab-2.0</b>，须署名并注明更新日期；数据截至 <b>2026-11-30</b>。只存事实栏位（名称、成分、剂型、厂家、授权号）。<a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>。</p>"),
         "eu.region_title": "欧盟集中审批（EMA）",
         "eu.region_note": ("欧盟层授权，不是某一国家的在售记录；欧盟登记不含规格、剂型、包装。"),
         "eu.coverage_note": "欧盟区域层——仅集中审批产品；授权有效 ≠ 各国在售。",
@@ -1267,8 +1256,8 @@ FR_I18N: dict[str, str] = {
 }
 FR_I18N.update({
     # v0.11.5 task-3：fr 启用时由 FR_PREP_KEYS 覆盖本行，两处保持同一句。
-    "coverage.gap.fr": "BDPM (ANSM) — Licence Ouverte / etalab-2.0, attribution requise ; date de mise à jour dans le paquet de données ; autorisation ≠ vente. 1 987 produits sur 15 799 ont une teneur issue du nom du produit (la composition BDPM ne donne pas de dosage) ; données au 2026-11-03.",
-    "about.fr_source": "<p class=\"sub\"><b>France</b> : BDPM (Base de données publiques des médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b>; attribution et date de mise à jour requises. Données au <b>2026-11-03</b>. Faits uniquement (nom, ingrédient, forme, fabricant, autorisation). <a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>.</p>",
+    "coverage.gap.fr": "BDPM (ANSM) — Licence Ouverte / etalab-2.0, attribution requise ; date de mise à jour dans le paquet de données ; autorisation ≠ vente. 2 029 produits sur 15 884 ont une teneur issue du nom du produit (la composition BDPM ne donne pas de dosage) ; données au 2026-11-30.",
+    "about.fr_source": "<p class=\"sub\"><b>France</b> : BDPM (Base de données publiques des médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b>; attribution et date de mise à jour requises. Données au <b>2026-11-30</b>. Faits uniquement (nom, ingrédient, forme, fabricant, autorisation). <a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>.</p>",
     "matrix.hk_note": "Les enregistrements de Hong Kong portent uniquement sur le nom/l'ingrédient : pas de concentration, de forme posologique ou de statut d'enregistrement ; le fait d'être inscrit au registre ne prouve pas l'approvisionnement actuel.",
     "matrix.au_note": "Les données australiennes ARTG ne comportent pas de colonne de statut d'enregistrement, le statut est donc affiché comme inconnu ; être inscrit au registre ne signifie pas être actuellement commercialisé.",
     "artg.sponsor": "Parrainer",
@@ -1336,42 +1325,17 @@ FR_I18N.update({
     "coverage.spec.no_spec": "La source ne publie pas le dosage",
     "coverage.gap.why": "Pourquoi",
     "coverage.gap.hk": "Couche de nom/ingrédient uniquement : pas de concentration, de forme ou de statut d'enregistrement ; enregistré ≠ commercialisé.",
-    "coverage.gap.cz": ("Registre de données ouvertes SÚKL (DLP) : enregistrements seulement, pas une "
-                        "liste de vente actuelle ; les notices SPC/PIL ne sont ni récupérées ni "
-                        "republiées. Source : SÚKL, 2026-11-01 (instantané DLP20261027)."),
-    "coverage.gap.lv": ("Données ouvertes HumanProducts de la ZVA (niveau conditionnement, regroupé par "
-                        "numéro d'enregistrement) : un registre, pas une liste de ce qui est actuellement "
-                        "vendu. Source : ZVA, CC0 1.0, 2026-11-11."),
-    "coverage.gap.jp": ("Uniquement les lignes de la liste des prix (薬価基準) : pas un registre "
-                        "des autorisations, ni une preuve de disponibilité actuelle. Source : "
-                        "MHLW (厚生労働省), PDL 1.0, 2026-11-01."),
-    "about.tw_source": "<p class=\"sub\"><b>Taiwan 台灣</b> : TFDA 「全部藥品許可證資料集」 (ensemble de données data.gov.tw 9122) sous <b>Open Government Data License v1.0 (OGDL v1.0)</b> ; attribution requise : 衛福部食藥署 TFDA. Données au <b>2026-10-22</b> (synchronisation hebdomadaire). Faits uniquement (nom du produit, ingrédients, forme posologique, fabricant, numéro de licence, statut). <b>Les points forts sont analysés à partir des noms de produits, la confiance est donc limitée.</b> Licence : <a href=\"https://data.gov.tw/license\">data.gov.tw/license</a>.</p>",
+    "coverage.gap.cz": ("Registre de données ouvertes SÚKL (DLP) : enregistrements seulement, pas une liste de vente actuelle ; les notices SPC/PIL ne sont ni récupérées ni republiées. Source : SÚKL, 2026-12-15 (instantané DLP20261215)."),
+    "coverage.gap.lv": ("Données ouvertes HumanProducts de la ZVA (niveau conditionnement, regroupé par numéro d'enregistrement) : un registre, pas une liste de ce qui est actuellement vendu. Source : ZVA, CC0 1.0, 2026-12-16."),
+    "coverage.gap.jp": ("Uniquement les lignes de la liste des prix (薬価基準) : pas un registre des autorisations, ni une preuve de disponibilité actuelle. Source : MHLW (厚生労働省), PDL 1.0, 2026-12-15."),
+    "about.tw_source": "<p class=\"sub\"><b>Taiwan 台灣</b> : TFDA 「全部藥品許可證資料集」 (ensemble de données data.gov.tw 9122) sous <b>Open Government Data License v1.0 (OGDL v1.0)</b> ; attribution requise : 衛福部食藥署 TFDA. Données au <b>2026-12-16</b> (synchronisation hebdomadaire). Faits uniquement (nom du produit, ingrédients, forme posologique, fabricant, numéro de licence, statut). <b>Les points forts sont analysés à partir des noms de produits, la confiance est donc limitée.</b> Licence : <a href=\"https://data.gov.tw/license\">data.gov.tw/license</a>.</p>",
     "about.sg_source": "<p class=\"sub\"><b>Singapour 新加坡</b> : HSA <b>Liste des produits thérapeutiques enregistrés</b> (ensemble de données data.gov.sg d_767279312753558cbf19d48344577084) sous la <b>Singapour Open Data License v1.0 (SODL)</b> ; attribution et lien de licence requis, aucune approbation gouvernementale implicite. Données au <b>2026-08-07</b> (mises à jour tous les 6 mois). <b>Le fait d'être inscrit au registre ne signifie pas que le produit est actuellement commercialisé.</b> Les noms de marques restent en anglais et ne sont jamais traduits ; seuls les noms d'ingrédients chinois (inn_zh) peuvent être affichés. Attribution : contient des informations tirées de la liste des produits thérapeutiques enregistrés, consultée le 2026-10-28 auprès de la Health Sciences Authority (HSA) et mise à disposition sous la licence Open Data de Singapour v1.0 (<a href=\"https://data.gov.sg/open-data-licence\">licence</a>).</p>",
-    "about.hk_source": "<p class=\"sub\"><b>Hong Kong 中国香港</b> : Drug Office, Department of Health — <b>Liste des produits pharmaceutiques enregistrés</b> (ensemble de données data.gov.hk hk-dh-dh_do-hk-dh-do-pharmaceutical-product) sous <b>DATA.GOV.HK Terms and Conditions</b> (réutilisation gratuite avec attribution ; non approbation implicite du gouvernement). Données au <b>2026-10-23</b>. <b>Couche de nom/ingrédient uniquement – pas de dosage, de forme posologique ou de statut d'enregistrement ; le fait d'être inscrit au registre ne prouve pas l'approvisionnement actuel.</b></p>",
+    "about.hk_source": "<p class=\"sub\"><b>Hong Kong 中国香港</b> : Drug Office, Department of Health — <b>Liste des produits pharmaceutiques enregistrés</b> (ensemble de données data.gov.hk hk-dh-dh_do-hk-dh-do-pharmaceutical-product) sous <b>DATA.GOV.HK Terms and Conditions</b> (réutilisation gratuite avec attribution ; non approbation implicite du gouvernement). Données au <b>2026-12-11</b>. <b>Couche de nom/ingrédient uniquement – pas de dosage, de forme posologique ou de statut d'enregistrement ; le fait d'être inscrit au registre ne prouve pas l'approvisionnement actuel.</b></p>",
     "about.au_source": "<p class=\"sub\"><b>Australie</b> : TGA <b>ARTG Medicines 2026-10-28</b> (Registre australien des produits thérapeutiques ; attribution TGA/ARTG). Données au <b>2026-10-28</b>. L'exportation n'a <b>aucune colonne de statut d'enregistrement</b>, le statut est donc affiché comme inconnu ; <b>être inscrit au registre ne signifie pas être actuellement commercialisé</b>. 3 911 produits n'ont aucun enregistrement d'ingrédients et sont affichés au niveau du nom uniquement.</p>",
-    "about.eu_source": "<p class=\"sub\"><b>Couche régionale de l'UE</b> : [[3]Commission européenne — Registre de l'Union des médicaments</b> (CC BY 4.0 ; attribution Commission européenne / Registre de l'Union) plus données [[5]EMA Medicines</b> pour vérification croisée (source : Agence européenne des médicaments (EMA) ; pas de logo de l'EMA, pas d'approbation implicite). Autorisations centrales uniquement (médicaments à usage humain), données au <b>2026-11-03</b>. <b>Une autorisation de l'UE ne constitue pas un enregistrement de vente dans un seul pays, et le registre ne contient aucun dosage, forme posologique ou taille d'emballage.</b> Les produits qui ne correspondent à aucun ingrédient connu sont affichés au niveau du nom uniquement.</p>",
+    "about.eu_source": "<p class=\"sub\"><b>Couche régionale de l'UE</b> : [[3]Commission européenne — Registre de l'Union des médicaments</b> (CC BY 4.0 ; attribution Commission européenne / Registre de l'Union) plus données [[5]EMA Medicines</b> pour vérification croisée (source : Agence européenne des médicaments (EMA) ; pas de logo de l'EMA, pas d'approbation implicite). Autorisations centrales uniquement (médicaments à usage humain), données au <b><b>2026-12-14</b> (Registre de l’Union) / <b>2026-12-16</b> (EMA Medicines)</b>. <b>Une autorisation de l'UE ne constitue pas un enregistrement de vente dans un seul pays, et le registre ne contient aucun dosage, forme posologique ou taille d'emballage.</b> Les produits qui ne correspondent à aucun ingrédient connu sont affichés au niveau du nom uniquement.</p>",
     "conf.source_note": "Source : <a href=\"https://www.fda.gov/drugs/medication-errors-related-cder-regulated-drug-products/fda-name-differentiation-project\" target=\"_blank\" rel=\"noopener\">Projet de différenciation des noms de la FDA</a> (contenu à jour au 12/06/2026 ; travaux du gouvernement américain). Seules les paires @@CONF_PAIRS@@ officiellement republiables de la liste FDA sont incluses ; le copyright ISMP/ECRI « Liste des noms de médicaments confus » n'est pas copié. Les noms uniques figurant sur la liste de la FDA sans paire (hydromorphone, mitoxantrone) ne sont pas répertoriés. Une paire est un avertissement concernant les noms, et non une déclaration selon laquelle les médicaments sont équivalents.",
-    "about.cz_source": ("<p class=\"sub\"><b>Tchéquie</b> : SÚKL <b>DLP</b> (base de données des "
-                        "médicaments, données ouvertes mensuelles) selon les <b>conditions "
-                        "d'utilisation des données ouvertes de SÚKL</b> — copie, rediffusion et usage "
-                        "commercial autorisés ; <b>attribution : SÚKL</b>, sens inchangé "
-                        "(<a href=\"https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat\">"
-                        "conditions</a>). Données au <b>2026-11-01</b> (instantané DLP20261027). Faits uniquement (nom, dosage, "
-                        "forme, ATC, ingrédient, titulaire, statut d'enregistrement) ; la normalisation "
-                        "des dosages et le découpage des ingrédients sont <b>dérivés</b> des champs "
-                        "officiels. <b>Les notices SPC/PIL et les conditionnements sont des documents "
-                        "de tiers : jamais récupérés ni republiés</b> ; les lignes FSMP et PZLÚ "
-                        "(non-médicaments) sont exclues, et les autorisations centralisées de l'UE sont "
-                        "dédoublonnées par rapport à la couche UE. <b>Figurer au registre ne signifie "
-                        "pas être en vente actuellement.</b></p>"),
-    "about.lv_source": ("<p class=\"sub\"><b>Lettonie</b> : ZVA <b>HumanProducts</b> (Latvijas Zāļu "
-                        "reģistrs, export quotidien) publié sous <b>CC0 1.0</b> ; aucune attribution "
-                        "n'est exigée, mais nous créditons par convention <b>Zāļu valsts aģentūra "
-                        "(ZVA)</b>. Données au <b>2026-11-11</b>. Les lignes au niveau du "
-                        "conditionnement sont regroupées par numéro d'enregistrement ; faits uniquement "
-                        "(noms letton et d'origine, dosage, forme, INN, ATC, titulaire, statut). Les "
-                        "autorisations centralisées de l'UE sont dédoublonnées par rapport à la couche "
-                        "UE. <b>L'enregistrement n'est pas une preuve de vente actuelle.</b></p>"),
+    "about.cz_source": ("<p class=\"sub\"><b>Tchéquie</b> : SÚKL <b>DLP</b> (base de données des médicaments, données ouvertes mensuelles) selon les <b>conditions d'utilisation des données ouvertes de SÚKL</b> — copie, rediffusion et usage commercial autorisés ; <b>attribution : SÚKL</b>, sens inchangé (<a href=\"https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat\">conditions</a>). Données au <b>2026-12-15</b> (instantané DLP20261215). Faits uniquement (nom, dosage, forme, ATC, ingrédient, titulaire, statut d'enregistrement) ; la normalisation des dosages et le découpage des ingrédients sont <b>dérivés</b> des champs officiels. <b>Les notices SPC/PIL et les conditionnements sont des documents de tiers : jamais récupérés ni republiés</b> ; les lignes FSMP et PZLÚ (non-médicaments) sont exclues, et les autorisations centralisées de l'UE sont dédoublonnées par rapport à la couche UE. <b>Figurer au registre ne signifie pas être en vente actuellement.</b></p>"),
+    "about.lv_source": ("<p class=\"sub\"><b>Lettonie</b> : ZVA <b>HumanProducts</b> (Latvijas Zāļu reģistrs, export quotidien) publié sous <b>CC0 1.0</b> ; aucune attribution n'est exigée, mais nous créditons par convention <b>Zāļu valsts aģentūra (ZVA)</b>. Données au <b>2026-12-16</b>. Les lignes au niveau du conditionnement sont regroupées par numéro d'enregistrement ; faits uniquement (noms letton et d'origine, dosage, forme, INN, ATC, titulaire, statut). Les autorisations centralisées de l'UE sont dédoublonnées par rapport à la couche UE. <b>L'enregistrement n'est pas une preuve de vente actuelle.</b></p>"),
     "warn.sev.info": "Informations",
     "combo.compact": "combinaison",
     "combo.cross_title": "Même combinaison sur d'autres marchés",
@@ -1539,15 +1503,8 @@ FR_PREP_KEYS: dict[str, str] = {
     # v0.11.5 task-3：法国行补「规格来源」说明（fr-only；en/es/zh 各自的 coverage.gap.fr 不动）。
     # 1,987 / 15,799 来自 reports/2026-11-14-fr-quality.md（品名补足，BDPM composition 未给剂量）；
     # 该说明成立的前提是 task-68 的 FR apply 已写库，否则本行规格% 仍是 71.2%。
-    "coverage.gap.fr": ("BDPM (ANSM) — Licence Ouverte / etalab-2.0, attribution requise ; "
-                        "date de mise à jour dans le paquet de données ; autorisation ≠ vente. "
-                        "1 987 produits sur 15 799 ont une teneur issue du nom du produit "
-                        "(la composition BDPM ne donne pas de dosage) ; données au 2026-11-03."),
-    "about.fr_source": ("<p class=\"sub\"><b>France</b> : BDPM (Base de données publique des "
-                        "médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b> ; attribution "
-                        "et date de mise à jour requises. Données au <b>2026-11-03</b>. Faits "
-                        "seulement (nom, principe, forme, titulaire, autorisation). "
-                        "<a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>.</p>"),
+    "coverage.gap.fr": ("BDPM (ANSM) — Licence Ouverte / etalab-2.0, attribution requise ; date de mise à jour dans le paquet de données ; autorisation ≠ vente. 2 029 produits sur 15 884 ont une teneur issue du nom du produit (la composition BDPM ne donne pas de dosage) ; données au 2026-11-30."),
+    "about.fr_source": ("<p class=\"sub\"><b>France</b> : BDPM (Base de données publique des médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b> ; attribution et date de mise à jour requises. Données au <b>2026-11-30</b>. Faits seulement (nom, principe, forme, titulaire, autorisation). <a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>.</p>"),
 }
 
 
@@ -1867,14 +1824,10 @@ COVERAGE_I18N = {
         "coverage.spec.no_spec": "Source does not publish strength",
         "coverage.gap.why": "Why",
         # v0.12.0（JP 上车）：医保价格表（薬価基準）品目，不是注册库，也不代表当前在售。
-        "coverage.gap.jp": ("NHI price-list (薬価基準) items only — not a registration database and not "
-                            "proof of current supply. Source: MHLW (厚生労働省), PDL 1.0, 2026-11-01."),
+        "coverage.gap.jp": ("NHI price-list (薬価基準) items only — not a registration database and not proof of current supply. Source: MHLW (厚生労働省), PDL 1.0, 2026-12-15."),
         # v0.13.0（CZ/LV 上车）：开放数据注册库，不是在售清单；CZ 的 SPC/PIL 第三文档不取不发布。
-        "coverage.gap.cz": ("SÚKL open-data register (DLP) — registration records, not a current-sale "
-                            "list; SPC/PIL leaflets are never taken or republished. Source: SÚKL, 2026-11-01 (snapshot DLP20261027)."),
-        "coverage.gap.lv": ("ZVA HumanProducts open data (pack level, grouped by registration number) — "
-                            "a register, not a list of what is currently on sale. Source: ZVA, CC0 1.0, "
-                            "2026-11-11."),
+        "coverage.gap.cz": ("SÚKL open-data register (DLP) — registration records, not a current-sale list; SPC/PIL leaflets are never taken or republished. Source: SÚKL, 2026-12-15 (snapshot DLP20261215)."),
+        "coverage.gap.lv": ("ZVA HumanProducts open data (pack level, grouped by registration number) — a register, not a list of what is currently on sale. Source: ZVA, CC0 1.0, 2026-12-16."),
     },
     "es": {
         "nav.coverage": "Cobertura",
@@ -1912,15 +1865,9 @@ COVERAGE_I18N = {
         # V6（v0.14.0）：规格覆盖 0.0% 的内联原因 + 缺口说明的可点开标签
         "coverage.spec.no_spec": "La fuente no publica la concentración",
         "coverage.gap.why": "Por qué",
-        "coverage.gap.jp": ("Solo partidas de la lista de precios de la sanidad pública (薬価基準): no es "
-                            "un registro de autorizaciones ni prueba de suministro actual. Fuente: MHLW "
-                            "(厚生労働省), PDL 1.0, 2026-11-01."),
-        "coverage.gap.cz": ("Registro de datos abiertos de SÚKL (DLP) — solo registros, no una lista de "
-                            "venta actual; los prospectos SPC/PIL no se recogen ni se republican. Fuente: "
-                            "SÚKL, 2026-11-01 (instantánea DLP20261027)."),
-        "coverage.gap.lv": ("Datos abiertos HumanProducts de ZVA (nivel de envase agrupado por número de "
-                            "registro) — un registro, no una lista de lo que se vende actualmente. Fuente: "
-                            "ZVA, CC0 1.0, 2026-11-11."),
+        "coverage.gap.jp": ("Solo partidas de la lista de precios de la sanidad pública (薬価基準): no es un registro de autorizaciones ni prueba de suministro actual. Fuente: MHLW (厚生労働省), PDL 1.0, 2026-12-15."),
+        "coverage.gap.cz": ("Registro de datos abiertos de SÚKL (DLP) — solo registros, no una lista de venta actual; los prospectos SPC/PIL no se recogen ni se republican. Fuente: SÚKL, 2026-12-15 (instantánea DLP20261215)."),
+        "coverage.gap.lv": ("Datos abiertos HumanProducts de ZVA (nivel de envase agrupado por número de registro) — un registro, no una lista de lo que se vende actualmente. Fuente: ZVA, CC0 1.0, 2026-12-16."),
     },
     "zh": {
         "nav.coverage": "覆盖与新鲜度",
@@ -1953,12 +1900,9 @@ COVERAGE_I18N = {
         # V6（v0.14.0）：规格覆盖 0.0% 的内联原因 + 缺口说明的可点开标签
         "coverage.spec.no_spec": "来源未提供规格",
         "coverage.gap.why": "查看原因",
-        "coverage.gap.cz": ("仅收载 SÚKL 开放数据（DLP）注册记录，不是在售清单；SPC/PIL 说明书不取不发布；"
-                            "出典 SÚKL、2026-11-01（快照 DLP20261027）。"),
-        "coverage.gap.lv": ("仅收载 ZVA HumanProducts 开放数据（包装级按注册号归并），是注册库、不是在售清单；"
-                            "出典 ZVA、CC0 1.0、2026-11-11。"),
-        "coverage.gap.jp": ("仅收载医保（薬価基準）品目，非注册库、不等于当前在售；出典 厚生労働省、"
-                            "PDL 1.0、2026-11-01。"),
+        "coverage.gap.cz": ("仅收载 SÚKL 开放数据（DLP）注册记录，不是在售清单；SPC/PIL 说明书不取不发布；出典 SÚKL、2026-12-15（快照 DLP20261215）。"),
+        "coverage.gap.lv": ("仅收载 ZVA HumanProducts 开放数据（包装级按注册号归并），是注册库、不是在售清单；出典 ZVA、CC0 1.0、2026-12-16。"),
+        "coverage.gap.jp": ("仅收载医保（薬価基準）品目，非注册库、不等于当前在售；出典 厚生労働省、PDL 1.0、2026-12-15。"),
     },
     "zh-Hant": {
         "nav.coverage": "覆蓋與新鮮度",
@@ -1991,12 +1935,9 @@ COVERAGE_I18N = {
         # V6（v0.14.0）：規格覆蓋 0.0% 的內聯原因 + 缺口說明的可點開標籤
         "coverage.spec.no_spec": "來源未提供規格",
         "coverage.gap.why": "查看原因",
-        "coverage.gap.cz": ("僅收載 SÚKL 開放資料（DLP）註冊紀錄，不是在售清單；SPC/PIL 說明書不取不發布；"
-                            "出典 SÚKL、2026-11-01（快照 DLP20261027）。"),
-        "coverage.gap.lv": ("僅收載 ZVA HumanProducts 開放資料（包裝級按註冊號歸併），是註冊庫、不是在售清單；"
-                            "出典 ZVA、CC0 1.0、2026-11-11。"),
-        "coverage.gap.jp": ("僅收載健保（薬価基準）品目，非註冊庫、不等於目前在售；出典 厚生労働省、"
-                            "PDL 1.0、2026-11-01。"),
+        "coverage.gap.cz": ("僅收載 SÚKL 開放資料（DLP）註冊紀錄，不是在售清單；SPC/PIL 說明書不取不發布；出典 SÚKL、2026-12-15（快照 DLP20261215）。"),
+        "coverage.gap.lv": ("僅收載 ZVA HumanProducts 開放資料（包裝級按註冊號歸併），是註冊庫、不是在售清單；出典 ZVA、CC0 1.0、2026-12-16。"),
+        "coverage.gap.jp": ("僅收載健保（薬価基準）品目，非註冊庫、不等於目前在售；出典 厚生労働省、PDL 1.0、2026-12-15。"),
     },
 }
 for _lang, _kv in COVERAGE_I18N.items():
@@ -2792,20 +2733,13 @@ UI_I18N = {
         "home.lv": "拉脫維亞",
         "home.fr": "法國",
         "coverage.gap.fr": "BDPM（ANSM）— Licence Ouverte / etalab-2.0，須署名；更新日期見資料包；授權有效 ≠ 在售。",
-        "about.fr_source": ('<p class="sub"><b>法國</b>：BDPM（Base de données publique des médicaments，ANSM），'
-                            '<b>Licence Ouverte / etalab-2.0</b>，須署名並註明更新日期；資料截至 <b>2026-11-03</b>。'
-                            '只存事實欄位（名稱、成分、劑型、廠商、授權號）。'
-                            '<a href="https://base-donnees-publique.medicaments.gouv.fr/">BDPM</a>。</p>'),
+        "about.fr_source": ("<p class=\"sub\"><b>法國</b>：BDPM（Base de données publique des médicaments，ANSM），<b>Licence Ouverte / etalab-2.0</b>，須署名並註明更新日期；資料截至 <b>2026-11-30</b>。只存事實欄位（名稱、成分、劑型、廠商、授權號）。<a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>。</p>"),
         "eu.region_title": "歐盟集中審批（EMA）",
         "eu.region_note": "歐盟層授權，不是某一國家的在售記錄；歐盟登記不含規格、劑型、包裝。",
         "eu.coverage_note": "歐盟區域層——僅集中審批產品；授權有效 ≠ 各國在售。",
         "coverage.gap.eu": "區域層：歐盟集中審批（EMA / EC Union Register）；不含規格、劑型、包裝；授權有效 ≠ 某國在售。",
         "about.tw_source": (
-            '<p class="sub"><b>中國台灣</b>：TFDA「全部藥品許可證資料集」（data.gov.tw 資料集 9122）'
-            '依<b>政府資料開放授權條款第 1 版（OGDL v1.0）</b>釋出，須署名「衛福部食藥署 TFDA」；'
-            '資料截止 <b>2026-10-22</b>（每週同步）。只存事實欄位（品名、成分、劑型、廠商、'
-            '許可證號、狀態）。<b>規格由品名解析，置信度有限。</b>'
-            '授權：<a href="https://data.gov.tw/license">data.gov.tw/license</a>。</p>'),
+            "<p class=\"sub\"><b>中國台灣</b>：TFDA「全部藥品許可證資料集」（data.gov.tw 資料集 9122）依<b>政府資料開放授權條款第 1 版（OGDL v1.0）</b>釋出，須署名「衛福部食藥署 TFDA」；資料截止 <b>2026-12-16</b>（每週同步）。只存事實欄位（品名、成分、劑型、廠商、許可證號、狀態）。<b>規格由品名解析，置信度有限。</b>授權：<a href=\"https://data.gov.tw/license\">data.gov.tw/license</a>。</p>"),
         # v0.7.x：SG 市場（英文市場；zh-Hant 直接給值）
         "home.sg": "新加坡",
         "about.sg_source": (
@@ -2816,20 +2750,9 @@ UI_I18N = {
             '不翻譯；中文僅成分名（inn_zh）可顯示。</p>'),
         # v0.13.0（CZ/LV 上车）：About 来源段落；zh-Hant 值写在这里（data/i18n_zh_hant.json 不属本工位写权限）。
         "about.cz_source": (
-            '<p class="sub"><b>捷克</b>：SÚKL「藥品資料庫（DLP）」月度開放資料，依 '
-            '<b>SÚKL 開放資料使用條款</b>使用（允許複製／再散布與商用；須署名 SÚKL 且不得暗示其背書；'
-            '不得改變或歪曲資料含義；再散布須附條款連結）。資料截至 <b>2026-11-01</b>（快照 DLP20261027）。'
-            '只存事實欄位（品名、規格、劑型、ATC、成分、MAH、註冊狀態）；規格正規化與成分拆分'
-            '<b>衍生自</b>官方欄位，不改寫原文。<b>SPC/PIL 與包裝說明書屬第三方智慧財產，一律不取不發布</b>；'
-            '排除 FSMP 與 PZLÚ 非藥品行，歐盟集中審批產品與 EU 區域層去重。<b>收載 ≠ 目前在售。</b>'
-            '條款：<a href="https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat">'
-            'opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat</a>。</p>'),
+            "<p class=\"sub\"><b>捷克</b>：SÚKL「藥品資料庫（DLP）」月度開放資料，依 <b>SÚKL 開放資料使用條款</b>使用（允許複製／再散布與商用；須署名 SÚKL 且不得暗示其背書；不得改變或歪曲資料含義；再散布須附條款連結）。資料截至 <b>2026-12-15</b>（快照 DLP20261215）。只存事實欄位（品名、規格、劑型、ATC、成分、MAH、註冊狀態）；規格正規化與成分拆分<b>衍生自</b>官方欄位，不改寫原文。<b>SPC/PIL 與包裝說明書屬第三方智慧財產，一律不取不發布</b>；排除 FSMP 與 PZLÚ 非藥品行，歐盟集中審批產品與 EU 區域層去重。<b>收載 ≠ 目前在售。</b>條款：<a href=\"https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat\">opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat</a>。</p>"),
         "about.lv_source": (
-            '<p class="sub"><b>拉脫維亞</b>：ZVA <b>HumanProducts</b>（Latvijas Zāļu reģistrs，每日匯出）'
-            '依 <b>CC0 1.0</b> 發布，無強制署名義務；本站仍按慣例署名 '
-            '<b>Zāļu valsts aģentūra（ZVA）</b>。資料截至 <b>2026-11-11</b>。'
-            '包裝級紀錄按註冊號歸併；只存事實欄位（拉語名與原始名、規格、劑型、INN、ATC、MAH、狀態）。'
-            '歐盟集中審批產品與 EU 區域層去重。<b>收載 ≠ 目前在售。</b></p>'),
+            "<p class=\"sub\"><b>拉脫維亞</b>：ZVA <b>HumanProducts</b>（Latvijas Zāļu reģistrs，每日匯出）依 <b>CC0 1.0</b> 發布，無強制署名義務；本站仍按慣例署名 <b>Zāļu valsts aģentūra（ZVA）</b>。資料截至 <b>2026-12-16</b>。包裝級紀錄按註冊號歸併；只存事實欄位（拉語名與原始名、規格、劑型、INN、ATC、MAH、狀態）。歐盟集中審批產品與 EU 區域層去重。<b>收載 ≠ 目前在售。</b></p>"),
         # v0.11.6 task-1（T12 C2/C3/C4）：品牌頁「配方差異」表（與 en 同鍵集）。
         "fam.cmp_title": "相關品牌名稱與配方差異",
         "fam.cmp_intro": ("同一個品牌名在各市場的註冊名與活性成分可以不同。下表只做身分對應"
@@ -3235,12 +3158,7 @@ ABOUT_I18N = {
             '<b>China</b>: 国家医保局 医保药品分类与代码数据库 (2025-04-04 snapshot); no open '
             'redistribution licence was found, so only factual fields with links are stored.</p>'),
         "about.tw_source": (
-            '<p class="sub"><b>Taiwan 台灣</b>: TFDA 「全部藥品許可證資料集」 (data.gov.tw '
-            'dataset 9122) under <b>Open Government Data Licence v1.0 (OGDL v1.0)</b>; '
-            'attribution required: 衛福部食藥署 TFDA. Data as of <b>2026-10-22</b> (weekly '
-            'sync). Facts only (product name, ingredients, dosage form, manufacturer, licence '
-            'number, status). <b>Strengths are parsed from product names, so confidence is '
-            'limited.</b> Licence: <a href="https://data.gov.tw/license">data.gov.tw/license</a>.</p>'),
+            "<p class=\"sub\"><b>Taiwan 台灣</b>: TFDA 「全部藥品許可證資料集」 (data.gov.tw dataset 9122) under <b>Open Government Data Licence v1.0 (OGDL v1.0)</b>; attribution required: 衛福部食藥署 TFDA. Data as of <b>2026-12-16</b> (weekly sync). Facts only (product name, ingredients, dosage form, manufacturer, licence number, status). <b>Strengths are parsed from product names, so confidence is limited.</b> Licence: <a href=\"https://data.gov.tw/license\">data.gov.tw/license</a>.</p>"),
         "about.sg_source": (
             '<p class="sub"><b>Singapore 新加坡</b>: HSA <b>Listing of Registered Therapeutic '
             'Products</b> (data.gov.sg dataset d_767279312753558cbf19d48344577084) under the '
@@ -3253,12 +3171,7 @@ ABOUT_I18N = {
             'Sciences Authority (HSA), and made available under the Singapore Open Data Licence '
             'v1.0 (<a href="https://data.gov.sg/open-data-licence">licence</a>).</p>'),
         "about.hk_source": (
-            '<p class="sub"><b>Hong Kong 中国香港</b>: Drug Office, Department of Health — '
-            '<b>Registered Pharmaceutical Products</b> list (data.gov.hk dataset '
-            'hk-dh-dh_do-hk-dh-do-pharmaceutical-product) under <b>DATA.GOV.HK Terms and '
-            'Conditions</b> (free reuse with attribution; no government endorsement implied). '
-            'Data as of <b>2026-10-23</b>. <b>Name/ingredient layer only — no strength, dosage '
-            'form or registration status; being on the register does not prove current supply.</b></p>'),
+            "<p class=\"sub\"><b>Hong Kong 中国香港</b>: Drug Office, Department of Health — <b>Registered Pharmaceutical Products</b> list (data.gov.hk dataset hk-dh-dh_do-hk-dh-do-pharmaceutical-product) under <b>DATA.GOV.HK Terms and Conditions</b> (free reuse with attribution; no government endorsement implied). Data as of <b>2026-12-11</b>. <b>Name/ingredient layer only — no strength, dosage form or registration status; being on the register does not prove current supply.</b></p>"),
         "about.au_source": (
             '<p class="sub"><b>Australia</b>: TGA <b>ARTG Medicines 2026-10-28</b> (Australian '
             'Register of Therapeutic Goods; attribution TGA/ARTG). Data as of '
@@ -3266,33 +3179,12 @@ ABOUT_I18N = {
             'shown as unknown; <b>being on the register does not mean currently marketed</b>. '
             '3,911 products have no ingredient records and are shown at name level only.</p>'),
         "about.eu_source": (
-            '<p class="sub"><b>EU regional layer</b>: <b>European Commission — Union Register of '
-            'medicinal products</b> (CC BY 4.0; attribution European Commission / Union Register) '
-            'plus <b>EMA Medicines</b> data for cross-checking (source: European Medicines Agency '
-            '(EMA); no EMA logo, no implied endorsement). Central authorisations only (human '
-            'medicines), data as of <b>2026-11-03</b>. <b>An EU authorisation is not a record of '
-            'sale in any single country, and the register carries no strength, dosage form or pack '
-            'size.</b> Products that map to no known ingredient are shown at name level only.</p>'),
+            "<p class=\"sub\"><b>EU regional layer</b>: <b>European Commission — Union Register of medicinal products</b> (CC BY 4.0; attribution European Commission / Union Register) plus <b>EMA Medicines</b> data for cross-checking (source: European Medicines Agency (EMA); no EMA logo, no implied endorsement). Central authorisations only (human medicines), data as of <b><b>2026-12-14</b> (Union Register) / <b>2026-12-16</b> (EMA Medicines)</b>. <b>An EU authorisation is not a record of sale in any single country, and the register carries no strength, dosage form or pack size.</b> Products that map to no known ingredient are shown at name level only.</p>"),
         # v0.13.0（CZ/LV 上车）：许可/署名段（数据表 @@COV@@ 由 source 表自动生成，这两段是人工许可口径）。
         "about.cz_source": (
-            '<p class="sub"><b>Czechia 捷克</b>: SÚKL <b>DLP</b> (Database of Medicinal Products, '
-            'monthly open data) under the <b>SÚKL open-data terms</b> — copying, redistribution and '
-            'commercial use are allowed; <b>attribution: SÚKL</b> and the meaning must not be altered '
-            '(<a href="https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat">terms</a>). Data '
-            'as of <b>2026-11-01</b> (snapshot DLP20261027). Facts only (name, strength, form, ATC, ingredient, MAH, '
-            'registration status); strength normalisation and ingredient splitting are <b>derived</b> '
-            'from the official fields. <b>SPC/PIL and pack leaflets are third-party documents and are '
-            'never taken or republished</b>; FSMP and PZLÚ non-medicine rows are excluded, and EU '
-            'central authorisations are deduplicated against the EU layer. <b>Being on the register '
-            'does not mean the product is currently on sale.</b></p>'),
+            "<p class=\"sub\"><b>Czechia 捷克</b>: SÚKL <b>DLP</b> (Database of Medicinal Products, monthly open data) under the <b>SÚKL open-data terms</b> — copying, redistribution and commercial use are allowed; <b>attribution: SÚKL</b> and the meaning must not be altered (<a href=\"https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat\">terms</a>). Data as of <b>2026-12-15</b> (snapshot DLP20261215). Facts only (name, strength, form, ATC, ingredient, MAH, registration status); strength normalisation and ingredient splitting are <b>derived</b> from the official fields. <b>SPC/PIL and pack leaflets are third-party documents and are never taken or republished</b>; FSMP and PZLÚ non-medicine rows are excluded, and EU central authorisations are deduplicated against the EU layer. <b>Being on the register does not mean the product is currently on sale.</b></p>"),
         "about.lv_source": (
-            '<p class="sub"><b>Latvia 拉脱维亚</b>: ZVA <b>HumanProducts</b> (Latvijas Zāļu reģistrs, '
-            'daily export) released under <b>CC0 1.0</b>; no attribution is required, but we credit '
-            '<b>Zāļu valsts aģentūra (ZVA)</b> by convention. Data as of <b>2026-11-11</b>. '
-            'Pack-level rows are grouped under the registration number; facts only (Latvian and '
-            'original names, strength, form, INN, ATC, MAH, status). EU centrally authorised '
-            'products are deduplicated against the EU layer. <b>Registration is not a record of '
-            'current sale.</b></p>'),
+            "<p class=\"sub\"><b>Latvia 拉脱维亚</b>: ZVA <b>HumanProducts</b> (Latvijas Zāļu reģistrs, daily export) released under <b>CC0 1.0</b>; no attribution is required, but we credit <b>Zāļu valsts aģentūra (ZVA)</b> by convention. Data as of <b>2026-12-16</b>. Pack-level rows are grouped under the registration number; facts only (Latvian and original names, strength, form, INN, ATC, MAH, status). EU centrally authorised products are deduplicated against the EU layer. <b>Registration is not a record of current sale.</b></p>"),
         "about.samename": (
             '<h2>Why “same name, different drug” happens</h2>'
             '<p class="sub">The same trademark is held by different companies in different '
@@ -3302,22 +3194,7 @@ ABOUT_I18N = {
             'is diphenhydramine, UK <b>Benadryl</b> is acrivastine; US <b>Gaviscon</b> is an '
             'aluminium/magnesium antacid, UK Gaviscon is an alginate raft.</p>'),
         "about.gaps": (
-            '<h2>Known gaps</h2><ul class="sub">'
-            '<li>China has 146,344 chemical-drug registrations, but ~9% resolve only to a '
-            'China-only substance (no English INN yet), and China’s ATC is stored at level 4. '
-            'Traditional Chinese medicines (TCM) are not loaded.</li>'
-            '<li>Strength equivalence stops at level D1 (same salt form); salt–base conversion '
-            '(D2) and bioavailability judgement (D3) are not implemented.</li>'
-            '<li>Mexico has no strength column in the regulator’s lists; only 29% of products '
-            'could be back-filled from public catalogues.</li>'
-            '<li>Canada’s DPD has no pack size or price, and many OTC consumer packs were '
-            'authorised before the DPD’s electronic era, so a shelf product can be missing.</li>'
-            '<li><b>ATC coverage — two denominators:</b> @@ATC_ALL_PCT@@% of all substances '
-            '(@@ATC_ALL@@ / @@ATC_ALL_N@@) and @@ATC_DRUG_PCT@@% of drug entities (inn_drug, '
-            '@@ATC_DRUG@@ / @@ATC_DRUG_N@@). The gap is mostly non-drug entities (homeopathic, '
-            'herbal, food, material), not missing data. ATC data comes from Wikidata P267 (CC0) '
-            'and ChEMBL (CC BY-SA 4.0); WHOCC’s ATC/DDD index needs a licence and is not used.</li>'
-            '</ul>'),
+            "<h2>Known gaps</h2><ul class=\"sub\"><li>China has 145,051 chemical-drug registrations, but ~9% resolve only to a China-only substance (no English INN yet), and China’s ATC is stored at level 4. Traditional Chinese medicines (TCM) are not loaded.</li><li>Strength equivalence stops at level D1 (same salt form); salt–base conversion (D2) and bioavailability judgement (D3) are not implemented.</li><li>Mexico has no strength column in the regulator’s lists; only 29% of products could be back-filled from public catalogues.</li><li>Canada’s DPD has no pack size or price, and many OTC consumer packs were authorised before the DPD’s electronic era, so a shelf product can be missing.</li><li><b>ATC coverage — two denominators:</b> @@ATC_ALL_PCT@@% of all substances (@@ATC_ALL@@ / @@ATC_ALL_N@@) and @@ATC_DRUG_PCT@@% of drug entities (inn_drug, @@ATC_DRUG@@ / @@ATC_DRUG_N@@). The gap is mostly non-drug entities (homeopathic, herbal, food, material), not missing data. ATC data comes from Wikidata P267 (CC0) and ChEMBL (CC BY-SA 4.0); WHOCC’s ATC/DDD index needs a licence and is not used.</li></ul>"),
         "about.analytics": (
             '<h2>Analytics</h2><p class="sub">This site uses '
             '<a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> '
@@ -3409,13 +3286,7 @@ ABOUT_I18N = {
             '2025-04-04); no se encontró licencia abierta de redistribución, así que solo se '
             'guardan campos fácticos con enlaces.</p>'),
         "about.tw_source": (
-            '<p class="sub"><b>Taiwán 台灣</b>: TFDA «全部藥品許可證資料集» (data.gov.tw, '
-            'conjunto 9122) bajo la <b>Licencia de Datos Gubernamentales Abiertos v1.0 '
-            '(OGDL v1.0)</b>; atribución: 衛福部食藥署 TFDA. Datos hasta <b>2026-10-22</b> '
-            '(sincronización semanal). Solo campos fácticos (nombre, principios, forma, '
-            'fabricante, nº de licencia, estado). <b>Las concentraciones proceden del análisis '
-            'de los nombres de producto, con confianza limitada.</b> Licencia: '
-            '<a href="https://data.gov.tw/license">data.gov.tw/license</a>.</p>'),
+            "<p class=\"sub\"><b>Taiwán 台灣</b>: TFDA «全部藥品許可證資料集» (data.gov.tw, conjunto 9122) bajo la <b>Licencia de Datos Gubernamentales Abiertos v1.0 (OGDL v1.0)</b>; atribución: 衛福部食藥署 TFDA. Datos hasta <b>2026-12-16</b> (sincronización semanal). Solo campos fácticos (nombre, principios, forma, fabricante, nº de licencia, estado). <b>Las concentraciones proceden del análisis de los nombres de producto, con confianza limitada.</b> Licencia: <a href=\"https://data.gov.tw/license\">data.gov.tw/license</a>.</p>"),
         "about.sg_source": (
             '<p class="sub"><b>Singapur 新加坡</b>: HSA <b>Listing of Registered Therapeutic '
             'Products</b> (data.gov.sg, conjunto d_767279312753558cbf19d48344577084) bajo la '
@@ -3429,13 +3300,7 @@ ABOUT_I18N = {
             'Authority (HSA), and made available under the Singapore Open Data Licence v1.0 '
             '(<a href="https://data.gov.sg/open-data-licence">licencia</a>).</p>'),
         "about.hk_source": (
-            '<p class="sub"><b>Hong Kong 中国香港</b>: Drug Office, Department of Health — '
-            'lista de <b>Registered Pharmaceutical Products</b> (data.gov.hk, conjunto '
-            'hk-dh-dh_do-hk-dh-do-pharmaceutical-product) bajo las <b>condiciones de uso de '
-            'DATA.GOV.HK</b> (reutilización libre con atribución; sin respaldo gubernamental). '
-            'Datos hasta <b>2026-10-23</b>. <b>Solo capa de nombre/ingrediente: sin '
-            'concentración, forma farmacéutica ni estado de registro; estar en el registro no '
-            'prueba que se comercialice actualmente.</b></p>'),
+            "<p class=\"sub\"><b>Hong Kong 中国香港</b>: Drug Office, Department of Health — lista de <b>Registered Pharmaceutical Products</b> (data.gov.hk, conjunto hk-dh-dh_do-hk-dh-do-pharmaceutical-product) bajo las <b>condiciones de uso de DATA.GOV.HK</b> (reutilización libre con atribución; sin respaldo gubernamental). Datos hasta <b>2026-12-11</b>. <b>Solo capa de nombre/ingrediente: sin concentración, forma farmacéutica ni estado de registro; estar en el registro no prueba que se comercialice actualmente.</b></p>"),
         "about.au_source": (
             '<p class="sub"><b>Australia</b>: TGA <b>ARTG Medicines 2026-10-28</b> (Australian '
             'Register of Therapeutic Goods; atribución TGA/ARTG). Datos hasta '
@@ -3444,34 +3309,11 @@ ABOUT_I18N = {
             'que se comercialice actualmente</b>. 3,911 productos no tienen componentes '
             'registrados y se muestran solo a nivel de nombre.</p>'),
         "about.eu_source": (
-            '<p class="sub"><b>Capa regional de la UE</b>: <b>Comisión Europea — Union Register '
-            'of medicinal products</b> (CC BY 4.0; atribución Comisión Europea / Union Register) '
-            'y datos de <b>EMA Medicines</b> para contraste (fuente: European Medicines Agency '
-            '(EMA); sin logotipo ni respaldo implícito). Solo autorizaciones centralizadas '
-            '(medicamentos humanos), datos hasta <b>2026-11-03</b>. <b>Una autorización de la UE '
-            'no es un registro de venta en un país concreto, y el registro no incluye dosis, '
-            'forma farmacéutica ni tamaño de envase.</b> Los productos sin ingrediente identificado '
-            'se muestran solo a nivel de nombre.</p>'),
+            "<p class=\"sub\"><b>Capa regional de la UE</b>: <b>Comisión Europea — Union Register of medicinal products</b> (CC BY 4.0; atribución Comisión Europea / Union Register) y datos de <b>EMA Medicines</b> para contraste (fuente: European Medicines Agency (EMA); sin logotipo ni respaldo implícito). Solo autorizaciones centralizadas (medicamentos humanos), datos hasta <b><b>2026-12-14</b> (Union Register) / <b>2026-12-16</b> (EMA Medicines)</b>. <b>Una autorización de la UE no es un registro de venta en un país concreto, y el registro no incluye dosis, forma farmacéutica ni tamaño de envase.</b> Los productos sin ingrediente identificado se muestran solo a nivel de nombre.</p>"),
         "about.cz_source": (
-            '<p class="sub"><b>Chequia 捷克</b>: SÚKL <b>DLP</b> (base de datos de medicamentos, datos '
-            'abiertos mensuales) bajo las <b>condiciones de datos abiertos de SÚKL</b> — se permite '
-            'copiar, redistribuir y usar comercialmente; <b>atribución: SÚKL</b> y sin alterar el '
-            'significado (<a href="https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat">'
-            'condiciones</a>). Datos hasta <b>2026-11-01</b> (instantánea DLP20261027). Solo campos de hecho (nombre, '
-            'concentración, forma, ATC, principio activo, titular, estado del registro); la '
-            'normalización de concentraciones y el desglose de ingredientes son <b>derivados</b> de '
-            'los campos oficiales. <b>Los prospectos SPC/PIL y los envases son documentos de terceros '
-            'y no se recogen ni se republican</b>; se excluyen las filas FSMP y PZLÚ (no '
-            'medicamentos), y las autorizaciones centralizadas de la UE se deduplican contra la capa '
-            'de la UE. <b>Estar en el registro no significa que se venda actualmente.</b></p>'),
+            "<p class=\"sub\"><b>Chequia 捷克</b>: SÚKL <b>DLP</b> (base de datos de medicamentos, datos abiertos mensuales) bajo las <b>condiciones de datos abiertos de SÚKL</b> — se permite copiar, redistribuir y usar comercialmente; <b>atribución: SÚKL</b> y sin alterar el significado (<a href=\"https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat\">condiciones</a>). Datos hasta <b>2026-12-15</b> (instantánea DLP20261215). Solo campos de hecho (nombre, concentración, forma, ATC, principio activo, titular, estado del registro); la normalización de concentraciones y el desglose de ingredientes son <b>derivados</b> de los campos oficiales. <b>Los prospectos SPC/PIL y los envases son documentos de terceros y no se recogen ni se republican</b>; se excluyen las filas FSMP y PZLÚ (no medicamentos), y las autorizaciones centralizadas de la UE se deduplican contra la capa de la UE. <b>Estar en el registro no significa que se venda actualmente.</b></p>"),
         "about.lv_source": (
-            '<p class="sub"><b>Letonia 拉脱维亚</b>: ZVA <b>HumanProducts</b> (Latvijas Zāļu reģistrs, '
-            'exportación diaria) publicado bajo <b>CC0 1.0</b>; no exige atribución, pero citamos por '
-            'convención a <b>Zāļu valsts aģentūra (ZVA)</b>. Datos hasta <b>2026-11-11</b>. Las filas '
-            'por envase se agrupan por número de registro; solo campos de hecho (nombres en letón y '
-            'originales, concentración, forma, INN, ATC, titular, estado). Las autorizaciones '
-            'centralizadas de la UE se deduplican contra la capa de la UE. <b>Estar en el registro no '
-            'es un registro de venta actual.</b></p>'),
+            "<p class=\"sub\"><b>Letonia 拉脱维亚</b>: ZVA <b>HumanProducts</b> (Latvijas Zāļu reģistrs, exportación diaria) publicado bajo <b>CC0 1.0</b>; no exige atribución, pero citamos por convención a <b>Zāļu valsts aģentūra (ZVA)</b>. Datos hasta <b>2026-12-16</b>. Las filas por envase se agrupan por número de registro; solo campos de hecho (nombres en letón y originales, concentración, forma, INN, ATC, titular, estado). Las autorizaciones centralizadas de la UE se deduplican contra la capa de la UE. <b>Estar en el registro no es un registro de venta actual.</b></p>"),
         "about.samename": (
             '<h2>Por qué ocurre «mismo nombre, otro medicamento»</h2>'
             '<p class="sub">La misma marca pertenece a empresas distintas en cada mercado y la '
@@ -3483,23 +3325,7 @@ ABOUT_I18N = {
             '<b>Gaviscon</b> en EE. UU. es un antiácido de aluminio/magnesio y en el Reino Unido '
             'es una barrera de alginato.</p>'),
         "about.gaps": (
-            '<h2>Lagunas conocidas</h2><ul class="sub">'
-            '<li>China tiene 146.344 registros de medicamentos químicos, pero ~9% solo resuelven a '
-            'una sustancia exclusiva de China (sin INN en inglés); su ATC se guarda en nivel 4. '
-            'No se cargan los medicamentos chinos tradicionales (TCM).</li>'
-            '<li>La equivalencia de concentración llega al nivel D1 (misma forma salina); la '
-            'conversión sal–base (D2) y la biodisponibilidad (D3) no están implementadas.</li>'
-            '<li>México no tiene columna de concentración en las listas del regulador; solo el 29% '
-            'de los productos pudo completarse desde catálogos públicos.</li>'
-            '<li>El DPD de Canadá no tiene tamaño de envase ni precio, y muchos envases OTC se '
-            'autorizaron antes de la era electrónica del DPD, así que un producto de estantería '
-            'puede faltar.</li>'
-            '<li><b>Cobertura ATC — dos denominadores:</b> @@ATC_ALL_PCT@@% de todas las '
-            'sustancias (@@ATC_ALL@@ / @@ATC_ALL_N@@) y @@ATC_DRUG_PCT@@% de las entidades '
-            'farmacéuticas (inn_drug, @@ATC_DRUG@@ / @@ATC_DRUG_N@@). La diferencia son sobre '
-            'todo entidades no farmacéuticas (homeopáticas, herbales, alimentos, materiales), no '
-            'datos ausentes. Los ATC vienen de Wikidata P267 (CC0) y ChEMBL (CC BY-SA 4.0); el '
-            'índice ATC/DDD de WHOCC requiere licencia y no se usa.</li></ul>'),
+            "<h2>Lagunas conocidas</h2><ul class=\"sub\"><li>China tiene 145.051 registros de medicamentos químicos, pero ~9% solo resuelven a una sustancia exclusiva de China (sin INN en inglés); su ATC se guarda en nivel 4. No se cargan los medicamentos chinos tradicionales (TCM).</li><li>La equivalencia de concentración llega al nivel D1 (misma forma salina); la conversión sal–base (D2) y la biodisponibilidad (D3) no están implementadas.</li><li>México no tiene columna de concentración en las listas del regulador; solo el 29% de los productos pudo completarse desde catálogos públicos.</li><li>El DPD de Canadá no tiene tamaño de envase ni precio, y muchos envases OTC se autorizaron antes de la era electrónica del DPD, así que un producto de estantería puede faltar.</li><li><b>Cobertura ATC — dos denominadores:</b> @@ATC_ALL_PCT@@% de todas las sustancias (@@ATC_ALL@@ / @@ATC_ALL_N@@) y @@ATC_DRUG_PCT@@% de las entidades farmacéuticas (inn_drug, @@ATC_DRUG@@ / @@ATC_DRUG_N@@). La diferencia son sobre todo entidades no farmacéuticas (homeopáticas, herbales, alimentos, materiales), no datos ausentes. Los ATC vienen de Wikidata P267 (CC0) y ChEMBL (CC BY-SA 4.0); el índice ATC/DDD de WHOCC requiere licencia y no se usa.</li></ul>"),
         "about.analytics": (
             '<h2>Estadísticas de visita</h2><p class="sub">Este sitio usa '
             '<a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> '
@@ -3573,11 +3399,7 @@ ABOUT_I18N = {
             '允许非商业再使用并须注明来源。<b>中国</b>：国家医保局「医保药品分类与代码数据库」'
             '（2025-04-04 快照）；未找到开放的再发布许可，只存事实字段并链回原文。</p>'),
         "about.tw_source": (
-            '<p class="sub"><b>中国台湾</b>：TFDA「全部藥品許可證資料集」（data.gov.tw 資料集 9122）'
-            '依<b>政府資料開放授權條款第 1 版（OGDL v1.0）</b>釋出，須署名「衛福部食藥署 TFDA」；'
-            '資料截止 <b>2026-10-22</b>（每週同步）。只存事實欄位（品名、成分、劑型、廠商、'
-            '許可證號、狀態）。<b>規格由品名解析，置信度有限。</b>'
-            '授權：<a href="https://data.gov.tw/license">data.gov.tw/license</a>。</p>'),
+            "<p class=\"sub\"><b>中国台湾</b>：TFDA「全部藥品許可證資料集」（data.gov.tw 資料集 9122）依<b>政府資料開放授權條款第 1 版（OGDL v1.0）</b>釋出，須署名「衛福部食藥署 TFDA」；資料截止 <b>2026-12-16</b>（每週同步）。只存事實欄位（品名、成分、劑型、廠商、許可證號、狀態）。<b>規格由品名解析，置信度有限。</b>授權：<a href=\"https://data.gov.tw/license\">data.gov.tw/license</a>。</p>"),
         "about.sg_source": (
             '<p class="sub"><b>新加坡</b>：HSA「Listing of Registered Therapeutic Products」'
             '（data.gov.sg 数据集 d_767279312753558cbf19d48344577084）依<b>新加坡开放数据许可'
@@ -3588,38 +3410,18 @@ ABOUT_I18N = {
             'Authority (HSA), and made available under the Singapore Open Data Licence v1.0'
             '（<a href="https://data.gov.sg/open-data-licence">许可</a>）。</p>'),
         "about.hk_source": (
-            '<p class="sub"><b>中国香港</b>：香港衞生署藥物辦公室「<b>註冊藥劑製品名單</b>」'
-            '（data.gov.hk 数据集 hk-dh-dh_do-hk-dh-do-pharmaceutical-product），依 '
-            '<b>DATA.GOV.HK 使用条款</b>可自由再使用、须署名（不暗示政府背书）；数据截止 '
-            '<b>2026-10-23</b>。仅名称/持有人/注册号/活性成分层——<b>无规格、无剂型、无注册状态；'
-            '在册不代表在售。</b></p>'),
+            "<p class=\"sub\"><b>中国香港</b>：香港衞生署藥物辦公室「<b>註冊藥劑製品名單</b>」（data.gov.hk 数据集 hk-dh-dh_do-hk-dh-do-pharmaceutical-product），依 <b>DATA.GOV.HK 使用条款</b>可自由再使用、须署名（不暗示政府背书）；数据截止 <b>2026-12-11</b>。仅名称/持有人/注册号/活性成分层——<b>无规格、无剂型、无注册状态；在册不代表在售。</b></p>"),
         "about.au_source": (
             '<p class="sub"><b>澳大利亚</b>：TGA <b>ARTG Medicines 2026-10-28</b>'
             '（Australian Register of Therapeutic Goods；署名 TGA/ARTG）；数据截止 '
             '<b>2026-10-28</b>。导出<b>无注册状态列</b>，状态一律显示「未确认」；'
             '<b>在册不代表在售</b>。另有 3,911 个无成分记录的产品，仅按名称层展示。</p>'),
         "about.eu_source": (
-            '<p class="sub"><b>欧盟区域层</b>：<b>欧盟委员会 — Union Register of medicinal '
-            'products</b>（CC BY 4.0；署名 European Commission / Union Register），'
-            '并用 <b>EMA Medicines</b> 数据交叉核对（来源：European Medicines Agency（EMA）；'
-            '不使用 EMA logo、不暗示背书）。只收人用药品的集中审批产品，数据截止 '
-            '<b>2026-11-03</b>。<b>欧盟授权不是某一国家的在售记录，登记也不含规格、剂型、包装。</b>'
-            '映射不到已知成分的产品仅按名称层展示。</p>'),
+            "<p class=\"sub\"><b>欧盟区域层</b>：<b>欧盟委员会 — Union Register of medicinal products</b>（CC BY 4.0；署名 European Commission / Union Register），并用 <b>EMA Medicines</b> 数据交叉核对（来源：European Medicines Agency（EMA）；不使用 EMA logo、不暗示背书）。只收人用药品的集中审批产品，数据截止 <b><b>2026-12-14</b>（Union Register）/ <b>2026-12-16</b>（EMA Medicines）</b>。<b>欧盟授权不是某一国家的在售记录，登记也不含规格、剂型、包装。</b>映射不到已知成分的产品仅按名称层展示。</p>"),
         "about.cz_source": (
-            '<p class="sub"><b>捷克</b>：SÚKL「药品数据库（DLP）」月度开放数据，依 '
-            '<b>SÚKL 开放数据使用条款</b>使用（允许复制／再分发与商用；须署名 SÚKL 且不得暗示其背书；'
-            '不得改变或歪曲数据含义；再分发须附条款链接）。数据截至 <b>2026-11-01</b>（快照 DLP20261027）。'
-            '只存事实栏位（品名、规格、剂型、ATC、成分、MAH、注册状态）；规格归一与成分拆分'
-            '<b>派生自</b>官方字段，不改写原文。<b>SPC/PIL 与包装说明书属第三方知识产权，一律不取不发布</b>；'
-            '排除 FSMP 与 PZLÚ 非药品行，欧盟集中审批产品与 EU 区域层去重。<b>收载 ≠ 当前在售。</b>'
-            '条款：<a href="https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat">'
-            'opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat</a>。</p>'),
+            "<p class=\"sub\"><b>捷克</b>：SÚKL「药品数据库（DLP）」月度开放数据，依 <b>SÚKL 开放数据使用条款</b>使用（允许复制／再分发与商用；须署名 SÚKL 且不得暗示其背书；不得改变或歪曲数据含义；再分发须附条款链接）。数据截至 <b>2026-12-15</b>（快照 DLP20261215）。只存事实栏位（品名、规格、剂型、ATC、成分、MAH、注册状态）；规格归一与成分拆分<b>派生自</b>官方字段，不改写原文。<b>SPC/PIL 与包装说明书属第三方知识产权，一律不取不发布</b>；排除 FSMP 与 PZLÚ 非药品行，欧盟集中审批产品与 EU 区域层去重。<b>收载 ≠ 当前在售。</b>条款：<a href=\"https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat\">opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat</a>。</p>"),
         "about.lv_source": (
-            '<p class="sub"><b>拉脱维亚</b>：ZVA <b>HumanProducts</b>（Latvijas Zāļu reģistrs，每日导出）'
-            '依 <b>CC0 1.0</b> 发布，无强制署名义务；本站仍按惯例署名 '
-            '<b>Zāļu valsts aģentūra（ZVA）</b>。数据截至 <b>2026-11-11</b>。'
-            '包装级记录按注册号归并；只存事实栏位（拉语名与原始名、规格、剂型、INN、ATC、MAH、状态）。'
-            '欧盟集中审批产品与 EU 区域层去重。<b>收载 ≠ 当前在售。</b></p>'),
+            "<p class=\"sub\"><b>拉脱维亚</b>：ZVA <b>HumanProducts</b>（Latvijas Zāļu reģistrs，每日导出）依 <b>CC0 1.0</b> 发布，无强制署名义务；本站仍按惯例署名 <b>Zāļu valsts aģentūra（ZVA）</b>。数据截至 <b>2026-12-16</b>。包装级记录按注册号归并；只存事实栏位（拉语名与原始名、规格、剂型、INN、ATC、MAH、状态）。欧盟集中审批产品与 EU 区域层去重。<b>收载 ≠ 当前在售。</b></p>"),
         "about.samename": (
             '<h2>为什么会有「同名不同药」</h2>'
             '<p class="sub">同一个商标在不同市场属于不同公司，配方可能完全不同。已验证的例子：'
@@ -3627,18 +3429,7 @@ ABOUT_I18N = {
             '单一成分产品叫 <b>泰诺林</b>；美国 <b>Benadryl</b> 是苯海拉明，英国 <b>Benadryl</b> '
             '是阿伐斯汀；美国 <b>Gaviscon</b> 是铝/镁抗酸剂，英国 Gaviscon 是海藻酸盐筏剂。</p>'),
         "about.gaps": (
-            '<h2>已知缺口</h2><ul class="sub">'
-            '<li>中国已入库 14.6 万条化学药注册，但约 9% 只能落到 CN 专属成分（暂无英文 INN），'
-            'ATC 只到第 4 级；中成药未收录。</li>'
-            '<li>剂量对应只做到同型对应（D1）；盐基折算（D2）与生物利用度判定（D3）未做。</li>'
-            '<li>墨西哥官方清单没有浓度列，只有 29% 的产品能从公开目录回填。</li>'
-            '<li>加拿大 DPD 没有包装数量/价格，很多 OTC 消费装在 DPD 电子化之前就获批，'
-            '货架上有的产品可能查不到。</li>'
-            '<li><b>ATC 覆盖——两个分母：</b>全部 substance 为 @@ATC_ALL_PCT@@%'
-            '（@@ATC_ALL@@ / @@ATC_ALL_N@@），药物实体（inn_drug）为 @@ATC_DRUG_PCT@@%'
-            '（@@ATC_DRUG@@ / @@ATC_DRUG_N@@）。缺口主要是非药物实体（顺势疗法、草药、食品、'
-            '材料），不是没抓到数据。ATC 来自 Wikidata P267（CC0）与 ChEMBL（CC BY-SA 4.0）；'
-            'WHOCC 的 ATC/DDD 索引需要授权，未使用。</li></ul>'),
+            "<h2>已知缺口</h2><ul class=\"sub\"><li>中国已入库 14.5 万条化学药注册，但约 9% 只能落到 CN 专属成分（暂无英文 INN），ATC 只到第 4 级；中成药未收录。</li><li>剂量对应只做到同型对应（D1）；盐基折算（D2）与生物利用度判定（D3）未做。</li><li>墨西哥官方清单没有浓度列，只有 29% 的产品能从公开目录回填。</li><li>加拿大 DPD 没有包装数量/价格，很多 OTC 消费装在 DPD 电子化之前就获批，货架上有的产品可能查不到。</li><li><b>ATC 覆盖——两个分母：</b>全部 substance 为 @@ATC_ALL_PCT@@%（@@ATC_ALL@@ / @@ATC_ALL_N@@），药物实体（inn_drug）为 @@ATC_DRUG_PCT@@%（@@ATC_DRUG@@ / @@ATC_DRUG_N@@）。缺口主要是非药物实体（顺势疗法、草药、食品、材料），不是没抓到数据。ATC 来自 Wikidata P267（CC0）与 ChEMBL（CC BY-SA 4.0）；WHOCC 的 ATC/DDD 索引需要授权，未使用。</li></ul>"),
         "about.analytics": (
             '<h2>访问统计</h2><p class="sub">本站使用 '
             '<a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> '
@@ -3899,18 +3690,18 @@ KO_I18N: dict[str, str] = {
     'about.analytics': '<h2>접속 통계</h2><p class="sub">이 사이트는 익명·쿠키 없는 통계를 위해 <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>를 사용합니다. 개인정보를 저장하지 않고 광고에 사용하지도 않습니다. 저희가 보는 것은 페이지뷰, 유입 경로, 국가/지역, 브라우저와 화면 크기, 그리고 검색 품질 개선을 위한 사이트 내 검색어와 결과 클릭뿐입니다. 검색어(결과가 없던 검색 포함)는 집계된 이벤트 이름으로만 전송되며, 정규화된 검색어 텍스트는 계정·IP 주소·기기 식별자와 절대 연결되지 않습니다. 검색 이벤트는 전송(Enter, 예시 칩, 자동완성 선택) 시에만 발생하고 입력 중간 상태로는 전송되지 않으며, 검색어 길이와 인터페이스 언어만 담습니다. <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">GoatCounter 개인정보 처리방침</a>을 참고하세요.</p>',
     'about.au_source': '<p class="sub"><b>호주</b>: TGA <b>ARTG Medicines 2026-10-28</b>(의약품 등록부 ARTG, 출처 표기 TGA/ARTG). 데이터 기준일 <b>2026-10-28</b>. 이 내보내기에는 <b>등록 상태 열이 없어</b> 상태는 알 수 없음으로 표시됩니다. <b>등록부에 있다는 것이 현재 판매 중이라는 뜻은 아닙니다.</b> 제품 3,911개는 성분 기록이 없어 이름 수준으로만 표시합니다.</p>',
     'about.checksums': 'SHA-256 체크섬',
-    'about.cz_source': '<p class="sub"><b>체코 捷克</b>: SÚKL <b>DLP</b>(의약품 데이터베이스, 월간 공개 데이터)를 <b>SÚKL 공개데이터 이용약관</b>에 따라 사용 — 복제·재배포·상업적 이용이 허용되며, <b>출처 표기: SÚKL</b>과 데이터 의미를 변경하지 않아야 합니다(<a href="https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat">약관</a>). 데이터 기준일 <b>2026-11-01</b>(스냅샷 DLP20261027). 사실 항목만 담습니다(이름, 함량, 제형, ATC, 성분, MAH, 등록 상태). 함량 정규화와 성분 분해는 공식 필드에서 <b>파생</b>한 결과입니다. <b>SPC/PIL 및 포장 설명서는 제3자 문서이므로 절대 수집·재배포하지 않습니다.</b> FSMP와 PZLÚ 비의약품 행은 제외하고, EU 중앙허가 제품은 EU 계층과 중복 제거합니다. <b>등록부에 있다는 것이 현재 판매 중이라는 뜻은 아닙니다.</b></p>',
+    'about.cz_source': "<p class=\"sub\"><b>체코 捷克</b>: SÚKL <b>DLP</b>(의약품 데이터베이스, 월간 공개 데이터)를 <b>SÚKL 공개데이터 이용약관</b>에 따라 사용 — 복제·재배포·상업적 이용이 허용되며, <b>출처 표기: SÚKL</b>과 데이터 의미를 변경하지 않아야 합니다(<a href=\"https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat\">약관</a>). 데이터 기준일 <b>2026-12-15</b>(스냅샷 DLP20261215). 사실 항목만 담습니다(이름, 함량, 제형, ATC, 성분, MAH, 등록 상태). 함량 정규화와 성분 분해는 공식 필드에서 <b>파생</b>한 결과입니다. <b>SPC/PIL 및 포장 설명서는 제3자 문서이므로 절대 수집·재배포하지 않습니다.</b> FSMP와 PZLÚ 비의약품 행은 제외하고, EU 중앙허가 제품은 EU 계층과 중복 제거합니다. <b>등록부에 있다는 것이 현재 판매 중이라는 뜻은 아닙니다.</b></p>",
     'about.data_dictionary': '데이터 사전',
     'about.data_package': '데이터 패키지',
     'about.dataset_jsonld': '데이터셋 메타데이터(schema.org)',
-    'about.eu_source': '<p class="sub"><b>EU 지역 계층</b>: <b>유럽연합집행위원회 — 의약품 연합 등록부</b>(CC BY 4.0, 출처 표기 European Commission / Union Register)와 교차 확인용 <b>EMA Medicines</b> 데이터(출처: European Medicines Agency (EMA), EMA 로고 미사용·보증 시사 없음). 중앙 허가(인체용 의약품)만 수록하며 데이터 기준일 <b>2026-11-03</b>입니다. <b>EU 허가는 어느 한 국가의 판매 기록이 아니고, 이 등록부에는 함량·제형·포장 크기가 없습니다.</b> 알려진 성분에 매핑되지 않는 제품은 이름 수준으로만 표시합니다.</p>',
-    'about.fr_source': '<p class="sub"><b>프랑스</b>: BDPM(공공 의약품 데이터베이스, ANSM), <b>Licence Ouverte / etalab-2.0</b> — 출처 표기와 최신 갱신일 표시가 필요합니다. 데이터 기준일 <b>2026-11-03</b>. 사실 항목만 담습니다(이름, 성분, 제형, 제조사, 허가). <a href="https://base-donnees-publique.medicaments.gouv.fr/">BDPM</a>.</p>',
-    'about.gaps': '<h2>알려진 공백</h2><ul class="sub"><li>중국은 화학의약품 등록 146,344건이 있지만 약 9%는 중국 전용 성분(영문 INN 없음)으로만 확인되고, 중국의 ATC는 4단계까지만 저장되어 있습니다. 중약(TCM)은 적재하지 않습니다.</li><li>함량 동등성 판단은 D1(동일 염 형태) 수준에서 멈춥니다. 염–염기 환산(D2)과 생물학적 동등성 판단(D3)은 구현하지 않았습니다.</li><li>멕시코는 규제기관 목록에 함량 열이 없어 공개 카탈로그로 보완할 수 있었던 제품은 29%뿐입니다.</li><li>캐나다 DPD에는 포장 크기와 가격이 없고, 많은 일반의약품 소비자 포장은 DPD 전자화 이전에 허가되어 매장 제품이 빠져 있을 수 있습니다.</li><li><b>ATC 커버리지 — 두 가지 분모:</b> 전체 성분의 @@ATC_ALL_PCT@@%(@@ATC_ALL@@ / @@ATC_ALL_N@@)와 약물 개체(inn_drug)의 @@ATC_DRUG_PCT@@%(@@ATC_DRUG@@ / @@ATC_DRUG_N@@)입니다. 차이는 대부분 데이터 누락이 아니라 비의약품 개체(동종요법, 생약, 식품, 재료)입니다. ATC 데이터는 Wikidata P267(CC0)과 ChEMBL(CC BY-SA 4.0)에서 오며, WHOCC ATC/DDD 색인은 라이선스가 필요해 사용하지 않습니다.</li></ul>',
-    'about.hk_source': '<p class="sub"><b>홍콩 中国香港</b>: 보건서 약품사무소 — <b>등록 의약품 목록</b>(data.gov.hk 데이터셋 hk-dh-dh_do-hk-dh-do-pharmaceutical-product)을 <b>DATA.GOV.HK 이용약관</b>에 따라 사용(출처 표기 시 무료 재사용, 정부 보증 시사 없음). 데이터 기준일 <b>2026-10-23</b>. <b>이름/성분 계층만 제공 — 함량·제형·등록 상태가 없고, 등록부에 있다고 현재 공급 중임을 뜻하지 않습니다.</b></p>',
+    'about.eu_source': "<p class=\"sub\"><b>EU 지역 계층</b>: <b>유럽연합집행위원회 — 의약품 연합 등록부</b>(CC BY 4.0, 출처 표기 European Commission / Union Register)와 교차 확인용 <b>EMA Medicines</b> 데이터(출처: European Medicines Agency (EMA), EMA 로고 미사용·보증 시사 없음). 중앙 허가(인체용 의약품)만 수록하며 데이터 기준일 <b><b>2026-12-14</b>(Union Register) / <b>2026-12-16</b>(EMA Medicines)</b>입니다. <b>EU 허가는 어느 한 국가의 판매 기록이 아니고, 이 등록부에는 함량·제형·포장 크기가 없습니다.</b> 알려진 성분에 매핑되지 않는 제품은 이름 수준으로만 표시합니다.</p>",
+    'about.fr_source': "<p class=\"sub\"><b>프랑스</b>: BDPM(공공 의약품 데이터베이스, ANSM), <b>Licence Ouverte / etalab-2.0</b> — 출처 표기와 최신 갱신일 표시가 필요합니다. 데이터 기준일 <b>2026-11-30</b>. 사실 항목만 담습니다(이름, 성분, 제형, 제조사, 허가). <a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>.</p>",
+    'about.gaps': "<h2>알려진 공백</h2><ul class=\"sub\"><li>중국은 화학의약품 등록 145,051건이 있지만 약 9%는 중국 전용 성분(영문 INN 없음)으로만 확인되고, 중국의 ATC는 4단계까지만 저장되어 있습니다. 중약(TCM)은 적재하지 않습니다.</li><li>함량 동등성 판단은 D1(동일 염 형태) 수준에서 멈춥니다. 염–염기 환산(D2)과 생물학적 동등성 판단(D3)은 구현하지 않았습니다.</li><li>멕시코는 규제기관 목록에 함량 열이 없어 공개 카탈로그로 보완할 수 있었던 제품은 29%뿐입니다.</li><li>캐나다 DPD에는 포장 크기와 가격이 없고, 많은 일반의약품 소비자 포장은 DPD 전자화 이전에 허가되어 매장 제품이 빠져 있을 수 있습니다.</li><li><b>ATC 커버리지 — 두 가지 분모:</b> 전체 성분의 @@ATC_ALL_PCT@@%(@@ATC_ALL@@ / @@ATC_ALL_N@@)와 약물 개체(inn_drug)의 @@ATC_DRUG_PCT@@%(@@ATC_DRUG@@ / @@ATC_DRUG_N@@)입니다. 차이는 대부분 데이터 누락이 아니라 비의약품 개체(동종요법, 생약, 식품, 재료)입니다. ATC 데이터는 Wikidata P267(CC0)과 ChEMBL(CC BY-SA 4.0)에서 오며, WHOCC ATC/DDD 색인은 라이선스가 필요해 사용하지 않습니다.</li></ul>",
+    'about.hk_source': "<p class=\"sub\"><b>홍콩 中国香港</b>: 보건서 약품사무소 — <b>등록 의약품 목록</b>(data.gov.hk 데이터셋 hk-dh-dh_do-hk-dh-do-pharmaceutical-product)을 <b>DATA.GOV.HK 이용약관</b>에 따라 사용(출처 표기 시 무료 재사용, 정부 보증 시사 없음). 데이터 기준일 <b>2026-12-11</b>. <b>이름/성분 계층만 제공 — 함량·제형·등록 상태가 없고, 등록부에 있다고 현재 공급 중임을 뜻하지 않습니다.</b></p>",
     'about.lead': '<p class="sub"><b>하는 일은 하나입니다:</b> 상품명을 실제 성분으로 바꾸고, 그 확실성을 밝힙니다. 이 사이트는 공개·광고 없음·비상업입니다. 모든 답은 후보 집합이며 처방이 아닙니다.</p>',
     'about.licences_summary': '데이터 출처와 라이선스',
     'about.loading': '<h2>검색 데이터를 불러오는 방식</h2><p>첫 검색에서 색인 조각 하나(중앙값 ~1.0 MB, gzip ~0.16 MB)를 불러오고, 전체 색인(core 원본 ~42 MB, gzip ~9–10 MB)은 배경에서 채워집니다 — 입력, 검색창 포커스, 예시 선택 중 하나로 시작됩니다. 조각이나 전체 색인이 아직 로딩 중이면 결과에 <i>부분</i> 표시가 붙고, 로딩이 실패해도 페이지는 이미 받은 데이터로 계속 동작하며 <i>다시 시도</i> 버튼을 제공합니다. 검색으로 저희에게 전송되는 내용은 없습니다.</p>',
-    'about.lv_source': '<p class="sub"><b>라트비아 拉脱维亚</b>: ZVA <b>HumanProducts</b>(Latvijas Zāļu reģistrs, 일간 내보내기)를 <b>CC0 1.0</b>으로 공개 — 출처 표기가 의무는 아니지만 관행대로 <b>Zāļu valsts aģentūra (ZVA)</b>를 표기합니다. 데이터 기준일 <b>2026-11-11</b>. 포장 단위 행은 등록번호로 묶었고, 사실 항목만 담습니다(라트비아어 및 원어 이름, 함량, 제형, INN, ATC, MAH, 상태). EU 중앙허가 제품은 EU 계층과 중복 제거합니다. <b>등록은 현재 판매 기록이 아닙니다.</b></p>',
+    'about.lv_source': "<p class=\"sub\"><b>라트비아 拉脱维亚</b>: ZVA <b>HumanProducts</b>(Latvijas Zāļu reģistrs, 일간 내보내기)를 <b>CC0 1.0</b>으로 공개 — 출처 표기가 의무는 아니지만 관행대로 <b>Zāļu valsts aģentūra (ZVA)</b>를 표기합니다. 데이터 기준일 <b>2026-12-16</b>. 포장 단위 행은 등록번호로 묶었고, 사실 항목만 담습니다(라트비아어 및 원어 이름, 함량, 제형, INN, ATC, MAH, 상태). EU 중앙허가 제품은 EU 계층과 중복 제거합니다. <b>등록은 현재 판매 기록이 아닙니다.</b></p>",
     'about.nick': '<h2>속칭과 옛 이름</h2><p>“두 마리 개구리(liǎng zhī qīngwā)”는 상품명이 아니며 상품명으로 저장되지 않습니다: 이는 성분(메트포르민)을 가리키는 말입니다. 속칭은 별도의 수작업 관리 표로, 검색은 되지만 상품명 표에는 의도적으로 넣지 않습니다. 일치하면 페이지에 표시(<i>인터넷 속칭 / 옛 이름</i>)한 뒤 그 성분의 상품명을 나열하며, 포장에 인쇄된 이름처럼 제시하지 않습니다. 모든 항목에는 출처가 있고, “사용자 제공”은 <i>미검증</i>으로 표시되며 독립 출처가 붙기 전에는 <code>documented</code>로 승격되지 않습니다. 출처가 없으면 새 항목도 없습니다.</p><ul class="sub"><li>속칭 @@NICKNAMES@@건은 <code>data/seed_nicknames.py</code>에서 수작업으로 관리·재생성하며 스크래핑하지 않습니다.</li><li>속칭은 충돌 감지에 들어가지 않고 “동일 이름” 페이지도 생기지 않습니다: 속칭은 정체성이 아니고 성분이 정체성입니다.</li></ul>',
     'about.nick_merged': '속칭 @@NICKNAMES_TOTAL@@건 중 @@NICKNAMES_MERGED@@건은 염 형태 통합 이전에 기록된 중국어 이름(kind=misnomer)입니다: 오래된 포장 표기로도 성분을 찾을 수 있도록 별칭으로 검색 가능하게 유지하며, 상품명으로 취급하지 않습니다.',
     'about.rules': '<h2>세 가지 원칙</h2><ol><li><b>상품명은 기본키가 아닙니다.</b> 모든 조회는 후보 집합을 반환하며, 정체성은 국가 × 제형 × 함량 × 활성성분으로 고정됩니다.</li><li><b>충돌은 파생 결과이지 수작업 표기가 아닙니다.</b> 같은 이름이 서로 다른 성분에 걸리면 사이트가 “같은 이름, 다른 약”을 자동으로 표시합니다.</li><li><b>복약 조언은 하지 않습니다.</b> 정체성 확인과 “호환 불가” 경고만 제공하며, 용량 환산도 대체 추천도 하지 않습니다.</li></ol>',
@@ -3921,7 +3712,7 @@ KO_I18N: dict[str, str] = {
     'about.summary': '이 사이트가 무엇인지, 어떤 원칙을 따르는지, 데이터가 어디서 오는지.',
     'about.terms': '<h2>통칭과 분류어</h2><p>별도 표(<code>drug_term</code>, @@DRUGTERMS@@건)에 <b>합법 의약품만</b>의 통칭과 분류어를 담습니다: 이뇨제, 혈전용해제, 수면제(shuìqiányào), 피임약, 사후피임약, 스타틴. <code>nickname</code>과 달리 하나의 성분이 아니라 분류를 가리킬 수 있어 <code>substance_id</code>는 NULL을 허용하며, <code>alias_all</code>이 두 표를 합쳐 검색에 사용합니다. <b>남용 약물과 유흥성 은어는 명시적으로 범위 밖</b>이며, 해당 항목은 데이터베이스에서 제거되어 다시 추가되지 않습니다.</p><ul class="sub"><li><b>NIDA / DEA 목록</b>은 유흥성 은어에 더 이상 사용하지 않습니다. 합법 의약품인 처방약 분류어만 각각 출처 URL과 함께 유지합니다.</li><li><b>MedlinePlus(NLM)</b>는 흔한 통칭/분류어(미국 정부 저작물)를 제공하고, 커뮤니티 출처(CN/GB/AU/ES)는 <i>커뮤니티 명칭</i>으로 표시되어 검색 가능합니다. FDA tall-man 쌍: 공식 @@CONFUSABLE@@쌍. <a href="confused.html">목록 보기</a>.</li></ul>',
     'about.title': '소개',
-    'about.tw_source': '<p class="sub"><b>대만 台灣</b>: TFDA 「全部藥品許可證資料集」(data.gov.tw 데이터셋 9122)을 <b>Open Government Data Licence v1.0(OGDL v1.0)</b>에 따라 사용, 출처 표기 필요: 衛福部食藥署 TFDA. 데이터 기준일 <b>2026-10-22</b>(주간 동기화). 사실 항목만 담습니다(제품명, 성분, 제형, 제조사, 허가번호, 상태). <b>함량은 제품명에서 파싱하므로 신뢰도가 제한적입니다.</b> 라이선스: <a href="https://data.gov.tw/license">data.gov.tw/license</a>.</p>',
+    'about.tw_source': "<p class=\"sub\"><b>대만 台灣</b>: TFDA 「全部藥品許可證資料集」(data.gov.tw 데이터셋 9122)을 <b>Open Government Data Licence v1.0(OGDL v1.0)</b>에 따라 사용, 출처 표기 필요: 衛福部食藥署 TFDA. 데이터 기준일 <b>2026-12-16</b>(주간 동기화). 사실 항목만 담습니다(제품명, 성분, 제형, 제조사, 허가번호, 상태). <b>함량은 제품명에서 파싱하므로 신뢰도가 제한적입니다.</b> 라이선스: <a href=\"https://data.gov.tw/license\">data.gov.tw/license</a>.</p>",
     'ac.suggestions': '추천 검색어',
     'artg.id': 'ARTG ID',
     'artg.note': '이 항목들은 호주에 등록되어 있지만 이 사이트가 아직 활성성분과 연결하지 못해 제품으로 표시하지 않습니다.',
@@ -4050,7 +3841,7 @@ KO_I18N: dict[str, str] = {
     'coverage.gap.au': "ARTG 내보내기에는 등록 상태 열이 없어 상태를 알 수 없으며 '판매 중'이 아닙니다. 일부 제품은 성분 기록이 없습니다.",
     'coverage.gap.ca': 'DPD 전체 출처, 출처 표기 시 비상업적 재사용 허용.',
     'coverage.gap.cn': '공개 재배포 라이선스를 확인하지 못했습니다. 일부 기록에는 상품명이 없습니다.',
-    'coverage.gap.cz': 'SÚKL 공개데이터 등록부(DLP) — 등록 기록이며 현재 판매 목록이 아닙니다. SPC/PIL 설명서는 수집·재배포하지 않습니다. 출처: SÚKL, 2026-11-01(스냅샷 DLP20261027).',
+    'coverage.gap.cz': "SÚKL 공개데이터 등록부(DLP) — 등록 기록이며 현재 판매 목록이 아닙니다. SPC/PIL 설명서는 수집·재배포하지 않습니다. 출처: SÚKL, 2026-12-15(스냅샷 DLP20261215).",
     'coverage.gap.es': '재배포 라이선스는 확인 중입니다.',
     'coverage.gap.eu': '지역 계층: 중앙 허가(EMA / EC Union Register). 함량·제형·포장 크기가 없고, 허가 ≠ 해당 국가 판매.',
     'coverage.gap.fr': 'BDPM (ANSM) — Licence Ouverte / etalab-2.0, 출처 표기 필요, 데이터 패키지에 갱신일 표시. 허가 ≠ 판매 중.',
@@ -4059,8 +3850,8 @@ KO_I18N: dict[str, str] = {
     # V6（v0.14.0）：함량 커버리지 0.0%의 인라인 사유 + 격차 설명 펼치기 라벨
     'coverage.spec.no_spec': '출처가 함량을 제공하지 않음',
     'coverage.gap.why': '이유',
-    'coverage.gap.jp': 'NHI 가격표(薬価基準) 항목만 — 등록 데이터베이스가 아니고 현재 공급의 증거도 아닙니다. 출처: 후생노동성(厚生労働省), PDL 1.0, 2026-11-01.',
-    'coverage.gap.lv': 'ZVA HumanProducts 공개 데이터(포장 단위, 등록번호로 묶음) — 등록부이며 현재 판매 중인 목록이 아닙니다. 출처: ZVA, CC0 1.0, 2026-11-11.',
+    'coverage.gap.jp': "NHI 가격표(薬価基準) 항목만 — 등록 데이터베이스가 아니고 현재 공급의 증거도 아닙니다. 출처: 후생노동성(厚生労働省), PDL 1.0, 2026-12-15.",
+    'coverage.gap.lv': "ZVA HumanProducts 공개 데이터(포장 단위, 등록번호로 묶음) — 등록부이며 현재 판매 중인 목록이 아닙니다. 출처: ZVA, CC0 1.0, 2026-12-16.",
     'coverage.gap.mx': '출처 라이선스는 확인 중이며 오래된 등록도 포함합니다.',
     'coverage.gap.sg': '등록 목록은 현재 공급을 증명하지 않습니다.',
     'coverage.gap.tw': '함량은 제품명에서 파싱하므로 신뢰도가 제한적입니다.',
@@ -4604,18 +4395,18 @@ JA_I18N: dict[str, str] = {
     'about.analytics': '<h2>アクセス解析</h2><p class="sub">本サイトは匿名・Cookieなしの解析に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> を使用しています。個人データは保存せず、広告にも利用しません。閲覧数、参照元、国・地域、ブラウザと画面サイズ、サイト内検索語と結果クリックのみを検索品質の改善に利用します。検索語（結果なしの検索を含む）は集計イベント名としてのみ送信され、正規化した検索語がアカウント・IPアドレス・端末識別子に紐づくことはありません。検索イベントは送信時（Enter、サンプル、候補選択）にのみ発火し、入力途中では発火しません。送信内容は検索語の長さと表示言語のみです。詳しくは <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">GoatCounter のプライバシーポリシー</a>をご覧ください。</p>',
     'about.au_source': '<p class="sub"><b>オーストラリア</b>：TGA <b>ARTG Medicines 2026-10-28</b>（Australian Register of Therapeutic Goods、出典表示 TGA/ARTG）。データ基準日 <b>2026-10-28</b>。エクスポートには<b>登録状態の列がない</b>ため状態は不明として表示し、<b>登録されていることは現在販売中であることを意味しません</b>。3,911製品は成分記録がなく、名称レベルのみ表示しています。</p>',
     'about.checksums': 'SHA-256 チェックサム',
-    'about.cz_source': '<p class="sub"><b>チェコ</b>：SÚKL <b>DLP</b>（医薬品データベース、月次オープンデータ）を <b>SÚKL オープンデータ利用条件</b>で利用 — 複製・再配布・商用利用可、<b>出典：SÚKL</b>、意味を変えてはなりません（<a href="https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat">条件</a>）。データ基準日 <b>2026-11-01</b>（スナップショット DLP20261027）。事実項目のみ（名称・含量・剤形・ATC・成分・MAH・登録状態）。含量の正規化と成分分割は公式項目からの<b>派生</b>です。<b>SPC/PIL および添付文書は第三者文書であり、取得・再掲載はしません</b>。FSMP と PZLÚ の医薬品以外の行は除外し、EU 中央承認は EU レイヤーと重複排除しています。<b>登録されていることは現在販売中であることを意味しません。</b></p>',
+    'about.cz_source': "<p class=\"sub\"><b>チェコ</b>：SÚKL <b>DLP</b>（医薬品データベース、月次オープンデータ）を <b>SÚKL オープンデータ利用条件</b>で利用 — 複製・再配布・商用利用可、<b>出典：SÚKL</b>、意味を変えてはなりません（<a href=\"https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat\">条件</a>）。データ基準日 <b>2026-12-15</b>（スナップショット DLP20261215）。事実項目のみ（名称・含量・剤形・ATC・成分・MAH・登録状態）。含量の正規化と成分分割は公式項目からの<b>派生</b>です。<b>SPC/PIL および添付文書は第三者文書であり、取得・再掲載はしません</b>。FSMP と PZLÚ の医薬品以外の行は除外し、EU 中央承認は EU レイヤーと重複排除しています。<b>登録されていることは現在販売中であることを意味しません。</b></p>",
     'about.data_dictionary': 'データ辞書',
     'about.data_package': 'データパッケージ',
     'about.dataset_jsonld': 'データセットのメタデータ（schema.org）',
-    'about.eu_source': '<p class="sub"><b>EU 地域レイヤー</b>：<b>欧州委員会 — Union Register of medicinal products</b>（CC BY 4.0、出典：欧州委員会 / Union Register）およびクロスチェック用の <b>EMA Medicines</b> データ（出典：欧州医薬品庁 (EMA)、EMA ロゴは使用せず、推奨を示すものでもありません）。中央承認（ヒト用医薬品）のみ、データ基準日 <b>2026-11-03</b>。<b>EU の承認は特定の国での販売記録ではなく、登録簿には含量・剤形・包装単位がありません。</b>既知の成分に対応しない製品は名称レベルのみ表示します。</p>',
-    'about.fr_source': '<p class="sub"><b>フランス</b>：BDPM（Base de données publique des médicaments、ANSM）、<b>Licence Ouverte / etalab-2.0</b>。出典表示と更新日が必要です。データ基準日 <b>2026-11-03</b>。事実項目のみ（名称・成分・剤形・製造元・承認）。<a href="https://base-donnees-publique.medicaments.gouv.fr/">BDPM</a>。</p>',
-    'about.gaps': '<h2>既知の不足</h2><ul class="sub"><li>中国には化学医薬品の登録が146,344件ありますが、約9%は中国独自の成分（英語 INN 未整備）にしか対応せず、中国の ATC はレベル4までしか保存していません。漢方薬（TCM）は収録していません。</li><li>含量の同等性判定は D1（同一塩形態）までです。塩-塩基換算（D2）とバイオアベイラビリティ判定（D3）は実装していません。</li><li>メキシコの規制機関リストには含量の列がなく、公開カタログから補完できたのは29%のみです。</li><li>カナダの DPD には包装単位や価格がなく、多くの市販 OTC 包装は DPD の電子化以前に承認されているため、店頭製品が欠けることがあります。</li><li><b>ATC カバレッジ — 2つの分母：</b>全成分の @@ATC_ALL_PCT@@%（@@ATC_ALL@@ / @@ATC_ALL_N@@）と、医薬品実体（inn_drug、@@ATC_DRUG@@ / @@ATC_DRUG_N@@）の @@ATC_DRUG_PCT@@%。差の大半は非医薬品実体（ホメオパシー・生薬・食品・素材）であり、データ欠落ではありません。ATC データは Wikidata P267（CC0）と ChEMBL（CC BY-SA 4.0）に由来します。WHOCC の ATC/DDD インデックスはライセンスが必要なため使用していません。</li></ul>',
-    'about.hk_source': '<p class="sub"><b>香港</b>：衛生署 薬物事務所 — <b>Registered Pharmaceutical Products</b> リスト（data.gov.hk データセット hk-dh-dh_do-hk-dh-do-pharmaceutical-product）を <b>DATA.GOV.HK 利用規約</b>で利用（出典表示付きの無料再利用可、政府の推奨を示すものではありません）。データ基準日 <b>2026-10-23</b>。<b>名称・成分レイヤーのみ — 含量・剤形・登録状態はなく、登録されていることは現在の供給を証明しません。</b></p>',
+    'about.eu_source': "<p class=\"sub\"><b>EU 地域レイヤー</b>：<b>欧州委員会 — Union Register of medicinal products</b>（CC BY 4.0、出典：欧州委員会 / Union Register）およびクロスチェック用の <b>EMA Medicines</b> データ（出典：欧州医薬品庁 (EMA)、EMA ロゴは使用せず、推奨を示すものでもありません）。中央承認（ヒト用医薬品）のみ、データ基準日 <b><b>2026-12-14</b>（Union Register）/ <b>2026-12-16</b>（EMA Medicines）</b>。<b>EU の承認は特定の国での販売記録ではなく、登録簿には含量・剤形・包装単位がありません。</b>既知の成分に対応しない製品は名称レベルのみ表示します。</p>",
+    'about.fr_source': "<p class=\"sub\"><b>フランス</b>：BDPM（Base de données publique des médicaments、ANSM）、<b>Licence Ouverte / etalab-2.0</b>。出典表示と更新日が必要です。データ基準日 <b>2026-11-30</b>。事実項目のみ（名称・成分・剤形・製造元・承認）。<a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>。</p>",
+    'about.gaps': "<h2>既知の不足</h2><ul class=\"sub\"><li>中国には化学医薬品の登録が145,051件ありますが、約9%は中国独自の成分（英語 INN 未整備）にしか対応せず、中国の ATC はレベル4までしか保存していません。漢方薬（TCM）は収録していません。</li><li>含量の同等性判定は D1（同一塩形態）までです。塩-塩基換算（D2）とバイオアベイラビリティ判定（D3）は実装していません。</li><li>メキシコの規制機関リストには含量の列がなく、公開カタログから補完できたのは29%のみです。</li><li>カナダの DPD には包装単位や価格がなく、多くの市販 OTC 包装は DPD の電子化以前に承認されているため、店頭製品が欠けることがあります。</li><li><b>ATC カバレッジ — 2つの分母：</b>全成分の @@ATC_ALL_PCT@@%（@@ATC_ALL@@ / @@ATC_ALL_N@@）と、医薬品実体（inn_drug、@@ATC_DRUG@@ / @@ATC_DRUG_N@@）の @@ATC_DRUG_PCT@@%。差の大半は非医薬品実体（ホメオパシー・生薬・食品・素材）であり、データ欠落ではありません。ATC データは Wikidata P267（CC0）と ChEMBL（CC BY-SA 4.0）に由来します。WHOCC の ATC/DDD インデックスはライセンスが必要なため使用していません。</li></ul>",
+    'about.hk_source': "<p class=\"sub\"><b>香港</b>：衛生署 薬物事務所 — <b>Registered Pharmaceutical Products</b> リスト（data.gov.hk データセット hk-dh-dh_do-hk-dh-do-pharmaceutical-product）を <b>DATA.GOV.HK 利用規約</b>で利用（出典表示付きの無料再利用可、政府の推奨を示すものではありません）。データ基準日 <b>2026-12-11</b>。<b>名称・成分レイヤーのみ — 含量・剤形・登録状態はなく、登録されていることは現在の供給を証明しません。</b></p>",
     'about.lead': '<p class="sub"><b>役割は1つ：</b>ブランド名から実際の成分を特定し、その確かさを示すこと。本サイトは公開・広告なし・非営利です。すべての回答は候補集合であり、処方ではありません。</p>',
     'about.licences_summary': 'データ出典とライセンス',
     'about.loading': '<h2>検索の読み込み方法</h2><p>最初の検索では索引シャードを1つ（中央値 約1.0 MB、gzip 約0.16 MB）読み込み、完全な索引（core 約42 MB raw、gzip 約9–10 MB）はバックグラウンドで埋まります。入力・検索ボックスのフォーカス・サンプル選択で開始します。シャードや完全索引の読み込み中は結果に<i>一部</i>と表示し、読み込みに失敗しても既にある内容で動作を続け、<i>再試行</i>ボタンを出します。検索によって本サイトへ何かが送信されることはありません。</p>',
-    'about.lv_source': '<p class="sub"><b>ラトビア</b>：ZVA <b>HumanProducts</b>（Latvijas Zāļu reģistrs、日次エクスポート）を <b>CC0 1.0</b> で公開。出典表示は必須ではありませんが、慣例として <b>Zāļu valsts aģentūra (ZVA)</b> を明記します。データ基準日 <b>2026-11-11</b>。包装単位の行は登録番号ごとにまとめ、事実項目のみ（ラトビア語名と原名・含量・剤形・INN・ATC・MAH・状態）。EU 中央承認製品は EU レイヤーと重複排除しています。<b>登録は現在の販売記録ではありません。</b></p>',
+    'about.lv_source': "<p class=\"sub\"><b>ラトビア</b>：ZVA <b>HumanProducts</b>（Latvijas Zāļu reģistrs、日次エクスポート）を <b>CC0 1.0</b> で公開。出典表示は必須ではありませんが、慣例として <b>Zāļu valsts aģentūra (ZVA)</b> を明記します。データ基準日 <b>2026-12-16</b>。包装単位の行は登録番号ごとにまとめ、事実項目のみ（ラトビア語名と原名・含量・剤形・INN・ATC・MAH・状態）。EU 中央承認製品は EU レイヤーと重複排除しています。<b>登録は現在の販売記録ではありません。</b></p>",
     'about.nick': '<h2>俗称と旧名</h2><p>「两只青蛙（二匹の蛙）」はブランド名ではなく、ブランド名として保存されることもありません。これは成分メトホルミンを指します。俗称は別の手作業テーブルで管理し、検索可能ですがブランド名テーブルには入れません。一致した場合、ページは（<i>ネット上の俗称 / 旧名</i>）と表示し、その成分のブランドを一覧します。包装に印刷された名称として提示することはありません。各項目には出典があり、「ユーザー提供」は<i>未検証</i>として表示し、独立した出典が付くまで <code>documented</code> には昇格しません。出典がなければ新規登録しません。</p><ul class="sub"><li>@@NICKNAMES@@ 件の俗称は <code>data/seed_nicknames.py</code> で手作業管理し、再構築しています（スクレイピングではありません）。</li><li>俗称は衝突判定に入れず、「同名」ページも作りません。俗称は同一性ではなく、成分が同一性だからです。</li></ul>',
     'about.nick_merged': '@@NICKNAMES_TOTAL@@ 件の俗称のうち @@NICKNAMES_MERGED@@ 件は、塩形態統合前に記録された中国語名（kind=misnomer）です。旧い包装表示でも成分にたどり着けるよう別名として検索可能に保ち、ブランド名としては扱いません。',
     'about.rules': '<h2>3つの原則</h2><ol><li><b>ブランド名は主キーではありません。</b>すべての検索は候補集合を返し、同一性は国 × 剤形 × 含量 × 有効成分で固定されます。</li><li><b>衝突は導出結果であり、手作業の注記ではありません。</b>同じ名前が異なる成分に対応する場合、サイトが「同名異薬」と自動で示します。</li><li><b>服薬助言は行いません。</b>同一性の特定と「互換性はありません」の警告のみ — 用量換算も代替推奨も行いません。</li></ol>',
@@ -4626,7 +4417,7 @@ JA_I18N: dict[str, str] = {
     'about.summary': 'このサイトの内容、従う原則、データの出典。',
     'about.terms': '<h2>通称と分類語</h2><p>別テーブル（<code>drug_term</code>、@@DRUGTERMS@@ 件）には<b>合法な医薬品のみ</b>の通称・分類語を収録しています：水薬、血液サラサラ薬、睡眠薬（shuìqiányào）、ピル、アフターピル、スタチンなど。<code>nickname</code> と違い、1つの成分ではなく分類を指すことがあるため <code>substance_id</code> は NULL 許容で、<code>alias_all</code> が両テーブルを統合して検索に使います。<b>乱用薬物および娯楽目的の俗語は明示的に対象外</b>（street / recreational drug slang）で、該当項目はデータベースから削除し、再追加しません。</p><ul class="sub"><li><b>NIDA / DEA のリスト</b>は娯楽目的の俗語には使用しません。合法な医薬品である処方薬の分類語のみを、各出典 URL 付きで保持します。</li><li><b>MedlinePlus (NLM)</b> は一般的な通称・分類語（米国政府作品）を提供します。コミュニティ由来（CN/GB/AU/ES）は<i>コミュニティ名</i>と表示し検索可能に保ちます。FDA tall-man ペア：@@CONFUSABLE@@ 公式ペア。<a href="confused.html">一覧を見る</a>。</li></ul>',
     'about.title': 'このサイトについて',
-    'about.tw_source': '<p class="sub"><b>台湾</b>：TFDA「全部藥品許可證資料集」（data.gov.tw データセット 9122）を <b>Open Government Data Licence v1.0 (OGDL v1.0)</b> で利用。出典表示：衛福部食藥署 TFDA。データ基準日 <b>2026-10-22</b>（週次同期）。事実項目のみ（製品名・成分・剤形・製造元・許可番号・状態）。<b>含量は製品名から解析しているため信頼度に限界があります。</b>ライセンス：<a href="https://data.gov.tw/license">data.gov.tw/license</a>。</p>',
+    'about.tw_source': "<p class=\"sub\"><b>台湾</b>：TFDA「全部藥品許可證資料集」（data.gov.tw データセット 9122）を <b>Open Government Data Licence v1.0 (OGDL v1.0)</b> で利用。出典表示：衛福部食藥署 TFDA。データ基準日 <b>2026-12-16</b>（週次同期）。事実項目のみ（製品名・成分・剤形・製造元・許可番号・状態）。<b>含量は製品名から解析しているため信頼度に限界があります。</b>ライセンス：<a href=\"https://data.gov.tw/license\">data.gov.tw/license</a>。</p>",
     'ac.suggestions': '候補',
     'artg.id': 'ARTG ID',
     'artg.note': 'これらの項目はオーストラリアで登録されていますが、本サイトではまだ有効成分に紐づけていないため、製品として表示していません。',
@@ -4755,14 +4546,14 @@ JA_I18N: dict[str, str] = {
     'coverage.gap.au': 'ARTG エクスポートには登録状態の列がなく、状態は不明であり「販売中」ではありません。成分記録のない製品もあります。',
     'coverage.gap.ca': 'DPD の完全な出典。出典表示付きの非商用再利用可。',
     'coverage.gap.cn': '公開再配布ライセンスは未確認。商品名のない記録もあります。',
-    'coverage.gap.cz': 'SÚKL オープンデータ登録簿（DLP）— 登録記録であり現在の販売リストではありません。SPC/PIL の添付文書は取得・再掲載しません。出典：SÚKL、2026-11-01（スナップショット DLP20261027）。',
+    'coverage.gap.cz': "SÚKL オープンデータ登録簿（DLP）— 登録記録であり現在の販売リストではありません。SPC/PIL の添付文書は取得・再掲載しません。出典：SÚKL、2026-12-15（スナップショット DLP20261215）。",
     'coverage.gap.es': '再配布に関する出典ライセンスは確認待ちです。',
     'coverage.gap.eu': '地域レイヤー：中央承認（EMA / EC Union Register）。含量・剤形・包装単位がなく、承認 ≠ その国での販売。',
     'coverage.gap.fr': 'BDPM (ANSM) — Licence Ouverte / etalab-2.0、出典表示が必要。更新日はデータパッケージに記載。承認 ≠ 販売中。',
     'coverage.gap.gb': 'dm+d の完全な出典。Open Government Licence の出典表示。',
     'coverage.gap.hk': '名称・成分レイヤーのみ：含量・剤形・登録状態がなく、登録 ≠ 販売中。',
-    'coverage.gap.jp': 'NHI 薬価基準の収載品目のみ — 登録データベースではなく、現在の供給を証明するものでもありません。出典：厚生労働省、PDL 1.0、2026-11-01。',
-    'coverage.gap.lv': 'ZVA HumanProducts オープンデータ（包装単位、登録番号ごとに集約）— 登録簿であり、現在販売中のリストではありません。出典：ZVA、CC0 1.0、2026-11-11。',
+    'coverage.gap.jp': "NHI 薬価基準の収載品目のみ — 登録データベースではなく、現在の供給を証明するものでもありません。出典：厚生労働省、PDL 1.0、2026-12-15。",
+    'coverage.gap.lv': "ZVA HumanProducts オープンデータ（包装単位、登録番号ごとに集約）— 登録簿であり、現在販売中のリストではありません。出典：ZVA、CC0 1.0、2026-12-16。",
     'coverage.gap.mx': '出典ライセンスは確認待ちで、古い登録も含みます。',
     'coverage.gap.sg': '登録リストは現在の供給を証明しません。',
     'coverage.gap.tw': '含量は製品名から解析しているため、信頼度に限界があります。',
@@ -5310,18 +5101,18 @@ CS_I18N: dict[str, str] = {
     'about.analytics': '<h2>Analytika</h2><p class="sub">Tento web používá <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> pro anonymní analytiku bez cookies. Neukládáme osobní údaje a analytika se nepoužívá k reklamě. Vidíme pouze zobrazení stránek, odkud návštěvník přišel, zemi/region, prohlížeč a velikost obrazovky, dále výrazy vyhledávání na webu a kliknutí na výsledky, a to za účelem zlepšování kvality vyhledávání. Vyhledávací výrazy (včetně dotazů bez výsledku) se odesílají jen jako souhrnné názvy událostí — normalizovaný text dotazu, nikdy propojený s účtem, IP adresou ani identifikátorem zařízení. Události vyhledávání se odesílají jen při odeslání dotazu (Enter, vzorový odkaz nebo výběr z automatického doplňování), nikdy při průběžném psaní, a nesou pouze délku dotazu a jazyk rozhraní. Viz <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">zásady ochrany osobních údajů GoatCounter</a>.</p>',
     'about.au_source': '<p class="sub"><b>Austrálie</b>: TGA <b>ARTG Medicines 2026-10-28</b> (Australian Register of Therapeutic Goods; uvedení zdroje TGA/ARTG). Data k <b>2026-10-28</b>. Export <b>neobsahuje sloupec stavu registrace</b>, proto je stav uveden jako neznámý; <b>zápis v registru neznamená, že se produkt aktuálně prodává</b>. U 3 911 produktů chybí záznamy o složení a jsou uvedeny pouze na úrovni názvu.</p>',
     'about.checksums': 'Kontrolní součty SHA-256',
-    'about.cz_source': '<p class="sub"><b>Česko</b>: SÚKL <b>DLP</b> (Databáze léčivých přípravků, měsíční otevřená data) na základě <b>podmínek užití otevřených dat SÚKL</b> — kopírování, šíření a komerční využití jsou povoleny; <b>uvedení zdroje: SÚKL</b> a význam nesmí být změněn (<a href="https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat">podmínky</a>). Data k <b>2026-11-01</b> (snapshot DLP20261027). Pouze fakta (název, síla, forma, ATC, léčivá látka, držitel rozhodnutí o registraci, stav registrace); normalizace síly a rozdělení léčivých látek jsou <b>odvozeny</b> z oficiálních polí. <b>SPC/PIL a příbalové letáky jsou dokumenty třetích stran a nikdy se nepřebírají ani nezveřejňují</b>; řádky FSMP a PZLÚ, které nejsou léčivými přípravky, jsou vyloučeny a centrální autorizace EU jsou deduplikovány vůči vrstvě EU. <b>Zápis v registru neznamená, že se produkt aktuálně prodává.</b></p>',
+    'about.cz_source': "<p class=\"sub\"><b>Česko</b>: SÚKL <b>DLP</b> (Databáze léčivých přípravků, měsíční otevřená data) na základě <b>podmínek užití otevřených dat SÚKL</b> — kopírování, šíření a komerční využití jsou povoleny; <b>uvedení zdroje: SÚKL</b> a význam nesmí být změněn (<a href=\"https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat\">podmínky</a>). Data k <b>2026-12-15</b> (snapshot DLP20261215). Pouze fakta (název, síla, forma, ATC, léčivá látka, držitel rozhodnutí o registraci, stav registrace); normalizace síly a rozdělení léčivých látek jsou <b>odvozeny</b> z oficiálních polí. <b>SPC/PIL a příbalové letáky jsou dokumenty třetích stran a nikdy se nepřebírají ani nezveřejňují</b>; řádky FSMP a PZLÚ, které nejsou léčivými přípravky, jsou vyloučeny a centrální autorizace EU jsou deduplikovány vůči vrstvě EU. <b>Zápis v registru neznamená, že se produkt aktuálně prodává.</b></p>",
     'about.data_dictionary': 'Datový slovník',
     'about.data_package': 'Datový balíček',
     'about.dataset_jsonld': 'Metadata datové sady (schema.org)',
-    'about.eu_source': '<p class="sub"><b>Regionální vrstva EU</b>: <b>Evropská komise — Unijní registr léčivých přípravků</b> (CC BY 4.0; uvedení zdroje Evropská komise / Unijní registr) plus data <b>EMA Medicines</b> pro křížovou kontrolu (zdroj: European Medicines Agency (EMA); bez loga EMA, bez naznačení schválení). Pouze centrální autorizace (humánní léčivé přípravky), data k <b>2026-11-03</b>. <b>Autorizace v EU není záznamem o prodeji v žádné jednotlivé zemi a registr neobsahuje sílu, lékovou formu ani velikost balení.</b> Produkty, které nelze přiřadit žádné známé léčivé látce, jsou uvedeny pouze na úrovni názvu.</p>',
-    'about.fr_source': '<p class="sub"><b>Francie</b>: BDPM (Base de données publique des médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b>; uvedení zdroje a data aktualizace je povinné. Data k <b>2026-11-03</b>. Pouze fakta (název, léčivá látka, forma, výrobce, registrace). <a href="https://base-donnees-publique.medicaments.gouv.fr/">BDPM</a>.</p>',
-    'about.gaps': '<h2>Známé mezery</h2><ul class="sub"><li>Čína má 146 344 registrací chemických léčiv, ale přibližně 9 % se mapuje pouze na látku existující jen v Číně (zatím bez anglického INN) a čínské ATC je uloženo na úrovni 4. Tradiční čínská medicína (TCM) není načtena.</li><li>Ekvivalence síly končí na úrovni D1 (stejná solná forma); převod sůl–báze (D2) a posouzení biologické dostupnosti (D3) nejsou implementovány.</li><li>Mexiko nemá v seznamech regulačního orgánu sloupec síly; z veřejných katalogů se podařilo doplnit pouze 29 % produktů.</li><li>Kanadský DPD neuvádí velikost balení ani cenu a mnoho volně prodejných balení bylo autorizováno ještě před elektronickou érou DPD, takže produkt z regálu může chybět.</li><li><b>Pokrytí ATC — dva jmenovatele:</b> @@ATC_ALL_PCT@@ % všech látek (@@ATC_ALL@@ / @@ATC_ALL_N@@) a @@ATC_DRUG_PCT@@ % lékových entit (inn_drug, @@ATC_DRUG@@ / @@ATC_DRUG_N@@). Rozdíl tvoří převážně nelékové entity (homeopatika, byliny, potraviny, materiály), nikoli chybějící data. Data ATC pocházejí z Wikidata P267 (CC0) a ChEMBL (CC BY-SA 4.0); index ATC/DDD WHOCC vyžaduje licenci, a proto se nepoužívá.</li></ul>',
-    'about.hk_source': '<p class="sub"><b>Hongkong</b>: Drug Office, Department of Health — seznam <b>Registered Pharmaceutical Products</b> (datová sada data.gov.hk hk-dh-dh_do-hk-dh-do-pharmaceutical-product) pod <b>DATA.GOV.HK Terms and Conditions</b> (volné opakované použití s uvedením zdroje; bez naznačení vládního schválení). Data k <b>2026-10-23</b>. <b>Pouze vrstva názvů a léčivých látek — bez síly, lékové formy a stavu registrace; zápis v registru neprokazuje aktuální dodávky.</b></p>',
+    'about.eu_source': "<p class=\"sub\"><b>Regionální vrstva EU</b>: <b>Evropská komise — Unijní registr léčivých přípravků</b> (CC BY 4.0; uvedení zdroje Evropská komise / Unijní registr) plus data <b>EMA Medicines</b> pro křížovou kontrolu (zdroj: European Medicines Agency (EMA); bez loga EMA, bez naznačení schválení). Pouze centrální autorizace (humánní léčivé přípravky), data k <b><b>2026-12-14</b> (Unijní registr) / <b>2026-12-16</b> (EMA Medicines)</b>. <b>Autorizace v EU není záznamem o prodeji v žádné jednotlivé zemi a registr neobsahuje sílu, lékovou formu ani velikost balení.</b> Produkty, které nelze přiřadit žádné známé léčivé látce, jsou uvedeny pouze na úrovni názvu.</p>",
+    'about.fr_source': "<p class=\"sub\"><b>Francie</b>: BDPM (Base de données publique des médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b>; uvedení zdroje a data aktualizace je povinné. Data k <b>2026-11-30</b>. Pouze fakta (název, léčivá látka, forma, výrobce, registrace). <a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>.</p>",
+    'about.gaps': "<h2>Známé mezery</h2><ul class=\"sub\"><li>Čína má 145 051 registrací chemických léčiv, ale přibližně 9 % se mapuje pouze na látku existující jen v Číně (zatím bez anglického INN) a čínské ATC je uloženo na úrovni 4. Tradiční čínská medicína (TCM) není načtena.</li><li>Ekvivalence síly končí na úrovni D1 (stejná solná forma); převod sůl–báze (D2) a posouzení biologické dostupnosti (D3) nejsou implementovány.</li><li>Mexiko nemá v seznamech regulačního orgánu sloupec síly; z veřejných katalogů se podařilo doplnit pouze 29 % produktů.</li><li>Kanadský DPD neuvádí velikost balení ani cenu a mnoho volně prodejných balení bylo autorizováno ještě před elektronickou érou DPD, takže produkt z regálu může chybět.</li><li><b>Pokrytí ATC — dva jmenovatele:</b> @@ATC_ALL_PCT@@ % všech látek (@@ATC_ALL@@ / @@ATC_ALL_N@@) a @@ATC_DRUG_PCT@@ % lékových entit (inn_drug, @@ATC_DRUG@@ / @@ATC_DRUG_N@@). Rozdíl tvoří převážně nelékové entity (homeopatika, byliny, potraviny, materiály), nikoli chybějící data. Data ATC pocházejí z Wikidata P267 (CC0) a ChEMBL (CC BY-SA 4.0); index ATC/DDD WHOCC vyžaduje licenci, a proto se nepoužívá.</li></ul>",
+    'about.hk_source': "<p class=\"sub\"><b>Hongkong</b>: Drug Office, Department of Health — seznam <b>Registered Pharmaceutical Products</b> (datová sada data.gov.hk hk-dh-dh_do-hk-dh-do-pharmaceutical-product) pod <b>DATA.GOV.HK Terms and Conditions</b> (volné opakované použití s uvedením zdroje; bez naznačení vládního schválení). Data k <b>2026-12-11</b>. <b>Pouze vrstva názvů a léčivých látek — bez síly, lékové formy a stavu registrace; zápis v registru neprokazuje aktuální dodávky.</b></p>",
     'about.lead': '<p class="sub"><b>Jediný úkol:</b> převést obchodní název na skutečnou léčivou látku a uvést míru jistoty. Web je veřejný, bez reklam a nekomerční. Každá odpověď je sada kandidátů, nikdy ne lékařský předpis.</p>',
     'about.licences_summary': 'Zdroje dat a licence',
     'about.loading': '<h2>Jak se načítá vyhledávání</h2><p>První vyhledávání načte jeden indexový oddíl (medián ~1,0 MB, ~0,16 MB gzip); plný index (jádro ~42 MB nekomprimovaně, ~9–10 MB gzip) se doplňuje na pozadí — spustí ho psaní, kliknutí do vyhledávacího pole nebo výběr ukázky. Dokud se oddíl nebo plný index načítá, jsou výsledky označeny jako <i>neúplné</i>; pokud načtení selže, stránka dál funguje s tím, co už má, a nabídne tlačítko <i>Zkusit znovu</i>. Vyhledáváním se k nám nic neposílá.</p>',
-    'about.lv_source': '<p class="sub"><b>Lotyšsko</b>: ZVA <b>HumanProducts</b> (Latvijas Zāļu reģistrs, denní export) zveřejněno pod <b>CC0 1.0</b>; uvedení zdroje není povinné, ale zvykově uvádíme <b>Zāļu valsts aģentūra (ZVA)</b>. Data k <b>2026-11-11</b>. Řádky na úrovni balení jsou seskupeny pod registračním číslem; pouze fakta (lotyšské a původní názvy, síla, forma, INN, ATC, držitel rozhodnutí o registraci, stav). Produkty s centrální autorizací EU jsou deduplikovány vůči vrstvě EU. <b>Registrace není záznamem o aktuálním prodeji.</b></p>',
+    'about.lv_source': "<p class=\"sub\"><b>Lotyšsko</b>: ZVA <b>HumanProducts</b> (Latvijas Zāļu reģistrs, denní export) zveřejněno pod <b>CC0 1.0</b>; uvedení zdroje není povinné, ale zvykově uvádíme <b>Zāļu valsts aģentūra (ZVA)</b>. Data k <b>2026-12-16</b>. Řádky na úrovni balení jsou seskupeny pod registračním číslem; pouze fakta (lotyšské a původní názvy, síla, forma, INN, ATC, držitel rozhodnutí o registraci, stav). Produkty s centrální autorizací EU jsou deduplikovány vůči vrstvě EU. <b>Registrace není záznamem o aktuálním prodeji.</b></p>",
     'about.nick': '<h2>Přezdívky a starší názvy</h2><p>„Two frogs“ (liǎng zhī qīngwā) není obchodní název a nikdy se jako obchodní název neukládá: odkazuje na léčivou látku metformin. Přezdívky jsou samostatná ručně spravovaná tabulka — prohledávatelná, ale záměrně vedená mimo tabulky obchodních názvů. Když se některá shoduje, stránka ji označí (<i>internetová přezdívka / starší název</i>) a poté vypíše obchodní názvy dané látky; nikdy se neuvádí jako název vytištěný na balení. Každá položka má zdroj; „od uživatele“ se zobrazuje jako <i>neověřené</i> a nepovýší se na <code>documented</code>, dokud k němu není připojen nezávislý zdroj. Bez zdroje žádná nová položka.</p><ul class="sub"><li>Přezdívky (@@NICKNAMES@@) jsou ručně spravovány v <code>data/seed_nicknames.py</code> a znovu sestavovány — nikoli scrapovány.</li><li>Přezdívky nikdy nevstupují do detekce kolizí a nikdy nedostanou stránku „stejný název“: přezdívka není identita, identitou je léčivá látka.</li></ul>',
     'about.nick_merged': 'Z @@NICKNAMES_TOTAL@@ položek přezdívek je @@NICKNAMES_MERGED@@ čínských názvů zaznamenaných před sloučením solných forem (kind=misnomer): zůstávají prohledávatelné jako aliasy, aby starý štítek na balení stále našel léčivou látku, a nikdy se nepovažují za obchodní názvy.',
     'about.rules': '<h2>Tři pravidla</h2><ol><li><b>Obchodní název není primární klíč.</b> Každý dotaz vrací sadu kandidátů; identitu určuje země × forma × síla × léčivá látka.</li><li><b>Kolize se odvozují, nikoli ručně označují.</b> Když se jeden název váže k různým léčivým látkám, web automaticky označí „stejný název, jiná léčivá látka“.</li><li><b>Neposkytujeme doporučení k dávkování.</b> Pouze identifikace a upozornění „Nejsou vzájemně zaměnitelné“ — žádný převod dávek, žádná doporučení k záměně.</li></ol>',
@@ -5332,7 +5123,7 @@ CS_I18N: dict[str, str] = {
     'about.summary': 'Co tento web je, jaká pravidla dodržuje a odkud pocházejí data.',
     'about.terms': '<h2>Lidové názvy a skupinové termíny</h2><p>Samostatná tabulka (<code>drug_term</code>, @@DRUGTERMS@@ položek) obsahuje lidové názvy a kategorizační termíny <b>pouze pro legální léčiva</b>: tabletka na odvodnění, ředidlo krve, prášek na spaní (shuìqiányào), antikoncepční pilulka, pilulka „den poté“, statin. Na rozdíl od <code>nickname</code> může odkazovat na třídu, nikoli na jednu léčivou látku, proto může být <code>substance_id</code> NULL; <code>alias_all</code> sjednocuje obě tabulky pro vyhledávání. <b>Zneužívané drogy a rekreační slang jsou výslovně mimo rozsah</b> (pouliční / rekreační drogy); takové položky byly z databáze odstraněny a znovu se nepřidávají.</p><ul class="sub"><li><b>Seznamy NIDA / DEA</b> se už pro rekreační slang nepoužívají; zachovány jsou pouze termíny kategorií léků na předpis, které jsou legálními léčivy, každý se zdrojovou URL.</li><li><b>MedlinePlus (NLM)</b> přispívá běžnými lidovými a skupinovými termíny (dílo vlády Spojených států); komunitní zdroje (CN/GB/AU/ES) jsou označeny jako <i>komunitní název</i> a zůstávají prohledávatelné. Záměnné dvojice FDA: @@CONFUSABLE@@ oficiálních dvojic. <a href="confused.html">Zobrazit seznam</a>.</li></ul>',
     'about.title': 'O webu',
-    'about.tw_source': '<p class="sub"><b>Tchaj-wan</b>: TFDA „全部藥品許可證資料集“ (datová sada data.gov.tw 9122) pod <b>Open Government Data Licence v1.0 (OGDL v1.0)</b>; uvedení zdroje povinné: 衛福部食藥署 TFDA. Data k <b>2026-10-22</b> (týdenní synchronizace). Pouze fakta (název produktu, léčivé látky, léková forma, výrobce, číslo licence, stav). <b>Síly se získávají analýzou názvů produktů, proto je spolehlivost omezená.</b> Licence: <a href="https://data.gov.tw/license">data.gov.tw/license</a>.</p>',
+    'about.tw_source': "<p class=\"sub\"><b>Tchaj-wan</b>: TFDA „全部藥品許可證資料集“ (datová sada data.gov.tw 9122) pod <b>Open Government Data Licence v1.0 (OGDL v1.0)</b>; uvedení zdroje povinné: 衛福部食藥署 TFDA. Data k <b>2026-12-16</b> (týdenní synchronizace). Pouze fakta (název produktu, léčivé látky, léková forma, výrobce, číslo licence, stav). <b>Síly se získávají analýzou názvů produktů, proto je spolehlivost omezená.</b> Licence: <a href=\"https://data.gov.tw/license\">data.gov.tw/license</a>.</p>",
     'ac.suggestions': 'Návrhy',
     'artg.id': 'ARTG ID',
     'artg.note': 'Tyto položky jsou registrovány v Austrálii, ale tento web je zatím nepřiřadil k léčivé látce — proto se nezobrazují jako produkty.',
@@ -5461,14 +5252,14 @@ CS_I18N: dict[str, str] = {
     'coverage.gap.au': 'Export ARTG nemá sloupec se stavem registrace; stav není znám, nejde o „v prodeji“. U některých přípravků chybí záznamy o léčivé látce.',
     'coverage.gap.ca': 'Plný zdroj DPD; nekomerční opětovné použití s uvedením zdroje.',
     'coverage.gap.cn': 'Veřejná licence k dalšímu šíření není potvrzena; u některých záznamů chybí ochranná známka.',
-    'coverage.gap.cz': 'Registr otevřených dat SÚKL (DLP) — záznamy o registraci, nikoli seznam aktuálně prodávaných přípravků; SPC/PIL se nikdy nepřebírají ani nepublikují. Zdroj: SÚKL, 2026-11-01 (snímek DLP20261027).',
+    'coverage.gap.cz': "Registr otevřených dat SÚKL (DLP) — záznamy o registraci, nikoli seznam aktuálně prodávaných přípravků; SPC/PIL se nikdy nepřebírají ani nepublikují. Zdroj: SÚKL, 2026-12-15 (snímek DLP20261215).",
     'coverage.gap.es': 'Licence zdroje k dalšímu šíření čeká na potvrzení.',
     'coverage.gap.eu': 'Regionální vrstva: centralizované registrace (EMA / registr Unie EK). Bez síly, lékové formy a velikosti balení; registrace ≠ prodej v dané zemi.',
     'coverage.gap.fr': 'BDPM (ANSM) — Licence Ouverte / etalab-2.0, vyžaduje uvedení zdroje; datum aktualizace je v datovém balíčku; registrace ≠ prodej.',
     'coverage.gap.gb': 'Plný zdroj dm+d; uvedení zdroje podle Open Government Licence.',
     'coverage.gap.hk': 'Pouze vrstva názvů a léčivých látek: chybí síla, léková forma i stav registrace; registrované ≠ na trhu.',
-    'coverage.gap.jp': 'Pouze položky cenového seznamu NHI (薬価基準) — nejde o registrační databázi ani o doklad současných dodávek. Zdroj: MHLW (厚生労働省), PDL 1.0, 2026-11-01.',
-    'coverage.gap.lv': 'Otevřená data ZVA HumanProducts (na úrovni balení, seskupená podle registračního čísla) — registr, nikoli seznam přípravků, které se právě prodávají. Zdroj: ZVA, CC0 1.0, 2026-11-11.',
+    'coverage.gap.jp': "Pouze položky cenového seznamu NHI (薬価基準) — nejde o registrační databázi ani o doklad současných dodávek. Zdroj: MHLW (厚生労働省), PDL 1.0, 2026-12-15.",
+    'coverage.gap.lv': "Otevřená data ZVA HumanProducts (na úrovni balení, seskupená podle registračního čísla) — registr, nikoli seznam přípravků, které se právě prodávají. Zdroj: ZVA, CC0 1.0, 2026-12-16.",
     'coverage.gap.mx': 'Licence zdroje čeká na potvrzení; zahrnuty jsou i starší registrace.',
     'coverage.gap.sg': 'Registrovaný záznam nedokládá současné dodávky.',
     'coverage.gap.tw': 'Síla je odvozena z názvu přípravku; spolehlivost je omezená.',
@@ -6012,18 +5803,18 @@ LV_I18N: dict[str, str] = {
     'about.analytics': '<h2>Analītika</h2><p class="sub">Šī vietne izmanto <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> anonīmai analītikai bez sīkfailiem. Personas dati netiek glabāti, un analītika netiek izmantota reklāmai. Mēs redzam tikai lapu skatījumus, atsauces vietnes, valsti/reģionu, pārlūku un ekrāna izmēru, kā arī vietnē ievadītos meklēšanas vaicājumus un rezultātu klikšķus, lai uzlabotu meklēšanas kvalitāti. Meklēšanas vaicājumi (arī tie, kas neatrada rezultātu) tiek sūtīti tikai kā apkopoti notikumu nosaukumi — normalizētais vaicājuma teksts, nekad nesaistīts ar kontu, IP adresi vai ierīces identifikatoru. Meklēšanas notikumi tiek sūtīti tikai tad, kad jūs iesniedzat vaicājumu (Enter, parauga poga vai automātiskās pabeigšanas izvēle), nekad rakstīšanas laikā, un tie satur tikai vaicājuma garumu un saskarnes valodu. Skatiet <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">GoatCounter privātuma politiku</a>.</p>',
     'about.au_source': '<p class="sub"><b>Austrālija</b>: TGA <b>ARTG Medicines 2026-10-28</b> (Austrālijas Terapeitisko preču reģistrs; norāde TGA/ARTG). Dati uz <b>2026-10-28</b>. Eksportā <b>nav reģistrācijas statusa kolonnas</b>, tāpēc statuss rādīts kā nezināms; <b>ieraksts reģistrā nenozīmē, ka produkts pašlaik tiek tirgots</b>. 3 911 produktiem nav sastāvdaļu ierakstu, un tie rādīti tikai nosaukuma līmenī.</p>',
     'about.checksums': 'SHA-256 kontrolsummas',
-    'about.cz_source': '<p class="sub"><b>Čehija</b>: SÚKL <b>DLP</b> (zāļu datubāze, ikmēneša atvērtie dati) saskaņā ar <b>SÚKL atvērto datu noteikumiem</b> — kopēšana, tālākizplatīšana un komerciāla izmantošana ir atļauta; <b>norāde: SÚKL</b>, un datu nozīmi nedrīkst mainīt (<a href="https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat">noteikumi</a>). Dati uz <b>2026-11-01</b> (kopija DLP20261027). Tikai fakti (nosaukums, stiprums, forma, ATC, sastāvdaļa, MAH, reģistrācijas statuss); stipruma normalizācija un sastāvdaļu sadalīšana ir <b>atvasināta</b> no oficiālajiem laukiem. <b>SPC/PIL un iepakojuma lietošanas instrukcijas ir trešo pušu dokumenti, un tās nekad netiek iegūtas vai publicētas atkārtoti</b>; FSMP un PZLÚ rindas, kas nav zāles, ir izslēgtas, un ES centralizētās reģistrācijas tiek pārbaudītas pret ES slāni, lai izvairītos no dublikātiem. <b>Ieraksts reģistrā nenozīmē, ka produkts pašlaik tiek pārdots.</b></p>',
+    'about.cz_source': "<p class=\"sub\"><b>Čehija</b>: SÚKL <b>DLP</b> (zāļu datubāze, ikmēneša atvērtie dati) saskaņā ar <b>SÚKL atvērto datu noteikumiem</b> — kopēšana, tālākizplatīšana un komerciāla izmantošana ir atļauta; <b>norāde: SÚKL</b>, un datu nozīmi nedrīkst mainīt (<a href=\"https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat\">noteikumi</a>). Dati uz <b>2026-12-15</b> (kopija DLP20261215). Tikai fakti (nosaukums, stiprums, forma, ATC, sastāvdaļa, MAH, reģistrācijas statuss); stipruma normalizācija un sastāvdaļu sadalīšana ir <b>atvasināta</b> no oficiālajiem laukiem. <b>SPC/PIL un iepakojuma lietošanas instrukcijas ir trešo pušu dokumenti, un tās nekad netiek iegūtas vai publicētas atkārtoti</b>; FSMP un PZLÚ rindas, kas nav zāles, ir izslēgtas, un ES centralizētās reģistrācijas tiek pārbaudītas pret ES slāni, lai izvairītos no dublikātiem. <b>Ieraksts reģistrā nenozīmē, ka produkts pašlaik tiek pārdots.</b></p>",
     'about.data_dictionary': 'Datu vārdnīca',
     'about.data_package': 'Datu pakotne',
     'about.dataset_jsonld': 'Datu kopas metadati (schema.org)',
-    'about.eu_source': '<p class="sub"><b>ES reģionālais slānis</b>: <b>Eiropas Komisija — Savienības zāļu reģistrs</b> (CC BY 4.0; norāde Eiropas Komisija / Savienības reģistrs) un <b>EMA Medicines</b> dati pārbaudei (avots: Eiropas Zāļu aģentūra (EMA); EMA logotips netiek lietots, un tas nenozīmē EMA atbalstu). Tikai centralizētās reģistrācijas (cilvēkiem paredzētas zāles), dati uz <b>2026-11-03</b>. <b>ES reģistrācija nav pierādījums par pārdošanu kādā konkrētā valstī, un reģistrā nav norādīts stiprums, zāļu forma vai iepakojuma lielums.</b> Produkti, kurus nevar attiecināt uz zināmu aktīvo vielu, rādīti tikai nosaukuma līmenī.</p>',
-    'about.fr_source': '<p class="sub"><b>Francija</b>: BDPM (Base de données publique des médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b>; jānorāda avots un atjaunināšanas datums. Dati uz <b>2026-11-03</b>. Tikai fakti (nosaukums, sastāvdaļa, forma, ražotājs, atļauja). <a href="https://base-donnees-publique.medicaments.gouv.fr/">BDPM</a>.</p>',
-    'about.gaps': '<h2>Zināmās nepilnības</h2><ul class="sub"><li>Ķīnā ir 146 344 ķīmisko zāļu reģistrācijas, bet aptuveni 9% atbilst tikai Ķīnai raksturīgai vielai (vēl nav angļu INN), un Ķīnas ATC tiek glabāts 4. līmenī. Tradicionālās ķīniešu zāles (TCM) nav ielādētas.</li><li>Stipruma līdzvērtība tiek noteikta tikai līdz D1 līmenim (viena un tā pati sāļu forma); sāls–bāzes pārrēķins (D2) un biopieejamības vērtējums (D3) nav ieviesti.</li><li>Meksikā regulatora sarakstos nav stipruma kolonnas; tikai 29% produktu varēja papildināt no publiskiem katalogiem.</li><li>Kanādas DPD nav iepakojuma lieluma vai cenas, un daudzi OTC patēriņa iepakojumi tika apstiprināti pirms DPD elektroniskā laikmeta, tāpēc kāds plauktā esošs produkts var iztrūkt.</li><li><b>ATC pārklājums — divi saucēji:</b> @@ATC_ALL_PCT@@% no visām vielām (@@ATC_ALL@@ / @@ATC_ALL_N@@) un @@ATC_DRUG_PCT@@% no zāļu vienībām (inn_drug, @@ATC_DRUG@@ / @@ATC_DRUG_N@@). Starpību galvenokārt veido vienības, kas nav zāles (homeopātiskās, augu, pārtikas, materiālu), nevis trūkstoši dati. ATC dati nāk no Wikidata P267 (CC0) un ChEMBL (CC BY-SA 4.0); WHOCC ATC/DDD indeksam nepieciešama licence, tāpēc tas netiek izmantots.</li></ul>',
-    'about.hk_source': '<p class="sub"><b>Honkonga</b>: Veselības departamenta Zāļu birojs — <b>Reģistrēto farmaceitisko produktu</b> saraksts (data.gov.hk datu kopa hk-dh-dh_do-hk-dh-do-pharmaceutical-product) saskaņā ar <b>DATA.GOV.HK noteikumiem un nosacījumiem</b> (bezmaksas atkārtota izmantošana ar norādi uz avotu; valdības atbalsts netiek netieši apgalvots). Dati uz <b>2026-10-23</b>. <b>Tikai nosaukumu/sastāvdaļu slānis — nav stipruma, zāļu formas vai reģistrācijas statusa; ieraksts reģistrā nepierāda pašreizēju piegādi.</b></p>',
+    'about.eu_source': "<p class=\"sub\"><b>ES reģionālais slānis</b>: <b>Eiropas Komisija — Savienības zāļu reģistrs</b> (CC BY 4.0; norāde Eiropas Komisija / Savienības reģistrs) un <b>EMA Medicines</b> dati pārbaudei (avots: Eiropas Zāļu aģentūra (EMA); EMA logotips netiek lietots, un tas nenozīmē EMA atbalstu). Tikai centralizētās reģistrācijas (cilvēkiem paredzētas zāles), dati uz <b><b>2026-12-14</b> (Savienības reģistrs) / <b>2026-12-16</b> (EMA Medicines)</b>. <b>ES reģistrācija nav pierādījums par pārdošanu kādā konkrētā valstī, un reģistrā nav norādīts stiprums, zāļu forma vai iepakojuma lielums.</b> Produkti, kurus nevar attiecināt uz zināmu aktīvo vielu, rādīti tikai nosaukuma līmenī.</p>",
+    'about.fr_source': "<p class=\"sub\"><b>Francija</b>: BDPM (Base de données publique des médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b>; jānorāda avots un atjaunināšanas datums. Dati uz <b>2026-11-30</b>. Tikai fakti (nosaukums, sastāvdaļa, forma, ražotājs, atļauja). <a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>.</p>",
+    'about.gaps': "<h2>Zināmās nepilnības</h2><ul class=\"sub\"><li>Ķīnā ir 145 051 ķīmisko zāļu reģistrācijas, bet aptuveni 9% atbilst tikai Ķīnai raksturīgai vielai (vēl nav angļu INN), un Ķīnas ATC tiek glabāts 4. līmenī. Tradicionālās ķīniešu zāles (TCM) nav ielādētas.</li><li>Stipruma līdzvērtība tiek noteikta tikai līdz D1 līmenim (viena un tā pati sāļu forma); sāls–bāzes pārrēķins (D2) un biopieejamības vērtējums (D3) nav ieviesti.</li><li>Meksikā regulatora sarakstos nav stipruma kolonnas; tikai 29% produktu varēja papildināt no publiskiem katalogiem.</li><li>Kanādas DPD nav iepakojuma lieluma vai cenas, un daudzi OTC patēriņa iepakojumi tika apstiprināti pirms DPD elektroniskā laikmeta, tāpēc kāds plauktā esošs produkts var iztrūkt.</li><li><b>ATC pārklājums — divi saucēji:</b> @@ATC_ALL_PCT@@% no visām vielām (@@ATC_ALL@@ / @@ATC_ALL_N@@) un @@ATC_DRUG_PCT@@% no zāļu vienībām (inn_drug, @@ATC_DRUG@@ / @@ATC_DRUG_N@@). Starpību galvenokārt veido vienības, kas nav zāles (homeopātiskās, augu, pārtikas, materiālu), nevis trūkstoši dati. ATC dati nāk no Wikidata P267 (CC0) un ChEMBL (CC BY-SA 4.0); WHOCC ATC/DDD indeksam nepieciešama licence, tāpēc tas netiek izmantots.</li></ul>",
+    'about.hk_source': "<p class=\"sub\"><b>Honkonga</b>: Veselības departamenta Zāļu birojs — <b>Reģistrēto farmaceitisko produktu</b> saraksts (data.gov.hk datu kopa hk-dh-dh_do-hk-dh-do-pharmaceutical-product) saskaņā ar <b>DATA.GOV.HK noteikumiem un nosacījumiem</b> (bezmaksas atkārtota izmantošana ar norādi uz avotu; valdības atbalsts netiek netieši apgalvots). Dati uz <b>2026-12-11</b>. <b>Tikai nosaukumu/sastāvdaļu slānis — nav stipruma, zāļu formas vai reģistrācijas statusa; ieraksts reģistrā nepierāda pašreizēju piegādi.</b></p>",
     'about.lead': '<p class="sub"><b>Viens uzdevums:</b> pārvērst tirdzniecības nosaukumu faktiskajā vielā un pateikt, cik droši mēs esam. Vietne ir publiska, bez reklāmām un bez komerciāla nolūka. Katra atbilde ir kandidātu kopa, nekad nevis recepte.</p>',
     'about.licences_summary': 'Datu avoti un licences',
     'about.loading': '<h2>Kā ielādējas meklēšana</h2><p>Pirmā meklēšana ielādē vienu indeksa daļu (mediāna ~1,0 MB, ~0,16 MB gzip); pilns indekss (kodols ~42 MB nekompresēts, ~9–10 MB gzip) ielādējas fonā — to sāk rakstīšana, meklēšanas lauka fokusēšana vai parauga izvēle. Kamēr daļa vai pilns indekss vēl ielādējas, rezultāti atzīmēti kā <i>daļēji</i>; ja ielāde neizdodas, lapa turpina darboties ar jau pieejamo un piedāvā pogu <i>Mēģināt vēlreiz</i>. Meklēšana mums neko nesūta atpakaļ.</p>',
-    'about.lv_source': '<p class="sub"><b>Latvija</b>: ZVA <b>HumanProducts</b> (Latvijas Zāļu reģistrs, ikdienas eksports), publicēts saskaņā ar <b>CC0 1.0</b>; avota norāde nav obligāta, bet pēc tradīcijas norādām <b>Zāļu valsts aģentūru (ZVA)</b>. Dati uz <b>2026-11-11</b>. Iepakojuma līmeņa rindas ir grupētas pēc reģistrācijas numura; tikai fakti (latviešu un oriģinālie nosaukumi, stiprums, forma, INN, ATC, MAH, statuss). ES centralizēti apstiprinātie produkti tiek pārbaudīti pret ES slāni, lai izvairītos no dublikātiem. <b>Reģistrācija nav pierādījums par pašreizēju pārdošanu.</b></p>',
+    'about.lv_source': "<p class=\"sub\"><b>Latvija</b>: ZVA <b>HumanProducts</b> (Latvijas Zāļu reģistrs, ikdienas eksports), publicēts saskaņā ar <b>CC0 1.0</b>; avota norāde nav obligāta, bet pēc tradīcijas norādām <b>Zāļu valsts aģentūru (ZVA)</b>. Dati uz <b>2026-12-16</b>. Iepakojuma līmeņa rindas ir grupētas pēc reģistrācijas numura; tikai fakti (latviešu un oriģinālie nosaukumi, stiprums, forma, INN, ATC, MAH, statuss). ES centralizēti apstiprinātie produkti tiek pārbaudīti pret ES slāni, lai izvairītos no dublikātiem. <b>Reģistrācija nav pierādījums par pašreizēju pārdošanu.</b></p>",
     'about.nick': '<h2>Segvārdi un vecie nosaukumi</h2><p>“Divas vardes” (liǎng zhī qīngwā) nav tirdzniecības nosaukums un nekad netiek tā saglabāts: tas norāda uz aktīvo vielu metformīnu. Segvārdi ir atsevišķa, ar roku uzturēta tabula — meklējama, bet apzināti turēta ārpus tirdzniecības nosaukumu tabulām. Kad kāds sakrīt, lapa to atzīmē (<i>interneta segvārds / vecāks nosaukums</i>) un pēc tam uzskaita šīs vielas zīmolus; tas nekad netiek pasniegts kā uz iepakojuma uzdrukāts nosaukums. Katram ierakstam ir avots; “lietotāja sniegts” tiek rādīts kā <i>nepārbaudīts</i> un netiek paaugstināts uz <code>documented</code>, kamēr nav pievienots neatkarīgs avots. Nav avota — nav jauna ieraksta.</p><ul class="sub"><li>@@NICKNAMES@@ segvārdi ir manuāli pārraudzīti failā <code>data/seed_nicknames.py</code> un pārbūvēti — nevis iegūti ar tīmekļa skrāpēšanu.</li><li>Segvārdi nekad netiek iekļauti sadursmju noteikšanā un nekad nesaņem “viena nosaukuma” lapu: segvārds nav identitāte, identitāte ir viela.</li></ul>',
     'about.nick_merged': 'No @@NICKNAMES_TOTAL@@ segvārdu ierakstiem @@NICKNAMES_MERGED@@ ir ķīniešu nosaukumi, kas fiksēti pirms sāļu formu apvienošanas (kind=misnomer): tie paliek meklējami kā aizstājvārdi, lai vecs iepakojuma uzraksts joprojām atrastu aktīvo vielu, un tie nekad netiek uzskatīti par tirdzniecības nosaukumiem.',
     'about.rules': '<h2>Trīs noteikumi</h2><ol><li><b>Tirdzniecības nosaukums nav primārā atslēga.</b> Katrs vaicājums atgriež kandidātu kopu; identitāti nosaka valsts × forma × stiprums × aktīvā viela.</li><li><b>Sadursmes tiek atvasinātas, nevis atzīmētas ar roku.</b> Ja viens nosaukums attiecas uz dažādām vielām, vietne automātiski norāda “viens nosaukums, cita viela”.</li><li><b>Mēs nesniedzam ieteikumus par devām.</b> Tikai identifikācija un brīdinājumi “Nav savstarpēji aizstājami” — bez devu pārrēķina un bez aizstāšanas ieteikumiem.</li></ol>',
@@ -6034,7 +5825,7 @@ LV_I18N: dict[str, str] = {
     'about.summary': 'Kas ir šī vietne, kādus noteikumus tā ievēro un no kurienes nāk dati.',
     'about.terms': '<h2>Tautas nosaukumi un klašu termini</h2><p>Atsevišķa tabula (<code>drug_term</code>, @@DRUGTERMS@@ ieraksti) satur tautas nosaukumus un kategoriju terminus <b>tikai likumīgām zālēm</b>: urīndzenošās zāles, asins šķīdinātāji, miega zāles (shuìqiányào), kontracepcijas tablete, avārijas kontracepcijas tablete, statīni. Atšķirībā no <code>nickname</code> tā var norādīt uz klasi, nevis vienu sastāvdaļu, tāpēc <code>substance_id</code> var būt tukšs; <code>alias_all</code> apvieno abas tabulas meklēšanai. <b>Narkotiskās vielas un izklaides žargons ir apzināti ārpus tvēruma</b> (ielu / izklaides narkotiku žargons); šādi ieraksti tika izņemti no datubāzes un netiek atkal pievienoti.</p><ul class="sub"><li><b>NIDA / DEA saraksti</b> vairs netiek izmantoti izklaides žargonam; tiek saglabāti tikai recepšu zāļu kategoriju termini, kas ir likumīgas zāles, katrs ar avota URL.</li><li><b>MedlinePlus (NLM)</b> sniedz izplatītus tautas/kategoriju terminus (ASV valdības darbs); kopienu avoti (CN/GB/AU/ES) tiek atzīmēti kā <i>kopienas nosaukums</i> un paliek meklējami. FDA tall-man pāri: @@CONFUSABLE@@ oficiāli pāri. <a href="confused.html">Skatīt sarakstu</a>.</li></ul>',
     'about.title': 'Par vietni',
-    'about.tw_source': '<p class="sub"><b>Taivāna</b>: TFDA 「全部藥品許可證資料集」 (data.gov.tw datu kopa 9122) saskaņā ar <b>Atvērto valdības datu licenci v1.0 (OGDL v1.0)</b>; jānorāda avots: 衛福部食藥署 TFDA. Dati uz <b>2026-10-22</b> (iknedēļas sinhronizācija). Tikai fakti (produkta nosaukums, sastāvdaļas, zāļu forma, ražotājs, licences numurs, statuss). <b>Stiprumi tiek iegūti no produktu nosaukumiem, tāpēc ticamība ir ierobežota.</b> Licence: <a href="https://data.gov.tw/license">data.gov.tw/license</a>.</p>',
+    'about.tw_source': "<p class=\"sub\"><b>Taivāna</b>: TFDA 「全部藥品許可證資料集」 (data.gov.tw datu kopa 9122) saskaņā ar <b>Atvērto valdības datu licenci v1.0 (OGDL v1.0)</b>; jānorāda avots: 衛福部食藥署 TFDA. Dati uz <b>2026-12-16</b> (iknedēļas sinhronizācija). Tikai fakti (produkta nosaukums, sastāvdaļas, zāļu forma, ražotājs, licences numurs, statuss). <b>Stiprumi tiek iegūti no produktu nosaukumiem, tāpēc ticamība ir ierobežota.</b> Licence: <a href=\"https://data.gov.tw/license\">data.gov.tw/license</a>.</p>",
     'ac.suggestions': 'Ieteikumi',
     'artg.id': 'ARTG ID',
     'artg.note': 'Šie ieraksti ir reģistrēti Austrālijā, bet šī vietne tos vēl nav saistījusi ar aktīvo vielu, tāpēc tie netiek rādīti kā produkti.',
@@ -6163,14 +5954,14 @@ LV_I18N: dict[str, str] = {
     'coverage.gap.au': 'ARTG eksportā nav reģistrācijas statusa kolonnas; statuss nav zināms, nevis norāde, ka produkts ir pārdošanā. Dažiem produktiem nav aktīvo vielu ierakstu.',
     'coverage.gap.ca': 'Pilns DPD avots; nekomerciāla atkalizmantošana ar norādi uz avotu.',
     'coverage.gap.cn': 'Publiska tālākizplatīšanas licence nav apstiprināta; dažiem ierakstiem nav tirdzniecības nosaukuma.',
-    'coverage.gap.cz': 'SÚKL atvērto datu reģistrs (DLP) — reģistrācijas ieraksti, nevis pašlaik pārdošanā esošo produktu saraksts; SPC/PIL bukleti nekad netiek izmantoti vai atkārtoti publicēti. Avots: SÚKL, 2026-11-01 (momentuzņēmums DLP20261027).',
+    'coverage.gap.cz': "SÚKL atvērto datu reģistrs (DLP) — reģistrācijas ieraksti, nevis pašlaik pārdošanā esošo produktu saraksts; SPC/PIL bukleti nekad netiek izmantoti vai atkārtoti publicēti. Avots: SÚKL, 2026-12-15 (momentuzņēmums DLP20261215).",
     'coverage.gap.es': 'Avota licence tālākizplatīšanai vēl nav apstiprināta.',
     'coverage.gap.eu': 'Reģionālais slānis: centralizētās atļaujas (EMA / EC Union Register). Stiprums, zāļu forma un iepakojuma lielums nav norādīti; atļauja ≠ pārdošana valstī.',
     'coverage.gap.fr': 'BDPM (ANSM) — Licence Ouverte / etalab-2.0, nepieciešama norāde uz avotu; atjaunināšanas datums ir datu pakotnē; atļauja ≠ pārdošana.',
     'coverage.gap.gb': 'Pilns dm+d avots; Open Government Licence ar norādi uz avotu.',
     'coverage.gap.hk': 'Tikai nosaukumu un aktīvo vielu slānis: nav stipruma, formas vai reģistrācijas statusa; reģistrēts ≠ tirgū pieejams.',
-    'coverage.gap.jp': 'Tikai NHI cenu saraksta (薬価基準) pozīcijas — tas nav reģistrācijas datubāze un nav pierādījums par pašreizēju piegādi. Avots: MHLW (厚生労働省), PDL 1.0, 2026-11-01.',
-    'coverage.gap.lv': 'ZVA HumanProducts atvērtie dati (iepakojuma līmenī, grupēti pēc reģistrācijas numura) — reģistrs, nevis pašlaik pārdošanā esošo produktu saraksts. Avots: ZVA, CC0 1.0, 2026-11-11.',
+    'coverage.gap.jp': "Tikai NHI cenu saraksta (薬価基準) pozīcijas — tas nav reģistrācijas datubāze un nav pierādījums par pašreizēju piegādi. Avots: MHLW (厚生労働省), PDL 1.0, 2026-12-15.",
+    'coverage.gap.lv': "ZVA HumanProducts atvērtie dati (iepakojuma līmenī, grupēti pēc reģistrācijas numura) — reģistrs, nevis pašlaik pārdošanā esošo produktu saraksts. Avots: ZVA, CC0 1.0, 2026-12-16.",
     'coverage.gap.mx': 'Avota licence vēl nav apstiprināta; iekļautas arī vecākas reģistrācijas.',
     'coverage.gap.sg': 'Reģistrācija sarakstā nepierāda pašreizēju piegādi.',
     'coverage.gap.tw': 'Stiprums tiek noteikts no produkta nosaukuma; ticamība ir ierobežota.',
@@ -6719,23 +6510,23 @@ NB_I18N: dict[str, str] = {
     "about.analytics": "<h2>Trafikkstatistikk</h2><p class=\"sub\">Nettstedet bruker <a href=\"https://www.goatcounter.com/\" target=\"_blank\" rel=\"noopener\">GoatCounter</a> til anonym, cookiefri statistikk. Ingen personopplysninger lagres, og det brukes ikke til annonsering. Vi ser bare sidevisninger, henvisende nettsteder, land/region, nettleser og skjermstørrelse, samt søkeord på nettstedet og klikk på resultater, for å forbedre søkekvaliteten. Søkeord (også søk uten treff) sendes bare som samlede hendelsesnavn — den normaliserte søketeksten, aldri knyttet til en konto, IP-adresse eller enhetsidentifikator. Søkehendelser sendes bare når du sender inn (Enter, en eksempelbrikke eller et autofullføringsforslag), aldri for mellomliggende skriving, og inneholder bare søkelengde og grensesnittspråk. Se <a href=\"https://www.goatcounter.com/privacy\" target=\"_blank\" rel=\"noopener\">GoatCounters personvernerklæring</a>.</p>",
     "about.au_source": "<p class=\"sub\"><b>Australia</b>: TGA <b>ARTG Medicines 2026-10-28</b> (Australian Register of Therapeutic Goods; navngivelse TGA/ARTG). Data per <b>2026-10-28</b>. Eksporten har <b>ingen kolonne for registreringsstatus</b>, så status vises som ukjent; <b>å stå i registeret betyr ikke at produktet markedsføres nå</b>. 3 911 produkter mangler virkestoffposter og vises bare på navnenivå.</p>",
     "about.checksums": "SHA-256-sjekksummer",
-    "about.cz_source": "<p class=\"sub\"><b>Tsjekkia 捷克</b>: SÚKL <b>DLP</b> (Database of Medicinal Products, månedlige åpne data) under <b>SÚKLs vilkår for åpne data</b> — kopiering, videredistribusjon og kommersiell bruk er tillatt; <b>navngivelse: SÚKL</b> og meningen må ikke endres (<a href=\"https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat\">vilkår</a>). Data per <b>2026-11-01</b> (øyeblikksbilde DLP20261027). Bare fakta (navn, styrke, form, ATC, virkestoff, MAH, registreringsstatus); normalisering av styrke og splitting av virkestoffer er <b>utledet</b> fra de offisielle feltene. <b>SPC/PIL og pakningsvedlegg er tredjepartsdokumenter og hentes eller gjenpubliseres aldri</b>; FSMP- og PZLÚ-rader som ikke er legemidler er utelatt, og EUs sentraliserte godkjenninger er duplikatfjernet mot EU-laget. <b>Å stå i registeret betyr ikke at produktet selges nå.</b></p>",
+    "about.cz_source": "<p class=\"sub\"><b>Tsjekkia 捷克</b>: SÚKL <b>DLP</b> (Database of Medicinal Products, månedlige åpne data) under <b>SÚKLs vilkår for åpne data</b> — kopiering, videredistribusjon og kommersiell bruk er tillatt; <b>navngivelse: SÚKL</b> og meningen må ikke endres (<a href=\"https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat\">vilkår</a>). Data per <b>2026-12-15</b> (øyeblikksbilde DLP20261215). Bare fakta (navn, styrke, form, ATC, virkestoff, MAH, registreringsstatus); normalisering av styrke og splitting av virkestoffer er <b>utledet</b> fra de offisielle feltene. <b>SPC/PIL og pakningsvedlegg er tredjepartsdokumenter og hentes eller gjenpubliseres aldri</b>; FSMP- og PZLÚ-rader som ikke er legemidler er utelatt, og EUs sentraliserte godkjenninger er duplikatfjernet mot EU-laget. <b>Å stå i registeret betyr ikke at produktet selges nå.</b></p>",
     "about.data_dictionary": "Feltordbok",
     "about.data_package": "Datapakke",
     "about.dataset_jsonld": "Datasettmetadata (schema.org)",
-    "about.eu_source": "<p class=\"sub\"><b>EU-regionalt lag</b>: <b>Europakommisjonen — Union Register of medicinal products</b> (CC BY 4.0; navngivelse European Commission / Union Register) pluss <b>EMA Medicines</b>-data for krysskontroll (kilde: European Medicines Agency (EMA); ingen EMA-logo, ingen antydet anbefaling). Bare sentraliserte godkjenninger (humane legemidler), data per <b>2026-11-03</b>. <b>En EU-godkjenning er ikke en registrering av salg i et enkeltland, og registeret har ikke styrke, legemiddelform eller pakningsstørrelse.</b> Produkter som ikke kan kobles til et kjent virkestoff, vises bare på navnenivå.</p>",
-    "about.fr_source": "<p class=\"sub\"><b>Frankrike</b>: BDPM (Base de données publique des médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b>; navngivelse og oppdateringsdato er påkrevd. Data per <b>2026-11-03</b>. Bare fakta (navn, virkestoff, form, produsent, godkjenningsnummer). <a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>.</p>",
-    "about.gaps": "<h2>Kjente hull</h2><ul class=\"sub\"><li>Kina har 146 344 kjemikalielegemiddelregistreringer, men ca. 9 % løses bare til et Kina-eksklusivt virkestoff (ingen engelsk INN ennå), og Kinas ATC lagres på nivå 4. Tradisjonell kinesisk medisin (TCM) er ikke lastet inn.</li><li>Styrkeekvivalens stopper på nivå D1 (samme saltform); salt-base-omregning (D2) og vurdering av biotilgjengelighet (D3) er ikke implementert.</li><li>Mexico har ingen styrkekolonne i tilsynsmyndighetens lister; bare 29 % av produktene kunne etterfylles fra offentlige kataloger.</li><li>Canadas DPD har ingen pakningsstørrelse eller pris, og mange OTC-forbrukerpakninger ble godkjent før DPDs elektroniske æra, så et hylleprodukt kan mangle.</li><li><b>ATC-dekning — to nevner:</b> @@ATC_ALL_PCT@@ % av alle virkestoffer (@@ATC_ALL@@ / @@ATC_ALL_N@@) og @@ATC_DRUG_PCT@@ % av legemiddelenheter (inn_drug, @@ATC_DRUG@@ / @@ATC_DRUG_N@@). Gapet er mest ikke-legemiddelenheter (homeopatiske, urter, mat, materiale), ikke manglende data. ATC-data kommer fra Wikidata P267 (CC0) og ChEMBL (CC BY-SA 4.0); WHOCCs ATC/DDD-indeks krever lisens og brukes ikke.</li></ul>",
-    "about.hk_source": "<p class=\"sub\"><b>Hong Kong 中国香港</b>: Drug Office, Department of Health — <b>Registered Pharmaceutical Products</b>-listen (data.gov.hk datasett hk-dh-dh_do-hk-dh-do-pharmaceutical-product) under <b>DATA.GOV.HK vilkår</b> (fri gjenbruk med navngivelse; ingen antydet statlig anbefaling). Data per <b>2026-10-23</b>. <b>Bare navn-/virkestofflag — ingen styrke, legemiddelform eller registreringsstatus; å stå i registeret beviser ikke at produktet leveres nå.</b></p>",
-    "about.kr_source": "<p class=\"sub\"><b>Sør-Korea 韩国</b>: <b>HIRA</b> (Health Insurance Review & Assessment Service / 건강보험심사평가원) — <b>약가마스터</b> (prismaster for legemidler: 의약품표준코드 + 의약품주성분, data.go.kr-datasett 15067462 / 15067461) under <b>KOGL Type 1 (공공누리 제1유형)</b>; navngivelse: Source: Health Insurance Review & Assessment Service (HIRA), «약가마스터» via data.go.kr, KOGL Type 1; endringer gjort av DrugCrossRef (normalisering). Data per <b>2026-08-31</b>. <b>Dette er en prisliste for sykeforsikring, ikke hele det koreanske registeret</b>: den har <b>ingen 허가번호</b> (varekoden 품목기준코드 er ikke et godkjenningsnummer) og <b>ingen salgsstatus</b>. Status er bare «på prislisten» (aktiv, 65 086) eller «ukjent» (32 270, med en reell 취소일자); en kanselleringsdato betyr <b>ikke lenger på prislisten, ikke at godkjenningen er trukket</b>. Bare fakta (merkenavn, virkestoffer og styrke, legemiddelform, pakning, MAH, ATC); priser og pakningsvedlegg lagres ikke. <a href=\"https://www.data.go.kr/data/15067462/fileData.do\">data.go.kr 15067462</a> · <a href=\"https://www.kogl.or.kr/info/licenseType1.do\">KOGL Type 1</a>.</p>",
+    "about.eu_source": "<p class=\"sub\"><b>EU-regionalt lag</b>: <b>Europakommisjonen — Union Register of medicinal products</b> (CC BY 4.0; navngivelse European Commission / Union Register) pluss <b>EMA Medicines</b>-data for krysskontroll (kilde: European Medicines Agency (EMA); ingen EMA-logo, ingen antydet anbefaling). Bare sentraliserte godkjenninger (humane legemidler), data per <b><b>2026-12-14</b> (Union Register) / <b>2026-12-16</b> (EMA Medicines)</b>. <b>En EU-godkjenning er ikke en registrering av salg i et enkeltland, og registeret har ikke styrke, legemiddelform eller pakningsstørrelse.</b> Produkter som ikke kan kobles til et kjent virkestoff, vises bare på navnenivå.</p>",
+    "about.fr_source": "<p class=\"sub\"><b>Frankrike</b>: BDPM (Base de données publique des médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b>; navngivelse og oppdateringsdato er påkrevd. Data per <b>2026-11-30</b>. Bare fakta (navn, virkestoff, form, produsent, godkjenningsnummer). <a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>.</p>",
+    "about.gaps": "<h2>Kjente hull</h2><ul class=\"sub\"><li>Kina har 145 051 kjemikalielegemiddelregistreringer, men ca. 9 % løses bare til et Kina-eksklusivt virkestoff (ingen engelsk INN ennå), og Kinas ATC lagres på nivå 4. Tradisjonell kinesisk medisin (TCM) er ikke lastet inn.</li><li>Styrkeekvivalens stopper på nivå D1 (samme saltform); salt-base-omregning (D2) og vurdering av biotilgjengelighet (D3) er ikke implementert.</li><li>Mexico har ingen styrkekolonne i tilsynsmyndighetens lister; bare 29 % av produktene kunne etterfylles fra offentlige kataloger.</li><li>Canadas DPD har ingen pakningsstørrelse eller pris, og mange OTC-forbrukerpakninger ble godkjent før DPDs elektroniske æra, så et hylleprodukt kan mangle.</li><li><b>ATC-dekning — to nevner:</b> @@ATC_ALL_PCT@@ % av alle virkestoffer (@@ATC_ALL@@ / @@ATC_ALL_N@@) og @@ATC_DRUG_PCT@@ % av legemiddelenheter (inn_drug, @@ATC_DRUG@@ / @@ATC_DRUG_N@@). Gapet er mest ikke-legemiddelenheter (homeopatiske, urter, mat, materiale), ikke manglende data. ATC-data kommer fra Wikidata P267 (CC0) og ChEMBL (CC BY-SA 4.0); WHOCCs ATC/DDD-indeks krever lisens og brukes ikke.</li></ul>",
+    "about.hk_source": "<p class=\"sub\"><b>Hong Kong 中国香港</b>: Drug Office, Department of Health — <b>Registered Pharmaceutical Products</b>-listen (data.gov.hk datasett hk-dh-dh_do-hk-dh-do-pharmaceutical-product) under <b>DATA.GOV.HK vilkår</b> (fri gjenbruk med navngivelse; ingen antydet statlig anbefaling). Data per <b>2026-12-11</b>. <b>Bare navn-/virkestofflag — ingen styrke, legemiddelform eller registreringsstatus; å stå i registeret beviser ikke at produktet leveres nå.</b></p>",
+    "about.kr_source": "<p class=\"sub\"><b>Sør-Korea 韩国</b>: <b>HIRA</b> (Health Insurance Review & Assessment Service / 건강보험심사평가원) — <b>약가마스터</b> (prismaster for legemidler: 의약품표준코드 + 의약품주성분, data.go.kr-datasett 15067462 / 15067461) under <b>KOGL Type 1 (공공누리 제1유형)</b>; navngivelse: Source: Health Insurance Review & Assessment Service (HIRA), «약가마스터» via data.go.kr, KOGL Type 1; endringer gjort av DrugCrossRef (normalisering). Data per <b>2026-11-30</b>. <b>Dette er en prisliste for sykeforsikring, ikke hele det koreanske registeret</b>: den har <b>ingen 허가번호</b> (varekoden 품목기준코드 er ikke et godkjenningsnummer) og <b>ingen salgsstatus</b>. Status er bare «på prislisten» (aktiv, 65 306) eller «ukjent» (32 662, med en reell 취소일자); en kanselleringsdato betyr <b>ikke lenger på prislisten, ikke at godkjenningen er trukket</b>. Bare fakta (merkenavn, virkestoffer og styrke, legemiddelform, pakning, MAH, ATC); priser og pakningsvedlegg lagres ikke. <a href=\"https://www.data.go.kr/data/15067462/fileData.do\">data.go.kr 15067462</a> · <a href=\"https://www.kogl.or.kr/info/licenseType1.do\">KOGL Type 1</a>.</p>",
     "about.lead": "<p class=\"sub\"><b>Én oppgave:</b> gjøre et merkenavn om til det faktiske virkestoffet, og si hvor sikre vi er. Nettstedet er offentlig, annonsefritt og ikke-kommersielt. Hvert svar er et sett med kandidater, aldri en resept.</p>",
     "about.licences_summary": "Datakilder og lisenser",
     "about.loading": "<h2>Slik lastes søket</h2><p>Første søk laster én indeksdel (median ~1,0 MB, ~0,16 MB gzip); hele indeksen (core ~42 MB rå, ~9–10 MB gzip) fylles på i bakgrunnen — skriving, fokus på søkefeltet eller valg av et eksempel starter det. Mens en del eller hele indeksen fortsatt lastes, merkes resultatene som <i>delvise</i>; hvis en lasting mislykkes, fortsetter siden å virke med det den allerede har og tilbyr en <i>Prøv igjen</i>-knapp. Ingenting sendes tilbake til oss ved søk.</p>",
-    "about.lv_source": "<p class=\"sub\"><b>Latvia 拉脱维亚</b>: ZVA <b>HumanProducts</b> (Latvijas Zāļu reģistrs, daglig eksport) utgitt under <b>CC0 1.0</b>; ingen navngivelse er påkrevd, men vi krediterer <b>Zāļu valsts aģentūra (ZVA)</b> av konvensjon. Data per <b>2026-11-11</b>. Pakningsnivårader er gruppert under registreringsnummer; bare fakta (latviske og originale navn, styrke, form, INN, ATC, MAH, status). EU-sentralt godkjente produkter er duplikatfjernet mot EU-laget. <b>Registrering er ikke en registrering av nåværende salg.</b></p>",
-    "about.my_source": "<p class=\"sub\"><b>Malaysia 马来西亚</b>: NPRA / Malaysias helsedepartement — <b>Approved / Cancelled Pharmaceutical Products</b> (administrative QUEST3+-poster) publisert via <b>data.gov.my</b> under <b>CC BY 4.0</b> (navngivelse: NPRA / data.gov.my, ingen antydet anbefaling). Data per <b>2026-11-18</b> (øyeblikksbilde 2026-11-20): <b>29 956</b> produkter = <b>28 333 godkjente</b> + <b>1 623 kansellerte</b> (status og kanselleringsdatoer beholdt). Bare faktiske felt (merkenavn, virkestoffer og styrke der kilden koder dem, legemiddelform, registreringsnummer, MAH, status); tradisjonelle/naturlige produkter blir <b>ikke tvangskoblet</b> til vestlige INN; SPC/vedlegg hentes eller gjenpubliseres aldri. En oppføring i registeret beviser ikke at produktet er i handelen.</p>",
+    "about.lv_source": "<p class=\"sub\"><b>Latvia 拉脱维亚</b>: ZVA <b>HumanProducts</b> (Latvijas Zāļu reģistrs, daglig eksport) utgitt under <b>CC0 1.0</b>; ingen navngivelse er påkrevd, men vi krediterer <b>Zāļu valsts aģentūra (ZVA)</b> av konvensjon. Data per <b>2026-12-16</b>. Pakningsnivårader er gruppert under registreringsnummer; bare fakta (latviske og originale navn, styrke, form, INN, ATC, MAH, status). EU-sentralt godkjente produkter er duplikatfjernet mot EU-laget. <b>Registrering er ikke en registrering av nåværende salg.</b></p>",
+    "about.my_source": "<p class=\"sub\"><b>Malaysia 马来西亚</b>: NPRA / Malaysias helsedepartement — <b>Approved / Cancelled Pharmaceutical Products</b> (administrative QUEST3+-poster) publisert via <b>data.gov.my</b> under <b>CC BY 4.0</b> (navngivelse: NPRA / data.gov.my, ingen antydet anbefaling). Data per <b>2026-12-15</b> (øyeblikksbilde 2026-12-17): <b>30 006</b> produkter = <b>28 378 godkjente</b> + <b>1 628 kansellerte</b> (status og kanselleringsdatoer beholdt). Bare faktiske felt (merkenavn, virkestoffer og styrke der kilden koder dem, legemiddelform, registreringsnummer, MAH, status); tradisjonelle/naturlige produkter blir <b>ikke tvangskoblet</b> til vestlige INN; SPC/vedlegg hentes eller gjenpubliseres aldri. En oppføring i registeret beviser ikke at produktet er i handelen.</p>",
     "about.nick": "<h2>Kallenavn og gamle navn</h2><p>«To frosker» (liǎng zhī qīngwā) er ikke et merkenavn og lagres aldri som det: det peker på virkestoffet metformin. Kallenavn er en egen, manuelt vedlikeholdt tabell — søkbar, men bevisst holdt utenfor merkenavntabellene. Når ett treffer, merker siden det (<i>internettkallenavn / gammelt navn</i>) og lister deretter virkestoffets merker; det presenteres aldri som et navn trykket på en pakning. Hver oppføring har en kilde; «brukeroppgitt» vises som <i>ubekreftet</i> og oppgraderes ikke til <code>documented</code> før en uavhengig kilde er knyttet til den. Ingen kilde, ingen ny oppføring.</p><ul class=\"sub\"><li>@@NICKNAMES@@ kallenavn er kuratert manuelt i <code>data/seed_nicknames.py</code> og gjenoppbygd — ikke skrapet.</li><li>Kallenavn kommer aldri inn i kollisjonsutledningen og får aldri en «samme navn»-side: et kallenavn er ikke en identitet, virkestoffet er det.</li></ul>",
     "about.nick_merged": "Av @@NICKNAMES_TOTAL@@ kallenavnsoppføringer er @@NICKNAMES_MERGED@@ de kinesiske navnene registrert før saltform-sammenslåingen (kind=misnomer): de forblir søkbare som aliaser, slik at en gammel pakningsetikett fortsatt finner virkestoffet, og de behandles aldri som merkenavn.",
-    "about.no_source": "<p class=\"sub\"><b>Norge 挪威</b>: DMP (Direktoratet for medisinske produkter; tidligere engelsk forkortelse NOMA) — <b>FEST 2.5.1</b> «Rekvirent-uttrekk» (merkevaren LegemiddelMerkevare + pakkelaget Legemiddelpakning) under <b>NLOD 2.0</b>; navngivelse: <i>Contains data under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef (normalisation of ingredient names, strengths and dosage forms).</i> Data per <b>2026-11-10</b>. <b>FEST er en data­tjeneste for reseptkjeden, ikke hele registeret</b>: kilden publiserer én statusverdi (aktiv), og utgått/trukket er utledet fra flagg på pakningsnivå, ikke et offisielt statusfelt; det finnes <b>ingen registreringsnummer</b> (bare ordrenummer og strekkode). Bare fakta (merkenavn, virkestoffer og styrke, legemiddelform, pakningsstørrelse, MAH, status); pakningspriser og SmPC-tekst lagres ikke. <a href=\"https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/electronic-prescription-support-system-fest\">FEST hos DMP</a> · <a href=\"https://data.norge.no/nlod/en/2.0\">NLOD 2.0</a>.</p>",
+    "about.no_source": "<p class=\"sub\"><b>Norge 挪威</b>: DMP (Direktoratet for medisinske produkter; tidligere engelsk forkortelse NOMA) — <b>FEST 2.5.1</b> «Rekvirent-uttrekk» (merkevaren LegemiddelMerkevare + pakkelaget Legemiddelpakning) under <b>NLOD 2.0</b>; navngivelse: <i>Contains data under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef (normalisation of ingredient names, strengths and dosage forms).</i> Data per <b>2026-12-08</b>. <b>FEST er en data­tjeneste for reseptkjeden, ikke hele registeret</b>: kilden publiserer én statusverdi (aktiv), og utgått/trukket er utledet fra flagg på pakningsnivå, ikke et offisielt statusfelt; det finnes <b>ingen registreringsnummer</b> (bare ordrenummer og strekkode). Bare fakta (merkenavn, virkestoffer og styrke, legemiddelform, pakningsstørrelse, MAH, status); pakningspriser og SmPC-tekst lagres ikke. <a href=\"https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/electronic-prescription-support-system-fest\">FEST hos DMP</a> · <a href=\"https://data.norge.no/nlod/en/2.0\">NLOD 2.0</a>.</p>",
     "about.rules": "<h2>Tre regler</h2><ol><li><b>Et merkenavn er ikke en primærnøkkel.</b> Hvert søk gir et sett med kandidater; identiteten låses av land × form × styrke × aktivt virkestoff.</li><li><b>Kollisjoner utledes, de merkes ikke manuelt.</b> Når ett navn henger sammen med ulike virkestoffer, flagger nettstedet «samme navn, annet legemiddel» automatisk.</li><li><b>Ingen doseringsråd.</b> Bare identifikasjon og advarsler om «ikke utskiftbar» — ingen doseomregning, ingen forslag om bytte.</li></ol>",
     "about.samename": "<h2>Hvorfor «samme navn, annet legemiddel» skjer</h2><p class=\"sub\">Samme varemerke eies av ulike selskaper i ulike markeder, og formelen kan være helt forskjellig. Verifiserte eksempler: amerikanske <b>Tylenol</b> er paracetamol 500 mg som eneste virkestoff, mens kinesiske <b>泰诺</b> er et forkjølelseslegemiddel med fire virkestoffer, og enkeltvirkestoffproduktet heter <b>泰诺林</b>; amerikanske <b>Benadryl</b> er difenhydramin, britiske <b>Benadryl</b> er akrivastin; amerikanske <b>Gaviscon</b> er et aluminium-/magnesiumantasid, britiske Gaviscon er en alginatbarriere.</p>",
     "about.sg_source": "<p class=\"sub\"><b>Singapore 新加坡</b>: HSA <b>Listing of Registered Therapeutic Products</b> (data.gov.sg datasett d_767279312753558cbf19d48344577084) under <b>Singapore Open Data Licence v1.0 (SODL)</b>; navngivelse og lenke til lisensen er påkrevd, ingen antydet statlig anbefaling. Data per <b>2026-08-07</b> (oppdateres hver 6. måned). <b>Å stå i registeret betyr ikke at produktet markedsføres nå.</b> Merkenavn holdes på engelsk og oversettes aldri; bare kinesiske virkestoffnavn (inn_zh) kan vises. Navngivelse: Contains information from Listing of Registered Therapeutic Products accessed on 2026-10-28 from Health Sciences Authority (HSA), and made available under the Singapore Open Data Licence v1.0 (<a href=\"https://data.gov.sg/open-data-licence\">lisens</a>).</p>",
@@ -6745,7 +6536,7 @@ NB_I18N: dict[str, str] = {
     "about.terms": "<h2>Folkelige navn og klassenavn</h2><p>En egen tabell (<code>drug_term</code>, @@DRUGTERMS@@ oppføringer) inneholder folkelige navn og klassenavn for <b>bare lovlige legemidler</b>: vanndrivende, blodfortynnende, sovetablett (shuìqiányào), p-pillen, angrepillen, statin. I motsetning til <code>nickname</code> kan den peke på en klasse i stedet for ett virkestoff, så <code>substance_id</code> kan være tom; <code>alias_all</code> slår sammen begge tabellene for søk. <b>Rusmidler og rekreasjonell slang er eksplisitt utenfor omfanget</b>; slike oppføringer er fjernet fra databasen og legges ikke inn igjen.</p><ul class=\"sub\"><li><b>NIDA-/DEA-listene</b> brukes ikke lenger til rekreasjonell slang; bare klassenavn for reseptlegemidler som er lovlige legemidler beholdes, hver med kilde-URL.</li><li><b>MedlinePlus (NLM)</b> bidrar med vanlige folkelige navn og klassenavn (amerikansk statlig arbeid); fellesskapskilder (CN/GB/AU/ES) merkes <i>fellesskapsnavn</i> og forblir søkbare. FDA tall-man-par: @@CONFUSABLE@@ offisielle par. <a href=\"confused.html\">Se listen</a>.</li></ul>",
     "about.thanks": "<h2>Takk til</h2><p class=\"sub\">Takk til 白雨舟 (Bai Yuzhou) for råd og bidrag til UI-design.</p>",
     "about.title": "Om",
-    "about.tw_source": "<p class=\"sub\"><b>Taiwan 台灣</b>: TFDA «全部藥品許可證資料集» (data.gov.tw datasett 9122) under <b>Open Government Data Licence v1.0 (OGDL v1.0)</b>; navngivelse påkrevd: 衛福部食藥署 TFDA. Data per <b>2026-10-22</b> (ukentlig synkronisering). Bare fakta (produktnavn, virkestoffer, legemiddelform, produsent, lisensnummer, status). <b>Styrker er tolket fra produktnavnene, så sikkerheten er begrenset.</b> Lisens: <a href=\"https://data.gov.tw/license\">data.gov.tw/license</a>.</p>",
+    "about.tw_source": "<p class=\"sub\"><b>Taiwan 台灣</b>: TFDA «全部藥品許可證資料集» (data.gov.tw datasett 9122) under <b>Open Government Data Licence v1.0 (OGDL v1.0)</b>; navngivelse påkrevd: 衛福部食藥署 TFDA. Data per <b>2026-12-16</b> (ukentlig synkronisering). Bare fakta (produktnavn, virkestoffer, legemiddelform, produsent, lisensnummer, status). <b>Styrker er tolket fra produktnavnene, så sikkerheten er begrenset.</b> Lisens: <a href=\"https://data.gov.tw/license\">data.gov.tw/license</a>.</p>",
     "ac.suggestions": "Forslag",
     "artg.id": "ARTG-ID",
     "artg.note": "Disse oppføringene er registrert i Australia, men nettstedet har ennå ikke koblet dem til et virkestoff — derfor vises de ikke som produkter.",
@@ -6874,18 +6665,18 @@ NB_I18N: dict[str, str] = {
     "coverage.gap.au": "ARTG-eksporten har ingen kolonne for registreringsstatus; status er ukjent, ikke «i salg». Noen produkter mangler virkestoffposter.",
     "coverage.gap.ca": "Hele DPD-kilden; ikke-kommersiell gjenbruk med navngivelse.",
     "coverage.gap.cn": "Ingen offentlig videredistribusjonslisens bekreftet; noen poster mangler varemerke.",
-    "coverage.gap.cz": "SÚKLs åpne dataregister (DLP) — registreringer, ikke en liste over hva som selges nå; SPC/PIL-vedlegg hentes eller gjenpubliseres aldri. Kilde: SÚKL, 2026-11-01 (øyeblikksbilde DLP20261027).",
+    "coverage.gap.cz": "SÚKLs åpne dataregister (DLP) — registreringer, ikke en liste over hva som selges nå; SPC/PIL-vedlegg hentes eller gjenpubliseres aldri. Kilde: SÚKL, 2026-12-15 (øyeblikksbilde DLP20261215).",
     "coverage.gap.es": "Kildelisensen for videredistribusjon er ikke bekreftet ennå.",
     "coverage.gap.eu": "Regionalt lag: sentraliserte godkjenninger (EMA / EC Union Register). Ingen styrke, form eller pakningsstørrelse; godkjenning ≠ i salg i et land.",
     "coverage.gap.fr": "BDPM (ANSM) — Licence Ouverte / etalab-2.0, navngivelse påkrevd; oppdateringsdato i datapakken; godkjenning ≠ i salg.",
     "coverage.gap.gb": "Hele dm+d-kilden; navngivelse etter Open Government Licence.",
     "coverage.gap.hk": "Bare navn-/virkestofflag: ingen styrke, form eller registreringsstatus; registrert ≠ markedsført.",
-    "coverage.gap.jp": "Bare poster fra NHI-prislisten (薬価基準) — ikke en registreringsdatabase og ikke bevis på nåværende levering. Kilde: MHLW (厚生労働省), PDL 1.0, 2026-11-01.",
-    "coverage.gap.kr": "HIRA 약가마스터 (prismaster for legemidler, prisliste for sykeforsikring) via data.go.kr under KOGL Type 1 (공공누리 제1유형, navngivelse; kommersiell bruk og bearbeiding tillatt) — navngivelse: Health Insurance Review & Assessment Service (HIRA); data per 2026-08-31. Dette er en refusjonsprisliste, ikke hele det koreanske registeret: ingen 허가번호 (registreringsnummer; varekoden 품목기준코드 er ikke et godkjenningsnummer) og ingen salgsstatus. Status er bare «på prislisten» (aktiv, 65 086) eller «ukjent» (32 270, med en reell 취소일자): en kanselleringsdato betyr «ikke lenger på prislisten», IKKE at godkjenningen er trukket. Kolonnen «Virkestoff koblet» teller poster med virkestoffpost (51,9 % — HIRAs virkestoffkoder dekker ca. 52 % av postene); av disse virkestoffradene matchet 80,8 % mot eksisterende virkestoffregister. Pakning 96,3 %, strukturert legemiddelform 51,9 %, ATC 70,8 %, MAH 100 %.",
-    "coverage.gap.lv": "ZVA HumanProducts åpne data (pakningsnivå, gruppert etter registreringsnummer) — et register, ikke en liste over hva som selges nå. Kilde: ZVA, CC0 1.0, 2026-11-11.",
+    "coverage.gap.jp": "Bare poster fra NHI-prislisten (薬価基準) — ikke en registreringsdatabase og ikke bevis på nåværende levering. Kilde: MHLW (厚生労働省), PDL 1.0, 2026-12-15.",
+    "coverage.gap.kr": "HIRA 약가마스터 (prismaster for legemidler, prisliste for sykeforsikring) via data.go.kr under KOGL Type 1 (공공누리 제1유형, navngivelse; kommersiell bruk og bearbeiding tillatt) — navngivelse: Health Insurance Review & Assessment Service (HIRA); data per 2026-11-30. Dette er en refusjonsprisliste, ikke hele det koreanske registeret: ingen 허가번호 (registreringsnummer; varekoden 품목기준코드 er ikke et godkjenningsnummer) og ingen salgsstatus. Status er bare «på prislisten» (aktiv, 65 306) eller «ukjent» (32 662, med en reell 취소일자): en kanselleringsdato betyr «ikke lenger på prislisten», IKKE at godkjenningen er trukket. Kolonnen «Virkestoff koblet» teller poster med virkestoffpost (51,2 % — HIRAs virkestoffkoder dekker ca. 51 % av postene); av disse virkestoffradene matchet 99,7 % mot eksisterende virkestoffregister. Pakning 96,3 %, strukturert legemiddelform 51,2 %, ATC 70,8 %, MAH 100 %.",
+    "coverage.gap.lv": "ZVA HumanProducts åpne data (pakningsnivå, gruppert etter registreringsnummer) — et register, ikke en liste over hva som selges nå. Kilde: ZVA, CC0 1.0, 2026-12-16.",
     "coverage.gap.mx": "Kildelisensen er ikke bekreftet; eldre registreringer er inkludert.",
-    "coverage.gap.my": "NPRA / Malaysias helsedepartement, åpne data (QUEST3+-produkter: godkjente + kansellerte) under CC BY 4.0 — navngivelse: NPRA / data.gov.my; bare administrative registreringer, ikke en liste over hva som selges nå; data per 2026-11-18 (29 956 poster: 28 333 godkjente + 1 623 kansellerte).",
-    "coverage.gap.no": "DMP FEST 2.5.1 (data­tjeneste for reseptkjeden, ikke hele registeret; merke- og pakkelag) under NLOD 2.0 — navngivelse: Direktoratet for medisinske produkter (DMP), endringer angitt; data per 2026-11-10 (8 985 merker / 10 867 pakninger). Kilden har én statusverdi (aktiv); utgått/trukket er utledet fra flagg på pakningsnivå, ikke et offisielt statusfelt. Ingen registreringsnummer (bare ordrenummer og strekkode).",
+    "coverage.gap.my": "NPRA / Malaysias helsedepartement, åpne data (QUEST3+-produkter: godkjente + kansellerte) under CC BY 4.0 — navngivelse: NPRA / data.gov.my; bare administrative registreringer, ikke en liste over hva som selges nå; data per 2026-12-15 (30 006 poster: 28 378 godkjente + 1 628 kansellerte).",
+    "coverage.gap.no": "DMP FEST 2.5.1 (data­tjeneste for reseptkjeden, ikke hele registeret; merke- og pakkelag) under NLOD 2.0 — navngivelse: Direktoratet for medisinske produkter (DMP), endringer angitt; data per 2026-12-08 (9 010 merker / 10 877 pakninger). Kilden har én statusverdi (aktiv); utgått/trukket er utledet fra flagg på pakningsnivå, ikke et offisielt statusfelt. Ingen registreringsnummer (bare ordrenummer og strekkode).",
     "coverage.gap.sg": "Å stå i registeret beviser ikke at produktet leveres nå.",
     "coverage.gap.tw": "Styrken er tolket fra produktnavnet; sikkerheten er begrenset.",
     "coverage.gap.us": "Hele openFDA-kilden; amerikansk statlig arbeid i offentlig eiendom.",
@@ -7472,23 +7263,23 @@ MS_I18N: dict[str, str] = {
     "about.analytics": "<h2>Analitik</h2><p class=\"sub\">Laman ini menggunakan <a href=\"https://www.goatcounter.com/\" target=\"_blank\" rel=\"noopener\">GoatCounter</a> untuk analitik tanpa nama dan tanpa kuki. Tiada data peribadi disimpan dan ia tidak digunakan untuk pengiklanan. Kami hanya melihat paparan halaman, laman perujuk, negara/wilayah, pelayar dan saiz skrin, serta istilah carian dalam laman dan klik hasil, untuk menambah baik kualiti carian. Istilah carian (termasuk carian tanpa hasil) dihantar hanya sebagai nama peristiwa agregat — teks carian ternormal, tidak pernah dipautkan kepada akaun, alamat IP atau pengecam peranti. Peristiwa carian hanya dihantar apabila anda menyerahkan (Enter, cip contoh atau pilihan autolengkap), tidak pernah untuk penulisan pertengahan, dan hanya membawa panjang carian dan bahasa antara muka. Lihat <a href=\"https://www.goatcounter.com/privacy\" target=\"_blank\" rel=\"noopener\">dasar privasi GoatCounter</a>.</p>",
     "about.au_source": "<p class=\"sub\"><b>Australia</b>: TGA <b>ARTG Medicines 2026-10-28</b> (Australian Register of Therapeutic Goods; atribusi TGA/ARTG). Data sehingga <b>2026-10-28</b>. Eksport tiada <b>lajur status pendaftaran</b>, jadi status dipaparkan sebagai tidak diketahui; <b>tersenarai tidak bermakna sedang dipasarkan</b>. 3,911 produk tiada rekod bahan dan hanya dipaparkan pada peringkat nama.</p>",
     "about.checksums": "Jumlah semak SHA-256",
-    "about.cz_source": "<p class=\"sub\"><b>Republik Czech 捷克</b>: SÚKL <b>DLP</b> (Database of Medicinal Products, data terbuka bulanan) di bawah <b>terma data terbuka SÚKL</b> — penyalinan, pengedaran semula dan penggunaan komersial dibenarkan; <b>atribusi: SÚKL</b> dan makna tidak boleh diubah (<a href=\"https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat\">terma</a>). Data sehingga <b>2026-11-01</b> (petikan DLP20261027). Fakta sahaja (nama, kekuatan, bentuk, ATC, bahan, MAH, status pendaftaran); penormalan kekuatan dan pemisahan bahan <b>diterbitkan</b> daripada medan rasmi. <b>SPC/PIL dan risalah pek ialah dokumen pihak ketiga dan tidak pernah diambil atau diterbitkan semula</b>; baris bukan ubat FSMP dan PZLÚ dikecualikan, dan kelulusan berpusat EU dinyahgandakan berbanding lapisan EU. <b>Tersenarai tidak bermakna produk sedang dijual.</b></p>",
+    "about.cz_source": "<p class=\"sub\"><b>Republik Czech 捷克</b>: SÚKL <b>DLP</b> (Database of Medicinal Products, data terbuka bulanan) di bawah <b>terma data terbuka SÚKL</b> — penyalinan, pengedaran semula dan penggunaan komersial dibenarkan; <b>atribusi: SÚKL</b> dan makna tidak boleh diubah (<a href=\"https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat\">terma</a>). Data sehingga <b>2026-12-15</b> (petikan DLP20261215). Fakta sahaja (nama, kekuatan, bentuk, ATC, bahan, MAH, status pendaftaran); penormalan kekuatan dan pemisahan bahan <b>diterbitkan</b> daripada medan rasmi. <b>SPC/PIL dan risalah pek ialah dokumen pihak ketiga dan tidak pernah diambil atau diterbitkan semula</b>; baris bukan ubat FSMP dan PZLÚ dikecualikan, dan kelulusan berpusat EU dinyahgandakan berbanding lapisan EU. <b>Tersenarai tidak bermakna produk sedang dijual.</b></p>",
     "about.data_dictionary": "Kamus medan",
     "about.data_package": "Pakej data",
     "about.dataset_jsonld": "Metadata set data (schema.org)",
-    "about.eu_source": "<p class=\"sub\"><b>Lapisan serantau EU</b>: <b>Suruhanjaya Eropah — Union Register of medicinal products</b> (CC BY 4.0; atribusi European Commission / Union Register) serta data <b>EMA Medicines</b> untuk semakan silang (sumber: European Medicines Agency (EMA); tiada logo EMA, tiada sokongan tersirat). Hanya kelulusan berpusat (ubat manusia), data sehingga <b>2026-11-03</b>. <b>Kelulusan EU bukan rekod jualan di mana-mana negara, dan daftar itu tiada kekuatan, bentuk dos atau saiz pek.</b> Produk yang tidak dapat dipetakan kepada bahan yang diketahui hanya dipaparkan pada peringkat nama.</p>",
-    "about.fr_source": "<p class=\"sub\"><b>Perancis</b>: BDPM (Base de données publique des médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b>; atribusi dan tarikh kemas kini diperlukan. Data sehingga <b>2026-11-03</b>. Fakta sahaja (nama, bahan, bentuk, pengilang, nombor kelulusan). <a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>.</p>",
-    "about.gaps": "<h2>Jurang yang diketahui</h2><ul class=\"sub\"><li>China mempunyai 146,344 pendaftaran ubat kimia, tetapi ~9% hanya dapat dipetakan kepada bahan eksklusif China (belum ada INN bahasa Inggeris), dan ATC China disimpan pada tahap 4. Perubatan tradisional Cina (TCM) tidak dimuatkan.</li><li>Kesetaraan kekuatan berhenti pada tahap D1 (bentuk garam sama); penukaran garam-bes (D2) dan penilaian bioketersediaan (D3) tidak dilaksanakan.</li><li>Mexico tiada lajur kekuatan dalam senarai pengawal selia; hanya 29% produk dapat diisi semula daripada katalog awam.</li><li>DPD Kanada tiada saiz pek atau harga, dan banyak pek pengguna OTC diluluskan sebelum era elektronik DPD, jadi produk di rak mungkin tiada.</li><li><b>Liputan ATC — dua penyebut:</b> @@ATC_ALL_PCT@@% daripada semua bahan (@@ATC_ALL@@ / @@ATC_ALL_N@@) dan @@ATC_DRUG_PCT@@% daripada entiti ubat (inn_drug, @@ATC_DRUG@@ / @@ATC_DRUG_N@@). Jurangnya kebanyakannya entiti bukan ubat (homeopati, herba, makanan, bahan), bukan data yang tidak diambil. Data ATC datang daripada Wikidata P267 (CC0) dan ChEMBL (CC BY-SA 4.0); indeks ATC/DDD WHOCC memerlukan lesen dan tidak digunakan.</li></ul>",
-    "about.hk_source": "<p class=\"sub\"><b>Hong Kong 中国香港</b>: Drug Office, Department of Health — senarai <b>Registered Pharmaceutical Products</b> (set data data.gov.hk hk-dh-dh_do-hk-dh-do-pharmaceutical-product) di bawah <b>terma DATA.GOV.HK</b> (penggunaan semula bebas dengan atribusi; tiada sokongan kerajaan tersirat). Data sehingga <b>2026-10-23</b>. <b>Hanya lapisan nama/bahan — tiada kekuatan, bentuk dos atau status pendaftaran; tersenarai tidak membuktikan bekalan semasa.</b></p>",
-    "about.kr_source": "<p class=\"sub\"><b>Korea Selatan 韩国</b>: <b>HIRA</b> (Health Insurance Review & Assessment Service / 건강보험심사평가원) — <b>약가마스터</b> (induk harga ubat: 의약품표준코드 + 의약품주성분, set data data.go.kr 15067462 / 15067461) di bawah <b>KOGL Type 1 (공공누리 제1유형)</b>; atribusi: Source: Health Insurance Review & Assessment Service (HIRA), «약가마스터» via data.go.kr, KOGL Type 1; perubahan oleh DrugCrossRef (penormalan). Data sehingga <b>2026-08-31</b>. <b>Ini senarai harga insurans perubatan, bukan daftar Korea penuh</b>: ia tiada <b>허가번호</b> (kod item 품목기준코드 bukan nombor kelulusan) dan <b>tiada status jualan</b>. Status hanya «dalam senarai harga» (aktif, 65,086) atau «tidak diketahui» (32,270, dengan 취소일자 sebenar); tarikh pembatalan bermaksud <b>tidak lagi dalam senarai harga, bukan kelulusan ditarik balik</b>. Fakta sahaja (nama jenama, bahan dan kekuatan, bentuk dos, pek, MAH, ATC); harga dan risalah pek tidak disimpan. <a href=\"https://www.data.go.kr/data/15067462/fileData.do\">data.go.kr 15067462</a> · <a href=\"https://www.kogl.or.kr/info/licenseType1.do\">KOGL Type 1</a>.</p>",
+    "about.eu_source": "<p class=\"sub\"><b>Lapisan serantau EU</b>: <b>Suruhanjaya Eropah — Union Register of medicinal products</b> (CC BY 4.0; atribusi European Commission / Union Register) serta data <b>EMA Medicines</b> untuk semakan silang (sumber: European Medicines Agency (EMA); tiada logo EMA, tiada sokongan tersirat). Hanya kelulusan berpusat (ubat manusia), data sehingga <b><b>2026-12-14</b> (Union Register) / <b>2026-12-16</b> (EMA Medicines)</b>. <b>Kelulusan EU bukan rekod jualan di mana-mana negara, dan daftar itu tiada kekuatan, bentuk dos atau saiz pek.</b> Produk yang tidak dapat dipetakan kepada bahan yang diketahui hanya dipaparkan pada peringkat nama.</p>",
+    "about.fr_source": "<p class=\"sub\"><b>Perancis</b>: BDPM (Base de données publique des médicaments, ANSM), <b>Licence Ouverte / etalab-2.0</b>; atribusi dan tarikh kemas kini diperlukan. Data sehingga <b>2026-11-30</b>. Fakta sahaja (nama, bahan, bentuk, pengilang, nombor kelulusan). <a href=\"https://base-donnees-publique.medicaments.gouv.fr/\">BDPM</a>.</p>",
+    "about.gaps": "<h2>Jurang yang diketahui</h2><ul class=\"sub\"><li>China mempunyai 145,051 pendaftaran ubat kimia, tetapi ~9% hanya dapat dipetakan kepada bahan eksklusif China (belum ada INN bahasa Inggeris), dan ATC China disimpan pada tahap 4. Perubatan tradisional Cina (TCM) tidak dimuatkan.</li><li>Kesetaraan kekuatan berhenti pada tahap D1 (bentuk garam sama); penukaran garam-bes (D2) dan penilaian bioketersediaan (D3) tidak dilaksanakan.</li><li>Mexico tiada lajur kekuatan dalam senarai pengawal selia; hanya 29% produk dapat diisi semula daripada katalog awam.</li><li>DPD Kanada tiada saiz pek atau harga, dan banyak pek pengguna OTC diluluskan sebelum era elektronik DPD, jadi produk di rak mungkin tiada.</li><li><b>Liputan ATC — dua penyebut:</b> @@ATC_ALL_PCT@@% daripada semua bahan (@@ATC_ALL@@ / @@ATC_ALL_N@@) dan @@ATC_DRUG_PCT@@% daripada entiti ubat (inn_drug, @@ATC_DRUG@@ / @@ATC_DRUG_N@@). Jurangnya kebanyakannya entiti bukan ubat (homeopati, herba, makanan, bahan), bukan data yang tidak diambil. Data ATC datang daripada Wikidata P267 (CC0) dan ChEMBL (CC BY-SA 4.0); indeks ATC/DDD WHOCC memerlukan lesen dan tidak digunakan.</li></ul>",
+    "about.hk_source": "<p class=\"sub\"><b>Hong Kong 中国香港</b>: Drug Office, Department of Health — senarai <b>Registered Pharmaceutical Products</b> (set data data.gov.hk hk-dh-dh_do-hk-dh-do-pharmaceutical-product) di bawah <b>terma DATA.GOV.HK</b> (penggunaan semula bebas dengan atribusi; tiada sokongan kerajaan tersirat). Data sehingga <b>2026-12-11</b>. <b>Hanya lapisan nama/bahan — tiada kekuatan, bentuk dos atau status pendaftaran; tersenarai tidak membuktikan bekalan semasa.</b></p>",
+    "about.kr_source": "<p class=\"sub\"><b>Korea Selatan 韩国</b>: <b>HIRA</b> (Health Insurance Review & Assessment Service / 건강보험심사평가원) — <b>약가마스터</b> (induk harga ubat: 의약품표준코드 + 의약품주성분, set data data.go.kr 15067462 / 15067461) di bawah <b>KOGL Type 1 (공공누리 제1유형)</b>; atribusi: Source: Health Insurance Review & Assessment Service (HIRA), «약가마스터» via data.go.kr, KOGL Type 1; perubahan oleh DrugCrossRef (penormalan). Data sehingga <b>2026-11-30</b>. <b>Ini senarai harga insurans perubatan, bukan daftar Korea penuh</b>: ia tiada <b>허가번호</b> (kod item 품목기준코드 bukan nombor kelulusan) dan <b>tiada status jualan</b>. Status hanya «dalam senarai harga» (aktif, 65,306) atau «tidak diketahui» (32,662, dengan 취소일자 sebenar); tarikh pembatalan bermaksud <b>tidak lagi dalam senarai harga, bukan kelulusan ditarik balik</b>. Fakta sahaja (nama jenama, bahan dan kekuatan, bentuk dos, pek, MAH, ATC); harga dan risalah pek tidak disimpan. <a href=\"https://www.data.go.kr/data/15067462/fileData.do\">data.go.kr 15067462</a> · <a href=\"https://www.kogl.or.kr/info/licenseType1.do\">KOGL Type 1</a>.</p>",
     "about.lead": "<p class=\"sub\"><b>Satu tugas sahaja:</b> menukar nama jenama kepada bahan sebenar, dan menyatakan sejauh mana keyakinan kami. Laman ini terbuka, tanpa iklan dan bukan komersial. Setiap jawapan ialah satu set calon, bukan preskripsi.</p>",
     "about.licences_summary": "Sumber data dan lesen",
     "about.loading": "<h2>Bagaimana carian dimuatkan</h2><p>Carian pertama memuatkan satu serpihan indeks (median ~1.0 MB, ~0.16 MB gzip); indeks penuh (core ~42 MB mentah, ~9–10 MB gzip) diisi di latar belakang — menaip, memfokus kotak carian atau memilih contoh akan memulakannya. Semasa serpihan atau indeks penuh masih dimuatkan, hasil ditandakan <i>separa</i>; jika pemuatan gagal, halaman terus berfungsi dengan apa yang ada dan menawarkan butang <i>Cuba lagi</i>. Tiada apa-apa dihantar semula kepada kami melalui carian.</p>",
-    "about.lv_source": "<p class=\"sub\"><b>Latvia 拉脱维亚</b>: ZVA <b>HumanProducts</b> (Latvijas Zāļu reģistrs, eksport harian) diterbitkan di bawah <b>CC0 1.0</b>; atribusi tidak diwajibkan, tetapi kami memberi kredit kepada <b>Zāļu valsts aģentūra (ZVA)</b> mengikut konvensyen. Data sehingga <b>2026-11-11</b>. Baris peringkat pek dikumpulkan di bawah nombor pendaftaran; fakta sahaja (nama Latvia dan nama asal, kekuatan, bentuk, INN, ATC, MAH, status). Produk kelulusan berpusat EU dinyahgandakan berbanding lapisan EU. <b>Pendaftaran bukan rekod jualan semasa.</b></p>",
-    "about.my_source": "<p class=\"sub\"><b>Malaysia 马来西亚</b>: NPRA / Kementerian Kesihatan Malaysia — <b>Approved / Cancelled Pharmaceutical Products</b> (rekod pentadbiran QUEST3+) diterbitkan melalui <b>data.gov.my</b> di bawah <b>CC BY 4.0</b> (atribusi: NPRA / data.gov.my, tiada sokongan tersirat). Data sehingga <b>2026-11-18</b> (petikan 2026-11-20): <b>29,956</b> produk = <b>28,333 diluluskan</b> + <b>1,623 dibatalkan</b> (status dan tarikh pembatalan dikekalkan). Medan fakta sahaja (nama jenama, bahan dan kekuatan jika sumber mengekodnya, bentuk dos, nombor pendaftaran, MAH, status); produk tradisional/semula jadi <b>tidak dipetakan secara paksa</b> kepada INN Barat; SPC/risalah tidak pernah diambil atau diterbitkan semula. Entri dalam daftar tidak membuktikan bekalan semasa.</p>",
+    "about.lv_source": "<p class=\"sub\"><b>Latvia 拉脱维亚</b>: ZVA <b>HumanProducts</b> (Latvijas Zāļu reģistrs, eksport harian) diterbitkan di bawah <b>CC0 1.0</b>; atribusi tidak diwajibkan, tetapi kami memberi kredit kepada <b>Zāļu valsts aģentūra (ZVA)</b> mengikut konvensyen. Data sehingga <b>2026-12-16</b>. Baris peringkat pek dikumpulkan di bawah nombor pendaftaran; fakta sahaja (nama Latvia dan nama asal, kekuatan, bentuk, INN, ATC, MAH, status). Produk kelulusan berpusat EU dinyahgandakan berbanding lapisan EU. <b>Pendaftaran bukan rekod jualan semasa.</b></p>",
+    "about.my_source": "<p class=\"sub\"><b>Malaysia 马来西亚</b>: NPRA / Kementerian Kesihatan Malaysia — <b>Approved / Cancelled Pharmaceutical Products</b> (rekod pentadbiran QUEST3+) diterbitkan melalui <b>data.gov.my</b> di bawah <b>CC BY 4.0</b> (atribusi: NPRA / data.gov.my, tiada sokongan tersirat). Data sehingga <b>2026-12-15</b> (petikan 2026-12-17): <b>30,006</b> produk = <b>28,378 diluluskan</b> + <b>1,628 dibatalkan</b> (status dan tarikh pembatalan dikekalkan). Medan fakta sahaja (nama jenama, bahan dan kekuatan jika sumber mengekodnya, bentuk dos, nombor pendaftaran, MAH, status); produk tradisional/semula jadi <b>tidak dipetakan secara paksa</b> kepada INN Barat; SPC/risalah tidak pernah diambil atau diterbitkan semula. Entri dalam daftar tidak membuktikan bekalan semasa.</p>",
     "about.nick": "<h2>Nama timangan dan nama lama</h2><p>«Dua katak» (liǎng zhī qīngwā) bukan nama jenama dan tidak pernah disimpan sebagai nama jenama: ia merujuk kepada bahan metformin. Nama timangan ialah jadual berasingan yang diselenggara secara manual — boleh dicari, tetapi sengaja dikecualikan daripada jadual nama jenama. Apabila satu padanan ditemui, halaman melabelnya (<i>nama timangan internet / nama lama</i>) dan kemudian menyenaraikan jenama bahan itu; ia tidak pernah dipaparkan sebagai nama yang tercetak pada pek. Setiap entri membawa sumber; «diberikan pengguna» dipaparkan sebagai <i>tidak disahkan</i> dan tidak dinaikkan ke <code>documented</code> sehingga sumber bebas dilampirkan. Tiada sumber, tiada entri baharu.</p><ul class=\"sub\"><li>@@NICKNAMES@@ nama timangan disusun secara manual dalam <code>data/seed_nicknames.py</code> dan dibina semula — bukan dikikis.</li><li>Nama timangan tidak pernah masuk pengesanan pertembungan dan tidak pernah mendapat halaman «nama sama»: nama timangan bukan identiti, bahan itulah identiti.</li></ul>",
     "about.nick_merged": "Daripada @@NICKNAMES_TOTAL@@ entri nama timangan, @@NICKNAMES_MERGED@@ ialah nama Cina yang direkodkan sebelum penggabungan bentuk garam (kind=misnomer): ia kekal boleh dicari sebagai alias supaya label pek lama masih menemui bahan, dan ia tidak pernah dianggap nama jenama.",
-    "about.no_source": "<p class=\"sub\"><b>Norway 挪威</b>: DMP (Direktoratet for medisinske produkter / Agensi Produk Perubatan Norway; singkatan Inggeris lama NOMA) — <b>FEST 2.5.1</b> «Rekvirent-uttrekk» (lapisan jenama LegemiddelMerkevare + pek Legemiddelpakning) di bawah <b>NLOD 2.0</b>; atribusi: <i>Contains data under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef (normalisation of ingredient names, strengths and dosage forms).</i> Data sehingga <b>2026-11-10</b>. <b>FEST ialah perkhidmatan data rantaian preskripsi, bukan daftar penuh</b>: sumber menerbitkan satu nilai status (aktif) dan dihentikan/ditarik balik disimpulkan daripada penanda peringkat pek, bukan medan status rasmi; <b>tiada nombor pendaftaran</b> (hanya nombor pesanan dan kod bar). Fakta sahaja (nama jenama, bahan dan kekuatan, bentuk dos, saiz pek, MAH, status); harga pek dan teks SmPC tidak disimpan. <a href=\"https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/electronic-prescription-support-system-fest\">FEST di DMP</a> · <a href=\"https://data.norge.no/nlod/en/2.0\">NLOD 2.0</a>.</p>",
+    "about.no_source": "<p class=\"sub\"><b>Norway 挪威</b>: DMP (Direktoratet for medisinske produkter / Agensi Produk Perubatan Norway; singkatan Inggeris lama NOMA) — <b>FEST 2.5.1</b> «Rekvirent-uttrekk» (lapisan jenama LegemiddelMerkevare + pek Legemiddelpakning) di bawah <b>NLOD 2.0</b>; atribusi: <i>Contains data under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef (normalisation of ingredient names, strengths and dosage forms).</i> Data sehingga <b>2026-12-08</b>. <b>FEST ialah perkhidmatan data rantaian preskripsi, bukan daftar penuh</b>: sumber menerbitkan satu nilai status (aktif) dan dihentikan/ditarik balik disimpulkan daripada penanda peringkat pek, bukan medan status rasmi; <b>tiada nombor pendaftaran</b> (hanya nombor pesanan dan kod bar). Fakta sahaja (nama jenama, bahan dan kekuatan, bentuk dos, saiz pek, MAH, status); harga pek dan teks SmPC tidak disimpan. <a href=\"https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/electronic-prescription-support-system-fest\">FEST di DMP</a> · <a href=\"https://data.norge.no/nlod/en/2.0\">NLOD 2.0</a>.</p>",
     "about.rules": "<h2>Tiga peraturan</h2><ol><li><b>Nama jenama bukan kunci utama.</b> Setiap carian mengembalikan satu set calon; identiti ditetapkan oleh negara × bentuk × kekuatan × bahan aktif.</li><li><b>Pertembungan diterbitkan secara automatik, bukan dilabel tangan.</b> Apabila satu nama merujuk kepada bahan berbeza, laman ini menandakan «nama sama, ubat berbeza» secara automatik.</li><li><b>Tiada nasihat dos.</b> Hanya padanan identiti dan amaran «tidak boleh ditukar ganti» — tiada penukaran dos, tiada cadangan penggantian.</li></ol>",
     "about.samename": "<h2>Mengapa «nama sama, ubat berbeza» berlaku</h2><p class=\"sub\">Cap dagangan yang sama dipegang oleh syarikat berbeza di pasaran berbeza, dan formulanya boleh berbeza sama sekali. Contoh yang disahkan: <b>Tylenol</b> AS ialah paracetamol 500 mg bahan tunggal, manakala <b>泰诺</b> di China ialah ubat selesema empat bahan dan produk bahan tunggalnya bernama <b>泰诺林</b>; <b>Benadryl</b> AS ialah diphenhydramine, <b>Benadryl</b> UK ialah acrivastine; <b>Gaviscon</b> AS ialah antasid aluminium/magnesium, Gaviscon UK ialah alginat.</p>",
     "about.sg_source": "<p class=\"sub\"><b>Singapura 新加坡</b>: HSA <b>Listing of Registered Therapeutic Products</b> (set data data.gov.sg d_767279312753558cbf19d48344577084) di bawah <b>Singapore Open Data Licence v1.0 (SODL)</b>; atribusi dan pautan lesen diperlukan, tiada sokongan kerajaan yang tersirat. Data sehingga <b>2026-08-07</b> (dikemas kini setiap 6 bulan). <b>Tersenarai dalam daftar tidak bermakna produk sedang dipasarkan.</b> Nama jenama kekal dalam bahasa Inggeris dan tidak pernah diterjemah; hanya nama bahan Cina (inn_zh) boleh dipaparkan. Atribusi: Contains information from Listing of Registered Therapeutic Products accessed on 2026-10-28 from Health Sciences Authority (HSA), and made available under the Singapore Open Data Licence v1.0 (<a href=\"https://data.gov.sg/open-data-licence\">lesen</a>).</p>",
@@ -7498,7 +7289,7 @@ MS_I18N: dict[str, str] = {
     "about.terms": "<h2>Nama rakyat dan istilah kategori</h2><p>Jadual berasingan (<code>drug_term</code>, @@DRUGTERMS@@ entri) menyimpan nama rakyat dan istilah kategori untuk <b>ubat sah sahaja</b>: pil air kencing, pencair darah, pil tidur (shuìqiányào), pil pencegah hamil, pil kecemasan (morning-after pill), statin. Berbeza daripada <code>nickname</code>, ia boleh merujuk kepada kategori dan bukan satu bahan, jadi <code>substance_id</code> boleh kosong; <code>alias_all</code> menyatukan kedua-dua jadual untuk carian. <b>Dadah penyalahgunaan dan slanga rekreasi secara jelas di luar skop</b>; entri sedemikian telah dibuang daripada pangkalan data dan tidak ditambah semula.</p><ul class=\"sub\"><li><b>Senarai NIDA / DEA</b> tidak lagi digunakan untuk slanga rekreasi; hanya istilah kategori ubat preskripsi yang sah disimpan, setiap satu dengan URL sumber.</li><li><b>MedlinePlus (NLM)</b> menyumbang istilah rakyat/kategori biasa (karya kerajaan AS); sumber komuniti (CN/GB/AU/ES) dilabel <i>nama komuniti</i> dan kekal boleh dicari. Pasangan tall-man FDA: @@CONFUSABLE@@ pasangan rasmi. <a href=\"confused.html\">Lihat senarai</a>.</li></ul>",
     "about.thanks": "<h2>Penghargaan</h2><p class=\"sub\">Terima kasih kepada 白雨舟 (Bai Yuzhou) atas nasihat dan sumbangan reka bentuk UI.</p>",
     "about.title": "Tentang",
-    "about.tw_source": "<p class=\"sub\"><b>Taiwan 台灣</b>: TFDA «全部藥品許可證資料集» (set data data.gov.tw 9122) di bawah <b>Open Government Data Licence v1.0 (OGDL v1.0)</b>; atribusi diperlukan: 衛福部食藥署 TFDA. Data sehingga <b>2026-10-22</b> (penyegerakan mingguan). Fakta sahaja (nama produk, bahan, bentuk dos, pengilang, nombor lesen, status). <b>Kekuatan dihuraikan daripada nama produk, jadi keyakinan terhad.</b> Lesen: <a href=\"https://data.gov.tw/license\">data.gov.tw/license</a>.</p>",
+    "about.tw_source": "<p class=\"sub\"><b>Taiwan 台灣</b>: TFDA «全部藥品許可證資料集» (set data data.gov.tw 9122) di bawah <b>Open Government Data Licence v1.0 (OGDL v1.0)</b>; atribusi diperlukan: 衛福部食藥署 TFDA. Data sehingga <b>2026-12-16</b> (penyegerakan mingguan). Fakta sahaja (nama produk, bahan, bentuk dos, pengilang, nombor lesen, status). <b>Kekuatan dihuraikan daripada nama produk, jadi keyakinan terhad.</b> Lesen: <a href=\"https://data.gov.tw/license\">data.gov.tw/license</a>.</p>",
     "ac.suggestions": "Cadangan",
     "artg.id": "ID ARTG",
     "artg.note": "Entri ini didaftarkan di Australia, tetapi laman ini belum memautkannya kepada bahan aktif — jadi ia tidak dipaparkan sebagai produk.",
@@ -7627,18 +7418,18 @@ MS_I18N: dict[str, str] = {
     "coverage.gap.au": "Eksport ARTG tiada lajur status pendaftaran; status tidak diketahui, bukan «dijual». Sebahagian produk tiada rekod bahan.",
     "coverage.gap.ca": "Sumber DPD penuh; penggunaan semula bukan komersial dengan atribusi.",
     "coverage.gap.cn": "Tiada lesen pengedaran semula awam disahkan; sebahagian rekod tiada nama dagangan.",
-    "coverage.gap.cz": "Daftar data terbuka SÚKL (DLP) — rekod pendaftaran, bukan senarai jualan semasa; risalah SPC/PIL tidak pernah diambil atau diterbitkan semula. Sumber: SÚKL, 2026-11-01 (petikan DLP20261027).",
+    "coverage.gap.cz": "Daftar data terbuka SÚKL (DLP) — rekod pendaftaran, bukan senarai jualan semasa; risalah SPC/PIL tidak pernah diambil atau diterbitkan semula. Sumber: SÚKL, 2026-12-15 (petikan DLP20261215).",
     "coverage.gap.es": "Lesen sumber untuk pengedaran semula masih menunggu pengesahan.",
     "coverage.gap.eu": "Lapisan serantau: kelulusan berpusat (EMA / EC Union Register). Tiada kekuatan, bentuk atau saiz pek; kelulusan ≠ dijual di sesebuah negara.",
     "coverage.gap.fr": "BDPM (ANSM) — Licence Ouverte / etalab-2.0, atribusi diperlukan; tarikh kemas kini dalam pakej data; kelulusan ≠ dijual.",
     "coverage.gap.gb": "Sumber dm+d penuh; atribusi Open Government Licence.",
     "coverage.gap.hk": "Hanya lapisan nama/bahan: tiada kekuatan, bentuk atau status pendaftaran; berdaftar ≠ dipasarkan.",
-    "coverage.gap.jp": "Hanya item senarai harga NHI (薬価基準) — bukan pangkalan data pendaftaran dan bukan bukti bekalan semasa. Sumber: MHLW (厚生労働省), PDL 1.0, 2026-11-01.",
-    "coverage.gap.kr": "HIRA 약가마스터 (induk harga ubat, senarai harga insurans perubatan) melalui data.go.kr di bawah KOGL Type 1 (공공누리 제1유형, atribusi; penggunaan komersial dan adaptasi dibenarkan) — atribusi: Health Insurance Review & Assessment Service (HIRA); data sehingga 2026-08-31. Ini senarai harga pembayaran balik, bukan daftar Korea penuh: tiada 허가번호 (nombor pendaftaran; kod item 품목기준코드 bukan nombor kelulusan) dan tiada status jualan. Status hanya «dalam senarai harga» (aktif, 65,086) atau «tidak diketahui» (32,270, dengan 취소일자 sebenar): tarikh pembatalan bermaksud «tidak lagi dalam senarai harga», BUKAN kelulusan ditarik balik. Lajur «Bahan dipetakan» mengira item dengan rekod bahan (51.9% — kod bahan HIRA meliputi kira-kira 52% item); daripada baris bahan itu, 80.8% sepadan dengan induk bahan sedia ada. Pek 96.3%, bentuk dos berstruktur 51.9%, ATC 70.8%, MAH 100%.",
-    "coverage.gap.lv": "Data terbuka ZVA HumanProducts (peringkat pek, dikumpulkan mengikut nombor pendaftaran) — daftar, bukan senarai apa yang dijual sekarang. Sumber: ZVA, CC0 1.0, 2026-11-11.",
+    "coverage.gap.jp": "Hanya item senarai harga NHI (薬価基準) — bukan pangkalan data pendaftaran dan bukan bukti bekalan semasa. Sumber: MHLW (厚生労働省), PDL 1.0, 2026-12-15.",
+    "coverage.gap.kr": "HIRA 약가마스터 (induk harga ubat, senarai harga insurans perubatan) melalui data.go.kr di bawah KOGL Type 1 (공공누리 제1유형, atribusi; penggunaan komersial dan adaptasi dibenarkan) — atribusi: Health Insurance Review & Assessment Service (HIRA); data sehingga 2026-11-30. Ini senarai harga pembayaran balik, bukan daftar Korea penuh: tiada 허가번호 (nombor pendaftaran; kod item 품목기준코드 bukan nombor kelulusan) dan tiada status jualan. Status hanya «dalam senarai harga» (aktif, 65,306) atau «tidak diketahui» (32,662, dengan 취소일자 sebenar): tarikh pembatalan bermaksud «tidak lagi dalam senarai harga», BUKAN kelulusan ditarik balik. Lajur «Bahan dipetakan» mengira item dengan rekod bahan (51.2% — kod bahan HIRA meliputi kira-kira 51% item); daripada baris bahan itu, 99.7% sepadan dengan induk bahan sedia ada. Pek 96.3%, bentuk dos berstruktur 51.2%, ATC 70.8%, MAH 100%.",
+    "coverage.gap.lv": "Data terbuka ZVA HumanProducts (peringkat pek, dikumpulkan mengikut nombor pendaftaran) — daftar, bukan senarai apa yang dijual sekarang. Sumber: ZVA, CC0 1.0, 2026-12-16.",
     "coverage.gap.mx": "Lesen sumber masih menunggu pengesahan; pendaftaran lama turut disertakan.",
-    "coverage.gap.my": "Data terbuka NPRA / Kementerian Kesihatan Malaysia (produk QUEST3+ diluluskan + dibatalkan) di bawah CC BY 4.0 — atribusi: NPRA / data.gov.my; rekod pentadbiran sahaja, bukan senarai jualan semasa; data sehingga 2026-11-18 (29,956 rekod: 28,333 diluluskan + 1,623 dibatalkan).",
-    "coverage.gap.no": "DMP FEST 2.5.1 (perkhidmatan data rantaian preskripsi, bukan daftar penuh; lapisan jenama + pek) di bawah NLOD 2.0 — atribusi: Agensi Produk Perubatan Norway (DMP), perubahan dinyatakan; data sehingga 2026-11-10 (8,985 jenama / 10,867 pek). Sumber mempunyai satu nilai status (aktif); dihentikan/ditarik balik disimpulkan daripada penanda peringkat pek, bukan medan status rasmi. Tiada nombor pendaftaran (hanya nombor pesanan dan kod bar).",
+    "coverage.gap.my": "Data terbuka NPRA / Kementerian Kesihatan Malaysia (produk QUEST3+ diluluskan + dibatalkan) di bawah CC BY 4.0 — atribusi: NPRA / data.gov.my; rekod pentadbiran sahaja, bukan senarai jualan semasa; data sehingga 2026-12-15 (30,006 rekod: 28,378 diluluskan + 1,628 dibatalkan).",
+    "coverage.gap.no": "DMP FEST 2.5.1 (perkhidmatan data rantaian preskripsi, bukan daftar penuh; lapisan jenama + pek) di bawah NLOD 2.0 — atribusi: Agensi Produk Perubatan Norway (DMP), perubahan dinyatakan; data sehingga 2026-12-08 (9,010 jenama / 10,877 pek). Sumber mempunyai satu nilai status (aktif); dihentikan/ditarik balik disimpulkan daripada penanda peringkat pek, bukan medan status rasmi. Tiada nombor pendaftaran (hanya nombor pesanan dan kod bar).",
     "coverage.gap.sg": "Penyenaraian berdaftar tidak membuktikan bekalan semasa.",
     "coverage.gap.tw": "Kekuatan dihuraikan daripada nama produk; keyakinan terhad.",
     "coverage.gap.us": "Sumber openFDA penuh; karya kerajaan AS domain awam.",
@@ -8272,26 +8063,26 @@ MARKET_EXTRA_I18N: dict[str, dict[str, str]] = {
         "lv": 'Malaizija',
     },
     "coverage.gap.my": {
-        "en": 'NPRA / Ministry of Health Malaysia open data (QUEST3+ approved + cancelled products) under CC BY 4.0 — attribution: NPRA / data.gov.my; administrative records only, not a current-sale list; data as of 2026-11-18 (29,956 records: 28,333 approved + 1,623 cancelled).',
-        "es": 'datos abiertos de la NPRA / Ministerio de Salud de Malasia (productos aprobados y cancelados de QUEST3+) bajo CC BY 4.0 — atribución: NPRA / data.gov.my; solo registros administrativos, no una lista de venta actual; datos al 2026-11-18 (29.956 registros: 28.333 aprobados + 1.623 cancelados).',
-        "zh": '仅收 NPRA（马来西亚卫生部）开放数据（QUEST3+ 已批准 + 已注销产品），CC BY 4.0、署名 NPRA / data.gov.my；行政记录，不是在售清单；数据截至 2026-11-18（29,956 条 = 28,333 已批准 + 1,623 已注销）。',
-        "zh-Hant": '僅收 NPRA（馬來西亞衛生部）開放資料（QUEST3+ 已批准 + 已註銷產品），CC BY 4.0、署名 NPRA / data.gov.my；行政紀錄，不是在售清單；資料截至 2026-11-18（29,956 筆 = 28,333 已批准 + 1,623 已註銷）。',
-        "fr": 'données ouvertes de la NPRA / ministère de la Santé de Malaisie (produits approuvés et annulés QUEST3+) sous CC BY 4.0 — attribution : NPRA / data.gov.my ; registres administratifs uniquement, pas une liste de vente actuelle ; données au 2026-11-18 (29 956 enregistrements : 28 333 approuvés + 1 623 annulés).',
-        "ko": '말레이시아 보건부 NPRA 공개 데이터(QUEST3+ 승인·취소 제품), CC BY 4.0, 출처 표기 NPRA / data.gov.my; 행정 기록일 뿐 현재 판매 목록이 아님; 데이터 기준일 2026-11-18 (29,956건 = 승인 28,333 + 취소 1,623).',
-        "ja": 'マレーシア保健省 NPRA の公開データ（QUEST3+ 承認・取消製品）、CC BY 4.0・出典表示 NPRA / data.gov.my。行政記録であり現在の販売リストではありません。データ基準日 2026-11-18（29,956 件＝承認 28,333＋取消 1,623）。',
-        "cs": 'otevřená data NPRA / Ministerstva zdravotnictví Malajsie (schválené i zrušené produkty QUEST3+) pod CC BY 4.0 — uvedení zdroje: NPRA / data.gov.my; jde o administrativní záznamy, nikoli seznam aktuálně prodávaných přípravků; data k 2026-11-18 (29 956 záznamů: 28 333 schválených + 1 623 zrušených).',
-        "lv": 'NPRA / Malaizijas Veselības ministrijas atvērtie dati (QUEST3+ apstiprinātie un atceltie produkti) saskaņā ar CC BY 4.0 — norāde: NPRA / data.gov.my; tie ir administratīvi ieraksti, nevis aktuālais pārdošanas saraksts; dati uz 2026-11-18 (29 956 ieraksti: 28 333 apstiprināti + 1 623 atcelti).',
+        "en": "NPRA / Ministry of Health Malaysia open data (QUEST3+ approved + cancelled products) under CC BY 4.0 — attribution: NPRA / data.gov.my; administrative records only, not a current-sale list; data as of 2026-12-15 (30,006 records: 28,378 approved + 1,628 cancelled).",
+        "es": "datos abiertos de la NPRA / Ministerio de Salud de Malasia (productos aprobados y cancelados de QUEST3+) bajo CC BY 4.0 — atribución: NPRA / data.gov.my; solo registros administrativos, no una lista de venta actual; datos al 2026-12-15 (30.006 registros: 28.378 aprobados + 1.628 cancelados).",
+        "zh": "仅收 NPRA（马来西亚卫生部）开放数据（QUEST3+ 已批准 + 已注销产品），CC BY 4.0、署名 NPRA / data.gov.my；行政记录，不是在售清单；数据截至 2026-12-15（30,006 条 = 28,378 已批准 + 1,628 已注销）。",
+        "zh-Hant": "僅收 NPRA（馬來西亞衛生部）開放資料（QUEST3+ 已批准 + 已註銷產品），CC BY 4.0、署名 NPRA / data.gov.my；行政紀錄，不是在售清單；資料截至 2026-12-15（30,006 筆 = 28,378 已批准 + 1,628 已註銷）。",
+        "fr": "données ouvertes de la NPRA / ministère de la Santé de Malaisie (produits approuvés et annulés QUEST3+) sous CC BY 4.0 — attribution : NPRA / data.gov.my ; registres administratifs uniquement, pas une liste de vente actuelle ; données au 2026-12-15 (30 006 enregistrements : 28 378 approuvés + 1 628 annulés).",
+        "ko": "말레이시아 보건부 NPRA 공개 데이터(QUEST3+ 승인·취소 제품), CC BY 4.0, 출처 표기 NPRA / data.gov.my; 행정 기록일 뿐 현재 판매 목록이 아님; 데이터 기준일 2026-12-15 (30,006건 = 승인 28,378 + 취소 1,628).",
+        "ja": "マレーシア保健省 NPRA の公開データ（QUEST3+ 承認・取消製品）、CC BY 4.0・出典表示 NPRA / data.gov.my。行政記録であり現在の販売リストではありません。データ基準日 2026-12-15（30,006 件＝承認 28,378＋取消 1,628）。",
+        "cs": "otevřená data NPRA / Ministerstva zdravotnictví Malajsie (schválené i zrušené produkty QUEST3+) pod CC BY 4.0 — uvedení zdroje: NPRA / data.gov.my; jde o administrativní záznamy, nikoli seznam aktuálně prodávaných přípravků; data k 2026-12-15 (30 006 záznamů: 28 378 schválených + 1 628 zrušených).",
+        "lv": "NPRA / Malaizijas Veselības ministrijas atvērtie dati (QUEST3+ apstiprinātie un atceltie produkti) saskaņā ar CC BY 4.0 — norāde: NPRA / data.gov.my; tie ir administratīvi ieraksti, nevis aktuālais pārdošanas saraksts; dati uz 2026-12-15 (30 006 ieraksti: 28 378 apstiprināti + 1 628 atcelti).",
     },
     "about.my_source": {
-        "en": '<p class="sub"><b>Malaysia 马来西亚</b>: NPRA / Ministry of Health Malaysia — <b>Approved / Cancelled Pharmaceutical Products</b> (QUEST3+ administrative records) published via <b>data.gov.my</b> under <b>CC BY 4.0</b> (attribution: NPRA / data.gov.my, no implied endorsement). Data as of <b>2026-11-18</b> (snapshot 2026-11-20): <b>29,956</b> products = <b>28,333 approved</b> + <b>1,623 cancelled</b> (status and cancellation dates kept). Fact fields only (brand name, ingredients and strength where the source encodes them, dosage form, registration number, MAH, status); traditional/natural products are <b>not force-mapped</b> to Western INNs; SPC/leaflets are never taken or republished. An entry in the register does not prove current supply.</p>',
-        "es": '<p class="sub"><b>Malasia 马来西亚</b>: NPRA / Ministerio de Salud de Malasia — <b>productos farmacéuticos aprobados / cancelados</b> (registros administrativos QUEST3+) publicados vía <b>data.gov.my</b> bajo <b>CC BY 4.0</b> (atribución: NPRA / data.gov.my, sin implicar respaldo). Datos al <b>2026-11-18</b> (instantánea 2026-11-20): <b>29.956</b> productos = <b>28.333 aprobados</b> + <b>1.623 cancelados</b> (se conservan estado y fecha de cancelación). Solo campos fácticos (nombre comercial, ingredientes y concentración cuando la fuente los codifica, forma farmacéutica, número de registro, MAH, estado); los productos tradicionales/naturales <b>no se mapean a la fuerza</b> a INN occidentales; los SPC/prospectos no se recogen ni se republican. Estar en el registro no demuestra suministro actual.</p>',
-        "zh": '<p class="sub"><b>马来西亚</b>：马来西亚卫生部 NPRA 的「已批准 / 已注销药品清单」（QUEST3+ 行政记录），经 <b>data.gov.my</b> 发布，许可 <b>CC BY 4.0</b>（署名 NPRA / data.gov.my，不得暗示其背书）。数据截至 <b>2026-11-18</b>（快照 2026-11-20）：<b>29,956</b> 条 = <b>28,333 已批准</b> + <b>1,623 已注销</b>（保留状态与注销日期）。只存事实字段（商品名、来源里编码了的成分与含量、剂型、注册号、MAH、状态）；天然产品/保健品<b>不强行映射</b>西药 INN；SPC/说明书不取不发布。「登记在册」不等于「当前在售」。</p>',
-        "zh-Hant": '<p class="sub"><b>馬來西亞</b>：馬來西亞衛生部 NPRA 的「已批准 / 已註銷藥品清單」（QUEST3+ 行政紀錄），經 <b>data.gov.my</b> 發布，授權 <b>CC BY 4.0</b>（署名 NPRA / data.gov.my，不得暗示其背書）。資料截至 <b>2026-11-18</b>（快照 2026-11-20）：<b>29,956</b> 筆 = <b>28,333 已批准</b> + <b>1,623 已註銷</b>（保留狀態與註銷日期）。只存事實欄位（商品名、來源中已編碼的成分與含量、劑型、註冊號、MAH、狀態）；天然產品/保健品<b>不強行映射</b>西藥 INN；SPC/說明書不取不發布。「登記在冊」不等於「目前在售」。</p>',
-        "fr": '<p class="sub"><b>Malaisie 马来西亚</b> : NPRA / ministère de la Santé de Malaisie — <b>produits pharmaceutiques approuvés / annulés</b> (registres administratifs QUEST3+), publiés via <b>data.gov.my</b> sous <b>CC BY 4.0</b> (attribution : NPRA / data.gov.my, sans implication d\'approbation). Données au <b>2026-11-18</b> (instantané 2026-11-20) : <b>29 956</b> produits = <b>28 333 approuvés</b> + <b>1 623 annulés</b> (statut et date d\'annulation conservés). Champs factuels uniquement (nom commercial, ingrédients et dosage lorsque la source les encode, forme, numéro d\'enregistrement, MAH, statut) ; les produits traditionnels/naturels ne sont <b>pas mappés de force</b> vers des INN occidentaux ; les SPC/notices ne sont ni collectés ni republiés. Figurer au registre ne prouve pas une commercialisation actuelle.</p>',
-        "ko": '<p class="sub"><b>말레이시아</b>: 말레이시아 보건부 NPRA의 <b>승인/취소 의약품 목록</b>(QUEST3+ 행정 기록)을 <b>data.gov.my</b>를 통해 공개, 라이선스 <b>CC BY 4.0</b>(출처 표기: NPRA / data.gov.my, 보증을 암시하지 않음). 데이터 기준일 <b>2026-11-18</b>(스냅샷 2026-11-20): <b>29,956</b>개 = <b>승인 28,333</b> + <b>취소 1,623</b>(상태·취소일 보존). 사실 항목만(제품명, 출처에 인코딩된 성분·함량, 제형, 등록번호, MAH, 상태); 천연/건강기능 제품은 서구 INN으로 <b>강제 매핑하지 않음</b>; SPC/설명서는 수집·재배포하지 않음. 등록부 등재가 현재 판매를 뜻하지는 않습니다.</p>',
-        "ja": '<p class="sub"><b>マレーシア</b>：マレーシア保健省 NPRA の「承認済み／取消済み医薬品リスト」（QUEST3+ の行政記録）を <b>data.gov.my</b> 経由で公開、ライセンス <b>CC BY 4.0</b>（出典表示：NPRA / data.gov.my、推奨を暗示しません）。データ基準日 <b>2026-11-18</b>（スナップショット 2026-11-20）：<b>29,956</b> 件＝<b>承認 28,333</b>＋<b>取消 1,623</b>（状態と取消日を保持）。事実項目のみ（製品名、出典がコード化している成分・含量、剤形、登録番号、MAH、状態）。天然・健康食品は西欧 INN に<b>無理に対応付けません</b>。SPC／添付文書は取得・再配布しません。登録簿への記載は現在の供給を証明しません。</p>',
-        "cs": '<p class="sub"><b>Malajsie 马来西亚</b>: NPRA / Ministerstvo zdravotnictví Malajsie — <b>schválené / zrušené léčivé přípravky</b> (administrativní záznamy QUEST3+), zveřejněné přes <b>data.gov.my</b> pod <b>CC BY 4.0</b> (uvedení zdroje: NPRA / data.gov.my, bez naznačení schválení). Data k <b>2026-11-18</b> (snapshot 2026-11-20): <b>29 956</b> produktů = <b>28 333 schválených</b> + <b>1 623 zrušených</b> (stav a datum zrušení zachovány). Pouze faktické údaje (název, složky a síla, pokud je zdroj kóduje, léková forma, registrační číslo, MAH, stav); tradiční/přírodní produkty se <b>nepřevádějí násilně</b> na západní INN; SPC/příbalové letáky se nesbírají ani nezveřejňují. Zápis v registru neprokazuje současné dodávky.</p>',
-        "lv": '<p class="sub"><b>Malaizija 马来西亚</b>: NPRA / Malaizijas Veselības ministrija — <b>apstiprinātie / atceltie medikamenti</b> (QUEST3+ administratīvie ieraksti), publicēti ar <b>data.gov.my</b> starpniecību saskaņā ar <b>CC BY 4.0</b> (norāde: NPRA / data.gov.my, bez apstiprinājuma implicēšanas). Dati uz <b>2026-11-18</b> (snapshot 2026-11-20): <b>29 956</b> produkti = <b>28 333 apstiprināti</b> + <b>1 623 atcelti</b> (statuss un atcelšanas datums saglabāti). Tikai faktiskie lauki (nosaukums, sastāvdaļas un stiprums, ja avots tos kodē, zāļu forma, reģistrācijas numurs, MAH, statuss); tradicionālie/dabiskie produkti <b>netiek piespiedu kārtā</b> kartēti uz Rietumu INN; SPC/lietošanas instrukcijas netiek iegūtas un nepārpublicētas. Ieraksts reģistrā nepierāda pašreizēju piegādi.</p>',
+        "en": "<p class=\"sub\"><b>Malaysia 马来西亚</b>: NPRA / Ministry of Health Malaysia — <b>Approved / Cancelled Pharmaceutical Products</b> (QUEST3+ administrative records) published via <b>data.gov.my</b> under <b>CC BY 4.0</b> (attribution: NPRA / data.gov.my, no implied endorsement). Data as of <b>2026-12-15</b> (snapshot 2026-12-17): <b>30,006</b> products = <b>28,378 approved</b> + <b>1,628 cancelled</b> (status and cancellation dates kept). Fact fields only (brand name, ingredients and strength where the source encodes them, dosage form, registration number, MAH, status); traditional/natural products are <b>not force-mapped</b> to Western INNs; SPC/leaflets are never taken or republished. An entry in the register does not prove current supply.</p>",
+        "es": "<p class=\"sub\"><b>Malasia 马来西亚</b>: NPRA / Ministerio de Salud de Malasia — <b>productos farmacéuticos aprobados / cancelados</b> (registros administrativos QUEST3+) publicados vía <b>data.gov.my</b> bajo <b>CC BY 4.0</b> (atribución: NPRA / data.gov.my, sin implicar respaldo). Datos al <b>2026-12-15</b> (instantánea 2026-12-17): <b>30.006</b> productos = <b>28.378 aprobados</b> + <b>1.628 cancelados</b> (se conservan estado y fecha de cancelación). Solo campos fácticos (nombre comercial, ingredientes y concentración cuando la fuente los codifica, forma farmacéutica, número de registro, MAH, estado); los productos tradicionales/naturales <b>no se mapean a la fuerza</b> a INN occidentales; los SPC/prospectos no se recogen ni se republican. Estar en el registro no demuestra suministro actual.</p>",
+        "zh": "<p class=\"sub\"><b>马来西亚</b>：马来西亚卫生部 NPRA 的「已批准 / 已注销药品清单」（QUEST3+ 行政记录），经 <b>data.gov.my</b> 发布，许可 <b>CC BY 4.0</b>（署名 NPRA / data.gov.my，不得暗示其背书）。数据截至 <b>2026-12-15</b>（快照 2026-12-17）：<b>30,006</b> 条 = <b>28,378 已批准</b> + <b>1,628 已注销</b>（保留状态与注销日期）。只存事实字段（商品名、来源里编码了的成分与含量、剂型、注册号、MAH、状态）；天然产品/保健品<b>不强行映射</b>西药 INN；SPC/说明书不取不发布。「登记在册」不等于「当前在售」。</p>",
+        "zh-Hant": "<p class=\"sub\"><b>馬來西亞</b>：馬來西亞衛生部 NPRA 的「已批准 / 已註銷藥品清單」（QUEST3+ 行政紀錄），經 <b>data.gov.my</b> 發布，授權 <b>CC BY 4.0</b>（署名 NPRA / data.gov.my，不得暗示其背書）。資料截至 <b>2026-12-15</b>（快照 2026-12-17）：<b>30,006</b> 筆 = <b>28,378 已批准</b> + <b>1,628 已註銷</b>（保留狀態與註銷日期）。只存事實欄位（商品名、來源中已編碼的成分與含量、劑型、註冊號、MAH、狀態）；天然產品/保健品<b>不強行映射</b>西藥 INN；SPC/說明書不取不發布。「登記在冊」不等於「目前在售」。</p>",
+        "fr": "<p class=\"sub\"><b>Malaisie 马来西亚</b> : NPRA / ministère de la Santé de Malaisie — <b>produits pharmaceutiques approuvés / annulés</b> (registres administratifs QUEST3+), publiés via <b>data.gov.my</b> sous <b>CC BY 4.0</b> (attribution : NPRA / data.gov.my, sans implication d'approbation). Données au <b>2026-12-15</b> (instantané 2026-12-17) : <b>30 006</b> produits = <b>28 378 approuvés</b> + <b>1 628 annulés</b> (statut et date d'annulation conservés). Champs factuels uniquement (nom commercial, ingrédients et dosage lorsque la source les encode, forme, numéro d'enregistrement, MAH, statut) ; les produits traditionnels/naturels ne sont <b>pas mappés de force</b> vers des INN occidentaux ; les SPC/notices ne sont ni collectés ni republiés. Figurer au registre ne prouve pas une commercialisation actuelle.</p>",
+        "ko": "<p class=\"sub\"><b>말레이시아</b>: 말레이시아 보건부 NPRA의 <b>승인/취소 의약품 목록</b>(QUEST3+ 행정 기록)을 <b>data.gov.my</b>를 통해 공개, 라이선스 <b>CC BY 4.0</b>(출처 표기: NPRA / data.gov.my, 보증을 암시하지 않음). 데이터 기준일 <b>2026-12-15</b>(스냅샷 2026-12-17): <b>30,006</b>개 = <b>승인 28,378</b> + <b>취소 1,628</b>(상태·취소일 보존). 사실 항목만(제품명, 출처에 인코딩된 성분·함량, 제형, 등록번호, MAH, 상태); 천연/건강기능 제품은 서구 INN으로 <b>강제 매핑하지 않음</b>; SPC/설명서는 수집·재배포하지 않음. 등록부 등재가 현재 판매를 뜻하지는 않습니다.</p>",
+        "ja": "<p class=\"sub\"><b>マレーシア</b>：マレーシア保健省 NPRA の「承認済み／取消済み医薬品リスト」（QUEST3+ の行政記録）を <b>data.gov.my</b> 経由で公開、ライセンス <b>CC BY 4.0</b>（出典表示：NPRA / data.gov.my、推奨を暗示しません）。データ基準日 <b>2026-12-15</b>（スナップショット 2026-12-17）：<b>30,006</b> 件＝<b>承認 28,378</b>＋<b>取消 1,628</b>（状態と取消日を保持）。事実項目のみ（製品名、出典がコード化している成分・含量、剤形、登録番号、MAH、状態）。天然・健康食品は西欧 INN に<b>無理に対応付けません</b>。SPC／添付文書は取得・再配布しません。登録簿への記載は現在の供給を証明しません。</p>",
+        "cs": "<p class=\"sub\"><b>Malajsie 马来西亚</b>: NPRA / Ministerstvo zdravotnictví Malajsie — <b>schválené / zrušené léčivé přípravky</b> (administrativní záznamy QUEST3+), zveřejněné přes <b>data.gov.my</b> pod <b>CC BY 4.0</b> (uvedení zdroje: NPRA / data.gov.my, bez naznačení schválení). Data k <b>2026-12-15</b> (snapshot 2026-12-17): <b>30 006</b> produktů = <b>28 378 schválených</b> + <b>1 628 zrušených</b> (stav a datum zrušení zachovány). Pouze faktické údaje (název, složky a síla, pokud je zdroj kóduje, léková forma, registrační číslo, MAH, stav); tradiční/přírodní produkty se <b>nepřevádějí násilně</b> na západní INN; SPC/příbalové letáky se nesbírají ani nezveřejňují. Zápis v registru neprokazuje současné dodávky.</p>",
+        "lv": "<p class=\"sub\"><b>Malaizija 马来西亚</b>: NPRA / Malaizijas Veselības ministrija — <b>apstiprinātie / atceltie medikamenti</b> (QUEST3+ administratīvie ieraksti), publicēti ar <b>data.gov.my</b> starpniecību saskaņā ar <b>CC BY 4.0</b> (norāde: NPRA / data.gov.my, bez apstiprinājuma implicēšanas). Dati uz <b>2026-12-15</b> (snapshot 2026-12-17): <b>30 006</b> produkti = <b>28 378 apstiprināti</b> + <b>1 628 atcelti</b> (statuss un atcelšanas datums saglabāti). Tikai faktiskie lauki (nosaukums, sastāvdaļas un stiprums, ja avots tos kodē, zāļu forma, reģistrācijas numurs, MAH, statuss); tradicionālie/dabiskie produkti <b>netiek piespiedu kārtā</b> kartēti uz Rietumu INN; SPC/lietošanas instrukcijas netiek iegūtas un nepārpublicētas. Ieraksts reģistrā nepierāda pašreizēju piegādi.</p>",
     },
     # ── v1.1.0（NO，2026-11-22）：第 16 个市场挪威（DMP FEST 2.5.1 / NLOD 2.0）───────────
     # 与 MY 同型：只补这个市场要的 3 个键（市场名 / 覆盖页缺口说明 / About 来源段），
@@ -8309,192 +8100,26 @@ MARKET_EXTRA_I18N: dict[str, dict[str, str]] = {
         "lv": 'Norvēģija',
     },
     "coverage.gap.no": {
-        "en": ('DMP FEST 2.5.1 (prescription-chain data service, not a full register; brand + package '
-               'layers) under NLOD 2.0 — attribution: Norwegian Medical Products Agency (DMP), changes '
-               'indicated; data as of 2026-11-10 (8,985 brands / 10,867 packages). The source has a '
-               'single status value (active); discontinued/withdrawn are inferred from package-level '
-               'flags, not an official status field. No registration number (order number and barcode '
-               'only).'),
-        "es": ('DMP FEST 2.5.1 (servicio de datos de la cadena de prescripción, no un registro completo; '
-               'capas de marca + envase) bajo NLOD 2.0 — atribución: Agencia Noruega de Productos '
-               'Sanitarios (DMP), cambios indicados; datos al 2026-11-10 (8.985 marcas / 10.867 '
-               'envases). La fuente solo tiene un valor de estado (activo); la baja o retirada se infiere '
-               'de marcas a nivel de envase, no es un campo oficial. Sin número de registro (solo número '
-               'de pedido y código de barras).'),
-        "zh": ('仅收 DMP FEST 2.5.1（处方链数据服务，不是注册库全量；品牌 + 包装两层），NLOD 2.0、'
-               '署名挪威医疗产品管理局（DMP）并标明本站改动；数据截至 2026-11-10（8,985 条品牌 / '
-               '10,867 条包装）。状态：源只有「活动条目」一个值，停用/撤市只能由包装级标记推断'
-               '（不是官方状态字段）；也没有注册号（只有订货号与条码）。'),
-        "zh-Hant": ('僅收 DMP FEST 2.5.1（處方鏈資料服務，不是註冊庫全量；品牌 + 包裝兩層），NLOD 2.0、'
-                    '署名挪威醫療產品管理局（DMP）並標明本站改動；資料截至 2026-11-10（8,985 筆品牌 / '
-                    '10,867 筆包裝）。狀態：來源只有「活動條目」一個值，停用/撤市只能由包裝級標記推斷'
-                    '（不是官方狀態欄位）；也沒有註冊號（只有訂貨號與條碼）。'),
-        "fr": ("DMP FEST 2.5.1 (service de données de la chaîne de prescription, pas un registre "
-               "complet ; couches marque + conditionnement) sous NLOD 2.0 — attribution : Agence "
-               "norvégienne des produits médicaux (DMP), modifications indiquées ; données au "
-               "2026-11-10 (8 985 marques / 10 867 conditionnements). La source ne comporte qu'une seule "
-               "valeur de statut (actif) ; l'arrêt ou le retrait est déduit de marqueurs au niveau du "
-               "conditionnement, pas d'un champ officiel. Pas de numéro d'enregistrement (seulement "
-               "numéro de commande et code-barres)."),
-        "ko": ('DMP FEST 2.5.1(처방 체인 데이터 서비스, 등록부 전체가 아님; 브랜드 + 포장)을 NLOD 2.0으로 '
-               '수록 — 출처 표기: 노르웨이 의료제품청(DMP), 변경 사항 명시; 데이터 기준일 2026-11-10'
-               '(브랜드 8,985 / 포장 10,867). 상태 값은 출처에 "활성" 하나뿐이며, 단종·회수는 포장 단위 '
-               '표시에서 추론한 것(공식 상태 필드 아님)입니다. 등록번호도 없음(주문번호와 바코드만 있음).'),
-        "ja": ('DMP FEST 2.5.1（処方連鎖のデータサービスで、登録簿の全量ではありません。ブランド＋包装）を '
-               'NLOD 2.0 で収録 — 出典：ノルウェー医薬品庁（DMP）、改変を明示。データ基準日 2026-11-10'
-               '（ブランド 8,985／包装 10,867）。状態値は出典に「有効」の 1 種類のみで、中止・回収は'
-               '包装単位の表示から推定したもの（公式の状態項目ではありません）。登録番号もありません'
-               '（注文番号とバーコードのみ）。'),
-        "cs": ('DMP FEST 2.5.1 (datová služba předpisového řetězce, nikoli úplný registr; značky + balení) '
-               'pod NLOD 2.0 — uvedení zdroje: Norská agentura pro léčivé přípravky (DMP), změny uvedeny; '
-               'data k 2026-11-10 (8 985 značek / 10 867 balení). Zdroj má jedinou hodnotu stavu '
-               '(aktivní); ukončení/stažení lze odvodit jen z označení na úrovni balení, nejde o oficiální '
-               'pole stavu. Bez registračního čísla (jen objednací číslo a čárový kód).'),
-        "lv": ('DMP FEST 2.5.1 (receptes ķēdes datu serviss, nevis pilns reģistrs; zīmoli + iepakojumi) '
-               'saskaņā ar NLOD 2.0 — norāde: Norvēģijas Zāļu aģentūra (DMP), izmaiņas norādītas; dati uz '
-               '2026-11-10 (8 985 zīmoli / 10 867 iepakojumi). Avotā ir tikai viena statusa vērtība '
-               '(aktīvs); pārtraukšanu/izņemšanu var secināt tikai no iepakojuma līmeņa atzīmēm, tas nav '
-               'oficiāls statusa lauks. Nav reģistrācijas numura (tikai pasūtījuma numurs un svītrkods).'),
+        "en": ("DMP FEST 2.5.1 (prescription-chain data service, not a full register; brand + package layers) under NLOD 2.0 — attribution: Norwegian Medical Products Agency (DMP), changes indicated; data as of 2026-12-08 (9,010 brands / 10,877 packages). The source has a single status value (active); discontinued/withdrawn are inferred from package-level flags, not an official status field. No registration number (order number and barcode only)."),
+        "es": ("DMP FEST 2.5.1 (servicio de datos de la cadena de prescripción, no un registro completo; capas de marca + envase) bajo NLOD 2.0 — atribución: Agencia Noruega de Productos Sanitarios (DMP), cambios indicados; datos al 2026-12-08 (9.010 marcas / 10.877 envases). La fuente solo tiene un valor de estado (activo); la baja o retirada se infiere de marcas a nivel de envase, no es un campo oficial. Sin número de registro (solo número de pedido y código de barras)."),
+        "zh": ("仅收 DMP FEST 2.5.1（处方链数据服务，不是注册库全量；品牌 + 包装两层），NLOD 2.0、署名挪威医疗产品管理局（DMP）并标明本站改动；数据截至 2026-12-08（9,010 条品牌 / 10,877 条包装）。状态：源只有「活动条目」一个值，停用/撤市只能由包装级标记推断（不是官方状态字段）；也没有注册号（只有订货号与条码）。"),
+        "zh-Hant": ("僅收 DMP FEST 2.5.1（處方鏈資料服務，不是註冊庫全量；品牌 + 包裝兩層），NLOD 2.0、署名挪威醫療產品管理局（DMP）並標明本站改動；資料截至 2026-12-08（9,010 筆品牌 / 10,877 筆包裝）。狀態：來源只有「活動條目」一個值，停用/撤市只能由包裝級標記推斷（不是官方狀態欄位）；也沒有註冊號（只有訂貨號與條碼）。"),
+        "fr": ("DMP FEST 2.5.1 (service de données de la chaîne de prescription, pas un registre complet ; couches marque + conditionnement) sous NLOD 2.0 — attribution : Agence norvégienne des produits médicaux (DMP), modifications indiquées ; données au 2026-12-08 (9 010 marques / 10 877 conditionnements). La source ne comporte qu'une seule valeur de statut (actif) ; l'arrêt ou le retrait est déduit de marqueurs au niveau du conditionnement, pas d'un champ officiel. Pas de numéro d'enregistrement (seulement numéro de commande et code-barres)."),
+        "ko": ("DMP FEST 2.5.1(처방 체인 데이터 서비스, 등록부 전체가 아님; 브랜드 + 포장)을 NLOD 2.0으로 수록 — 출처 표기: 노르웨이 의료제품청(DMP), 변경 사항 명시; 데이터 기준일 2026-12-08(브랜드 9,010 / 포장 10,877). 상태 값은 출처에 \"활성\" 하나뿐이며, 단종·회수는 포장 단위 표시에서 추론한 것(공식 상태 필드 아님)입니다. 등록번호도 없음(주문번호와 바코드만 있음)."),
+        "ja": ("DMP FEST 2.5.1（処方連鎖のデータサービスで、登録簿の全量ではありません。ブランド＋包装）を NLOD 2.0 で収録 — 出典：ノルウェー医薬品庁（DMP）、改変を明示。データ基準日 2026-12-08（ブランド 9,010／包装 10,877）。状態値は出典に「有効」の 1 種類のみで、中止・回収は包装単位の表示から推定したもの（公式の状態項目ではありません）。登録番号もありません（注文番号とバーコードのみ）。"),
+        "cs": ("DMP FEST 2.5.1 (datová služba předpisového řetězce, nikoli úplný registr; značky + balení) pod NLOD 2.0 — uvedení zdroje: Norská agentura pro léčivé přípravky (DMP), změny uvedeny; data k 2026-12-08 (9 010 značek / 10 877 balení). Zdroj má jedinou hodnotu stavu (aktivní); ukončení/stažení lze odvodit jen z označení na úrovni balení, nejde o oficiální pole stavu. Bez registračního čísla (jen objednací číslo a čárový kód)."),
+        "lv": ("DMP FEST 2.5.1 (receptes ķēdes datu serviss, nevis pilns reģistrs; zīmoli + iepakojumi) saskaņā ar NLOD 2.0 — norāde: Norvēģijas Zāļu aģentūra (DMP), izmaiņas norādītas; dati uz 2026-12-08 (9 010 zīmoli / 10 877 iepakojumi). Avotā ir tikai viena statusa vērtība (aktīvs); pārtraukšanu/izņemšanu var secināt tikai no iepakojuma līmeņa atzīmēm, tas nav oficiāls statusa lauks. Nav reģistrācijas numura (tikai pasūtījuma numurs un svītrkods)."),
     },
     "about.no_source": {
-        "en": ('<p class="sub"><b>Norway 挪威</b>: DMP (Direktoratet for medisinske produkter / '
-               'Norwegian Medical Products Agency; earlier English abbreviation NOMA) — <b>FEST 2.5.1</b> '
-               '“Rekvirent-uttrekk” (brand LegemiddelMerkevare + package Legemiddelpakning layers) '
-               'under <b>NLOD 2.0</b>; attribution: <i>Contains data under the Norwegian Licence for '
-               'Open Government Data (NLOD 2.0) distributed by the Norwegian Medical Products Agency '
-               '(DMP). Changes have been made by DrugCrossRef (normalisation of ingredient names, '
-               'strengths and dosage forms).</i> Data as of <b>2026-11-10</b>. <b>FEST is a '
-               'prescription-chain data service, not the full register</b>: the source publishes a '
-               'single status value (active) and discontinued/withdrawn are inferred from package-level '
-               'flags, not an official status field; there is <b>no registration number</b> (order number '
-               'and barcode only). Facts only (brand name, ingredients and strength, dosage form, pack '
-               'size, MAH, status); package prices and SmPC texts are not stored. '
-               '<a href="https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/'
-               'electronic-prescription-support-system-fest">FEST at DMP</a> · '
-               '<a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>.</p>'),
-        "es": ('<p class="sub"><b>Noruega 挪威</b>: DMP (Direktoratet for medisinske produkter / Agencia '
-               'Noruega de Productos Sanitarios; antes NOMA) — <b>FEST 2.5.1</b> «Rekvirent-uttrekk» '
-               '(capas de marca LegemiddelMerkevare + envase Legemiddelpakning) bajo <b>NLOD 2.0</b>; '
-               'atribución: <i>Contiene datos bajo la Licencia Noruega para Datos del Sector Público '
-               'Abiertos (NLOD 2.0) distribuidos por la Agencia Noruega de Productos Sanitarios (DMP). '
-               'DrugCrossRef ha realizado cambios (normalización de nombres de principios activos, '
-               'concentraciones y formas farmacéuticas).</i> Datos al <b>2026-11-10</b>. <b>FEST es un '
-               'servicio de datos de la cadena de prescripción, no el registro completo</b>: publica un '
-               'único valor de estado (activo), y la baja o retirada se infiere de marcas a nivel de '
-               'envase (no es un campo oficial); <b>no tiene número de registro</b> (solo número de '
-               'pedido y código de barras). Solo campos fácticos (nombre comercial, principios activos y '
-               'concentración, forma farmacéutica, tamaño de envase, MAH, estado); no se almacenan precios '
-               'de envase ni textos de SmPC. '
-               '<a href="https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/'
-               'electronic-prescription-support-system-fest">FEST en DMP</a> · '
-               '<a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>.</p>'),
-        "zh": ('<p class="sub"><b>挪威</b>：挪威医疗产品管理局（DMP，Direktoratet for medisinske '
-               'produkter；英文页旧缩写 NOMA）的 <b>FEST 2.5.1</b>「Rekvirent-uttrekk」（品牌 '
-               'LegemiddelMerkevare + 包装 Legemiddelpakning 两层），许可 <b>NLOD 2.0</b>（挪威政府开放'
-               '数据许可，可复制/修改/再分发/商用，须署名并标明修改）；署名原文：<i>Contains data under '
-               'the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian '
-               'Medical Products Agency (DMP). Changes have been made by DrugCrossRef (normalisation of '
-               'ingredient names, strengths and dosage forms).</i> 数据截至 <b>2026-11-10</b>。'
-               '<b>FEST 是处方链数据服务，不是注册库全量</b>：源只有「活动条目」一个状态值，停用/撤市'
-               '只能由包装级标记推断（不是官方状态字段）；且<b>没有注册号</b>（只有订货号与条码）。只存'
-               '事实字段（商品名、成分与含量、剂型、包装规格、MAH、状态）；不存包装价格与 SmPC 正文。'
-               '<a href="https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/'
-               'electronic-prescription-support-system-fest">DMP FEST</a> · '
-               '<a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>。</p>'),
-        "zh-Hant": ('<p class="sub"><b>挪威</b>：挪威醫療產品管理局（DMP，Direktoratet for medisinske '
-                    'produkter；英文頁舊縮寫 NOMA）的 <b>FEST 2.5.1</b>「Rekvirent-uttrekk」（品牌 '
-                    'LegemiddelMerkevare + 包裝 Legemiddelpakning 兩層），授權 <b>NLOD 2.0</b>（挪威政府'
-                    '開放資料授權，可複製/修改/再散佈/商用，須署名並標明修改）；署名原文：<i>Contains '
-                    'data under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by '
-                    'the Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef '
-                    '(normalisation of ingredient names, strengths and dosage forms).</i> 資料截至 '
-                    '<b>2026-11-10</b>。<b>FEST 是處方鏈資料服務，不是註冊庫全量</b>：來源只有「活動條目」'
-                    '一個狀態值，停用/撤市只能由包裝級標記推斷（不是官方狀態欄位）；且<b>沒有註冊號</b>'
-                    '（只有訂貨號與條碼）。只存事實欄位（商品名、成分與含量、劑型、包裝規格、MAH、狀態）；'
-                    '不存包裝價格與 SmPC 正文。'
-                    '<a href="https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/'
-                    'electronic-prescription-support-system-fest">DMP FEST</a> · '
-                    '<a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>。</p>'),
-        "fr": ('<p class="sub"><b>Norvège 挪威</b> : DMP (Direktoratet for medisinske produkter / Agence '
-               'norvégienne des produits médicaux ; ancien sigle NOMA) — <b>FEST 2.5.1</b> « '
-               'Rekvirent-uttrekk » (couches marque LegemiddelMerkevare + conditionnement '
-               'Legemiddelpakning) sous <b>NLOD 2.0</b> ; attribution : <i>Contains data under the '
-               'Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian '
-               'Medical Products Agency (DMP). Changes have been made by DrugCrossRef (normalisation of '
-               'ingredient names, strengths and dosage forms).</i> Données au <b>2026-11-10</b>. '
-               '<b>FEST est un service de données de la chaîne de prescription, pas le registre '
-               'complet</b> : la source ne comporte qu’une seule valeur de statut (actif) ; l’arrêt ou le '
-               'retrait est déduit de marqueurs au niveau du conditionnement, pas d’un champ officiel, et '
-               'il n’y a <b>pas de numéro d’enregistrement</b> (seulement numéro de commande et '
-               'code-barres). Champs factuels uniquement (nom commercial, principes actifs et dosage, '
-               'forme, taille du conditionnement, MAH, statut) ; les prix et les textes de SmPC ne sont '
-               'pas stockés. '
-               '<a href="https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/'
-               'electronic-prescription-support-system-fest">FEST chez DMP</a> · '
-               '<a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>.</p>'),
-        "ko": ('<p class="sub"><b>노르웨이 挪威</b>: 노르웨이 의료제품청(DMP, Direktoratet for medisinske '
-               'produkter; 영어 페이지의 옛 약칭 NOMA)의 <b>FEST 2.5.1</b>「Rekvirent-uttrekk」(브랜드 '
-               'LegemiddelMerkevare + 포장 Legemiddelpakning 두 계층), 라이선스 <b>NLOD 2.0</b>(노르웨이 '
-               '공공데이터 개방 라이선스, 복제·수정·재배포·상업적 이용 허용, 출처 표기와 변경 명시 필요); '
-               '출처 표기 원문: <i>Contains data under the Norwegian Licence for Open Government Data '
-               '(NLOD 2.0) distributed by the Norwegian Medical Products Agency (DMP). Changes have been '
-               'made by DrugCrossRef (normalisation of ingredient names, strengths and dosage forms).</i> '
-               '데이터 기준일 <b>2026-11-10</b>. <b>FEST는 처방 체인 데이터 서비스이며 등록부 전체가 '
-               '아닙니다</b>: 출처의 상태 값은 "활성" 하나뿐이고, 단종·회수는 포장 단위 표시에서 추론한 '
-               '것(공식 상태 필드 아님)이며 <b>등록번호가 없습니다</b>(주문번호와 바코드만 있음). 사실 '
-               '항목만 저장합니다(제품명, 성분·함량, 제형, 포장 규격, MAH, 상태); 포장 가격과 SmPC 전문은 '
-               '저장하지 않습니다. '
-               '<a href="https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/'
-               'electronic-prescription-support-system-fest">DMP FEST</a> · '
-               '<a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>.</p>'),
-        "ja": ('<p class="sub"><b>ノルウェー 挪威</b>：ノルウェー医薬品庁（DMP、Direktoratet for '
-               'medisinske produkter。英語ページの旧略称 NOMA）の <b>FEST 2.5.1</b>「Rekvirent-uttrekk」'
-               '（ブランド LegemiddelMerkevare ＋ 包装 Legemiddelpakning の 2 層）、ライセンス '
-               '<b>NLOD 2.0</b>（ノルウェー政府オープンデータライセンス。複製・改変・再配布・商用利用'
-               '可、出典表示と改変の明示が必要）。出典表示の原文：<i>Contains data under the Norwegian '
-               'Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian Medical Products '
-               'Agency (DMP). Changes have been made by DrugCrossRef (normalisation of ingredient names, '
-               'strengths and dosage forms).</i> データ基準日 <b>2026-11-10</b>。<b>FEST は処方連鎖の'
-               'データサービスであり、登録簿の全量ではありません</b>：出典の状態値は「有効」の 1 種類'
-               'のみで、中止・回収は包装単位の表示から推定したもの（公式の状態項目ではありません）。'
-               '<b>登録番号もありません</b>（注文番号とバーコードのみ）。事実項目のみを保存します'
-               '（製品名、成分・含量、剤形、包装規格、MAH、状態）。包装価格と SmPC 本文は保存しません。'
-               '<a href="https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/'
-               'electronic-prescription-support-system-fest">DMP FEST</a> · '
-               '<a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>。</p>'),
-        "cs": ('<p class="sub"><b>Norsko 挪威</b>: DMP (Direktoratet for medisinske produkter / Norská '
-               'agentura pro léčivé přípravky; dříve NOMA) — <b>FEST 2.5.1</b> „Rekvirent-uttrekk" '
-               '(vrstvy značka LegemiddelMerkevare + balení Legemiddelpakning) pod <b>NLOD 2.0</b> '
-               '(norská licence pro otevřená veřejná data; kopírování, úpravy, další šíření a komerční '
-               'užití povoleno, nutné uvedení zdroje a označení změn); uvedení zdroje: <i>Contains data '
-               'under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the '
-               'Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef '
-               '(normalisation of ingredient names, strengths and dosage forms).</i> Data k '
-               '<b>2026-11-10</b>. <b>FEST je datová služba předpisového řetězce, nikoli úplný '
-               'registr</b>: zveřejňuje jedinou hodnotu stavu (aktivní); ukončení/stažení lze odvodit jen '
-               'z označení na úrovni balení, nejde o oficiální pole stavu, a nemá <b>registrační číslo</b> '
-               '(jen objednací číslo a čárový kód). Pouze faktické údaje (název, účinné látky a síla, '
-               'léková forma, velikost balení, MAH, stav); ceny balení a texty SmPC se neukládají. '
-               '<a href="https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/'
-               'electronic-prescription-support-system-fest">FEST na DMP</a> · '
-               '<a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>.</p>'),
-        "lv": ('<p class="sub"><b>Norvēģija 挪威</b>: DMP (Direktoratet for medisinske produkter / '
-               'Norvēģijas Zāļu aģentūra; agrāk NOMA) — <b>FEST 2.5.1</b> “Rekvirent-uttrekk” (zīmola '
-               'LegemiddelMerkevare + iepakojuma Legemiddelpakning slāņi) saskaņā ar <b>NLOD 2.0</b> '
-               '(Norvēģijas atvērto valsts datu licence: kopēšana, grozīšana, tālākizplatīšana un '
-               'komerciāla izmantošana atļauta, jānorāda avots un jāatzīmē izmaiņas); norāde: <i>Contains '
-               'data under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the '
-               'Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef '
-               '(normalisation of ingredient names, strengths and dosage forms).</i> Dati uz '
-               '<b>2026-11-10</b>. <b>FEST ir receptes ķēdes datu serviss, nevis pilns reģistrs</b>: '
-               'publicē tikai vienu statusa vērtību (aktīvs); pārtraukšanu/izņemšanu var secināt tikai no '
-               'iepakojuma līmeņa atzīmēm, tas nav oficiāls statusa lauks, un tajā nav '
-               '<b>reģistrācijas numura</b> (tikai pasūtījuma numurs un svītrkods). Tikai faktiskie lauki '
-               '(nosaukums, sastāvdaļas un stiprums, zāļu forma, iepakojuma lielums, MAH, statuss); '
-               'iepakojuma cenas un SmPC teksti netiek glabāti. '
-               '<a href="https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/'
-               'electronic-prescription-support-system-fest">FEST DMP vietnē</a> · '
-               '<a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>.</p>'),
+        "en": ("<p class=\"sub\"><b>Norway 挪威</b>: DMP (Direktoratet for medisinske produkter / Norwegian Medical Products Agency; earlier English abbreviation NOMA) — <b>FEST 2.5.1</b> “Rekvirent-uttrekk” (brand LegemiddelMerkevare + package Legemiddelpakning layers) under <b>NLOD 2.0</b>; attribution: <i>Contains data under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef (normalisation of ingredient names, strengths and dosage forms).</i> Data as of <b>2026-12-08</b>. <b>FEST is a prescription-chain data service, not the full register</b>: the source publishes a single status value (active) and discontinued/withdrawn are inferred from package-level flags, not an official status field; there is <b>no registration number</b> (order number and barcode only). Facts only (brand name, ingredients and strength, dosage form, pack size, MAH, status); package prices and SmPC texts are not stored. <a href=\"https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/electronic-prescription-support-system-fest\">FEST at DMP</a> · <a href=\"https://data.norge.no/nlod/en/2.0\">NLOD 2.0</a>.</p>"),
+        "es": ("<p class=\"sub\"><b>Noruega 挪威</b>: DMP (Direktoratet for medisinske produkter / Agencia Noruega de Productos Sanitarios; antes NOMA) — <b>FEST 2.5.1</b> «Rekvirent-uttrekk» (capas de marca LegemiddelMerkevare + envase Legemiddelpakning) bajo <b>NLOD 2.0</b>; atribución: <i>Contiene datos bajo la Licencia Noruega para Datos del Sector Público Abiertos (NLOD 2.0) distribuidos por la Agencia Noruega de Productos Sanitarios (DMP). DrugCrossRef ha realizado cambios (normalización de nombres de principios activos, concentraciones y formas farmacéuticas).</i> Datos al <b>2026-12-08</b>. <b>FEST es un servicio de datos de la cadena de prescripción, no el registro completo</b>: publica un único valor de estado (activo), y la baja o retirada se infiere de marcas a nivel de envase (no es un campo oficial); <b>no tiene número de registro</b> (solo número de pedido y código de barras). Solo campos fácticos (nombre comercial, principios activos y concentración, forma farmacéutica, tamaño de envase, MAH, estado); no se almacenan precios de envase ni textos de SmPC. <a href=\"https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/electronic-prescription-support-system-fest\">FEST en DMP</a> · <a href=\"https://data.norge.no/nlod/en/2.0\">NLOD 2.0</a>.</p>"),
+        "zh": ("<p class=\"sub\"><b>挪威</b>：挪威医疗产品管理局（DMP，Direktoratet for medisinske produkter；英文页旧缩写 NOMA）的 <b>FEST 2.5.1</b>「Rekvirent-uttrekk」（品牌 LegemiddelMerkevare + 包装 Legemiddelpakning 两层），许可 <b>NLOD 2.0</b>（挪威政府开放数据许可，可复制/修改/再分发/商用，须署名并标明修改）；署名原文：<i>Contains data under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef (normalisation of ingredient names, strengths and dosage forms).</i> 数据截至 <b>2026-12-08</b>。<b>FEST 是处方链数据服务，不是注册库全量</b>：源只有「活动条目」一个状态值，停用/撤市只能由包装级标记推断（不是官方状态字段）；且<b>没有注册号</b>（只有订货号与条码）。只存事实字段（商品名、成分与含量、剂型、包装规格、MAH、状态）；不存包装价格与 SmPC 正文。<a href=\"https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/electronic-prescription-support-system-fest\">DMP FEST</a> · <a href=\"https://data.norge.no/nlod/en/2.0\">NLOD 2.0</a>。</p>"),
+        "zh-Hant": ("<p class=\"sub\"><b>挪威</b>：挪威醫療產品管理局（DMP，Direktoratet for medisinske produkter；英文頁舊縮寫 NOMA）的 <b>FEST 2.5.1</b>「Rekvirent-uttrekk」（品牌 LegemiddelMerkevare + 包裝 Legemiddelpakning 兩層），授權 <b>NLOD 2.0</b>（挪威政府開放資料授權，可複製/修改/再散佈/商用，須署名並標明修改）；署名原文：<i>Contains data under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef (normalisation of ingredient names, strengths and dosage forms).</i> 資料截至 <b>2026-12-08</b>。<b>FEST 是處方鏈資料服務，不是註冊庫全量</b>：來源只有「活動條目」一個狀態值，停用/撤市只能由包裝級標記推斷（不是官方狀態欄位）；且<b>沒有註冊號</b>（只有訂貨號與條碼）。只存事實欄位（商品名、成分與含量、劑型、包裝規格、MAH、狀態）；不存包裝價格與 SmPC 正文。<a href=\"https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/electronic-prescription-support-system-fest\">DMP FEST</a> · <a href=\"https://data.norge.no/nlod/en/2.0\">NLOD 2.0</a>。</p>"),
+        "fr": ("<p class=\"sub\"><b>Norvège 挪威</b> : DMP (Direktoratet for medisinske produkter / Agence norvégienne des produits médicaux ; ancien sigle NOMA) — <b>FEST 2.5.1</b> « Rekvirent-uttrekk » (couches marque LegemiddelMerkevare + conditionnement Legemiddelpakning) sous <b>NLOD 2.0</b> ; attribution : <i>Contains data under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef (normalisation of ingredient names, strengths and dosage forms).</i> Données au <b>2026-12-08</b>. <b>FEST est un service de données de la chaîne de prescription, pas le registre complet</b> : la source ne comporte qu’une seule valeur de statut (actif) ; l’arrêt ou le retrait est déduit de marqueurs au niveau du conditionnement, pas d’un champ officiel, et il n’y a <b>pas de numéro d’enregistrement</b> (seulement numéro de commande et code-barres). Champs factuels uniquement (nom commercial, principes actifs et dosage, forme, taille du conditionnement, MAH, statut) ; les prix et les textes de SmPC ne sont pas stockés. <a href=\"https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/electronic-prescription-support-system-fest\">FEST chez DMP</a> · <a href=\"https://data.norge.no/nlod/en/2.0\">NLOD 2.0</a>.</p>"),
+        "ko": ("<p class=\"sub\"><b>노르웨이 挪威</b>: 노르웨이 의료제품청(DMP, Direktoratet for medisinske produkter; 영어 페이지의 옛 약칭 NOMA)의 <b>FEST 2.5.1</b>「Rekvirent-uttrekk」(브랜드 LegemiddelMerkevare + 포장 Legemiddelpakning 두 계층), 라이선스 <b>NLOD 2.0</b>(노르웨이 공공데이터 개방 라이선스, 복제·수정·재배포·상업적 이용 허용, 출처 표기와 변경 명시 필요); 출처 표기 원문: <i>Contains data under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef (normalisation of ingredient names, strengths and dosage forms).</i> 데이터 기준일 <b>2026-12-08</b>. <b>FEST는 처방 체인 데이터 서비스이며 등록부 전체가 아닙니다</b>: 출처의 상태 값은 \"활성\" 하나뿐이고, 단종·회수는 포장 단위 표시에서 추론한 것(공식 상태 필드 아님)이며 <b>등록번호가 없습니다</b>(주문번호와 바코드만 있음). 사실 항목만 저장합니다(제품명, 성분·함량, 제형, 포장 규격, MAH, 상태); 포장 가격과 SmPC 전문은 저장하지 않습니다. <a href=\"https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/electronic-prescription-support-system-fest\">DMP FEST</a> · <a href=\"https://data.norge.no/nlod/en/2.0\">NLOD 2.0</a>.</p>"),
+        "ja": ("<p class=\"sub\"><b>ノルウェー 挪威</b>：ノルウェー医薬品庁（DMP、Direktoratet for medisinske produkter。英語ページの旧略称 NOMA）の <b>FEST 2.5.1</b>「Rekvirent-uttrekk」（ブランド LegemiddelMerkevare ＋ 包装 Legemiddelpakning の 2 層）、ライセンス <b>NLOD 2.0</b>（ノルウェー政府オープンデータライセンス。複製・改変・再配布・商用利用可、出典表示と改変の明示が必要）。出典表示の原文：<i>Contains data under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef (normalisation of ingredient names, strengths and dosage forms).</i> データ基準日 <b>2026-12-08</b>。<b>FEST は処方連鎖のデータサービスであり、登録簿の全量ではありません</b>：出典の状態値は「有効」の 1 種類のみで、中止・回収は包装単位の表示から推定したもの（公式の状態項目ではありません）。<b>登録番号もありません</b>（注文番号とバーコードのみ）。事実項目のみを保存します（製品名、成分・含量、剤形、包装規格、MAH、状態）。包装価格と SmPC 本文は保存しません。<a href=\"https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/electronic-prescription-support-system-fest\">DMP FEST</a> · <a href=\"https://data.norge.no/nlod/en/2.0\">NLOD 2.0</a>。</p>"),
+        "cs": ("<p class=\"sub\"><b>Norsko 挪威</b>: DMP (Direktoratet for medisinske produkter / Norská agentura pro léčivé přípravky; dříve NOMA) — <b>FEST 2.5.1</b> „Rekvirent-uttrekk\" (vrstvy značka LegemiddelMerkevare + balení Legemiddelpakning) pod <b>NLOD 2.0</b> (norská licence pro otevřená veřejná data; kopírování, úpravy, další šíření a komerční užití povoleno, nutné uvedení zdroje a označení změn); uvedení zdroje: <i>Contains data under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef (normalisation of ingredient names, strengths and dosage forms).</i> Data k <b>2026-12-08</b>. <b>FEST je datová služba předpisového řetězce, nikoli úplný registr</b>: zveřejňuje jedinou hodnotu stavu (aktivní); ukončení/stažení lze odvodit jen z označení na úrovni balení, nejde o oficiální pole stavu, a nemá <b>registrační číslo</b> (jen objednací číslo a čárový kód). Pouze faktické údaje (název, účinné látky a síla, léková forma, velikost balení, MAH, stav); ceny balení a texty SmPC se neukládají. <a href=\"https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/electronic-prescription-support-system-fest\">FEST na DMP</a> · <a href=\"https://data.norge.no/nlod/en/2.0\">NLOD 2.0</a>.</p>"),
+        "lv": ("<p class=\"sub\"><b>Norvēģija 挪威</b>: DMP (Direktoratet for medisinske produkter / Norvēģijas Zāļu aģentūra; agrāk NOMA) — <b>FEST 2.5.1</b> “Rekvirent-uttrekk” (zīmola LegemiddelMerkevare + iepakojuma Legemiddelpakning slāņi) saskaņā ar <b>NLOD 2.0</b> (Norvēģijas atvērto valsts datu licence: kopēšana, grozīšana, tālākizplatīšana un komerciāla izmantošana atļauta, jānorāda avots un jāatzīmē izmaiņas); norāde: <i>Contains data under the Norwegian Licence for Open Government Data (NLOD 2.0) distributed by the Norwegian Medical Products Agency (DMP). Changes have been made by DrugCrossRef (normalisation of ingredient names, strengths and dosage forms).</i> Dati uz <b>2026-12-08</b>. <b>FEST ir receptes ķēdes datu serviss, nevis pilns reģistrs</b>: publicē tikai vienu statusa vērtību (aktīvs); pārtraukšanu/izņemšanu var secināt tikai no iepakojuma līmeņa atzīmēm, tas nav oficiāls statusa lauks, un tajā nav <b>reģistrācijas numura</b> (tikai pasūtījuma numurs un svītrkods). Tikai faktiskie lauki (nosaukums, sastāvdaļas un stiprums, zāļu forma, iepakojuma lielums, MAH, statuss); iepakojuma cenas un SmPC teksti netiek glabāti. <a href=\"https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/electronic-prescription-support-system-fest\">FEST DMP vietnē</a> · <a href=\"https://data.norge.no/nlod/en/2.0\">NLOD 2.0</a>.</p>"),
     },
     # ── v1.2.0（KR，2026-11-22）：第 17 个市场韩国（HIRA 약가마스터 / KOGL 제1유형）──────────
     "home.kr": {
@@ -8503,212 +8128,26 @@ MARKET_EXTRA_I18N: dict[str, dict[str, str]] = {
         "lv": 'Dienvidkoreja',
     },
     "coverage.gap.kr": {
-        "en": ('HIRA 약가마스터 (drug price master, medical-insurance price list) via data.go.kr '
-               'under KOGL Type 1 (공공누리 제1유형, attribution; commercial use and adaptation '
-               'allowed) — attribution: Health Insurance Review & Assessment Service (HIRA); data as of '
-               '2026-08-31. This is a reimbursement price list, not the full Korean register: no '
-               '허가번호 (registration number; the item code 품목기준코드 is not an approval number) and '
-               'no sale status. Status is only “in the price list” (active, 65,086) or “unknown” '
-               '(32,270, with a real 취소일자): a cancellation date means “no longer in the price '
-               'list”, NOT that the approval was withdrawn. The “Ingredient mapped” column counts items '
-               'with an ingredient record (51.9% — HIRA ingredient codes cover about 52% of items); of '
-               'those ingredient rows, 80.8% matched the existing substance master. Pack 96.3%, '
-               'structured dosage form 51.9%, ATC 70.8%, MAH 100%.'),
-        "es": ('HIRA 약가마스터 (lista de precios del seguro médico) vía data.go.kr bajo KOGL Tipo 1 '
-               '(공공누리 제1유형, atribución; uso comercial y adaptación permitidos) — atribución: '
-               'Health Insurance Review & Assessment Service (HIRA); datos al 2026-08-31. Es una lista '
-               'de precios de reembolso, no el registro coreano completo: sin número de registro '
-               '(허가번호; el código de ítem 품목기준코드 no es un número de aprobación) y sin estado de '
-               'venta. El estado solo es «en la lista de precios» (activo, 65.086) o «desconocido» '
-               '(32.270, con 취소일자 real): una fecha de cancelación significa «ya no está en la lista '
-               'de precios», NO que se haya retirado la aprobación. La columna «principio activo mapeado» '
-               'cuenta ítems con registro de ingrediente (51,9% — los códigos de HIRA cubren ~52% de los '
-               'ítems); de esas filas, 80,8% coincidió con el maestro existente. Envase 96,3%, forma '
-               'estructurada 51,9%, ATC 70,8%, MAH 100%.'),
-        "zh": ('HIRA「약가마스터（医保药价清单）」经 data.go.kr 以 공공누리 第1유형（KOGL Type 1，'
-               '须标明出处；可商用、可演绎）提供 —— 署名：韩国健康保险审查评价院（HIRA）；数据截至 '
-               '2026-08-31。这是医保药价清单，不是韩国注册库全量：没有 허가번호（注册号）'
-               '（품목기준코드 是品目码，不是批准号）、没有在售状态；status 只有「在药价表内」'
-               '（active 65,086）或「unknown」（32,270，有真实 취소일자）：취소일자 只表示'
-               '不在药价表内，不等于撤销批文（不在药价表内 ≠ 撤销批文）。「成分映射」列统计'
-               '有成分记录的品目：51.9%（HIRA 成分码覆盖约 52% 品目）；这些成分行里 80.8% '
-               '命中既有成分主档。包装 96.3%、剂型结构化 51.9%、ATC 70.8%、MAH 100%。'),
-        "zh-Hant": ('HIRA「약가마스터（醫保藥價清單）」經 data.go.kr 以 공공누리 第1型（KOGL Type 1，'
-                    '須標明出處；可商用、可演繹）提供 —— 署名：韓國健康保險審查評價院（HIRA）；資料截至 '
-                    '2026-08-31。這是醫保藥價清單，不是韓國註冊庫全量：沒有 허가번호（註冊號）'
-                    '（품목기준코드 是品目碼，不是核准號）、沒有在售狀態；status 只有「在藥價表內」'
-                    '（active 65,086）或「unknown」（32,270，有真實 취소일자）：취소일자 只表示'
-                    '不在藥價表內，不等於撤銷批文（不在藥價表內 ≠ 撤銷批文）。「成分對應」欄統計'
-                    '有成分紀錄的品目：51.9%（HIRA 成分碼覆蓋約 52% 品目）；這些成分列裡 80.8% '
-                    '命中既有成分主檔。包裝 96.3%、劑型結構化 51.9%、ATC 70.8%、MAH 100%。'),
-        "fr": ('HIRA 약가마스터 (liste des prix de l’assurance maladie) via data.go.kr sous KOGL Type 1 '
-               '(공공누리 제1유형, attribution ; usage commercial et adaptation autorisés) — attribution : '
-               'Health Insurance Review & Assessment Service (HIRA) ; données au 2026-08-31. Il s’agit '
-               'd’une liste de prix remboursés, pas du registre coréen complet : pas de numéro '
-               'd’enregistrement (허가번호 ; le code d’article 품목기준코드 n’est pas un numéro '
-               'd’autorisation) et pas de statut de vente. Le statut est seulement « dans la liste des '
-               'prix » (actif, 65 086) ou « inconnu » (32 270, avec une vraie 취소일자) : une date '
-               'd’annulation signifie « plus dans la liste des prix », PAS un retrait de l’autorisation. '
-               'La colonne « principe actif mappé » compte les articles avec un enregistrement '
-               'd’ingrédient (51,9 % — les codes HIRA couvrent ~52 % des articles) ; parmi ces lignes, '
-               '80,8 % ont été rattachées au référentiel existant. Conditionnement 96,3 %, forme '
-               'structurée 51,9 %, ATC 70,8 %, MAH 100 %.'),
-        "ko": ('HIRA 「약가마스터」(건강보험 약가 목록)를 data.go.kr에서 공공누리 제1유형으로 제공 — '
-               '출처: 건강보험심사평가원(HIRA); 데이터 기준일 2026-08-31. 이것은 급여 약가 목록이며 '
-               '한국 의약품 등록부 전체가 아닙니다: 허가번호 없음(품목기준코드는 허가번호가 아님), '
-               '판매 상태 없음. 상태는 「약가표에 있음」(active 65,086) 또는 「unknown」(32,270, 실제 '
-               '취소일자 있음) 두 가지뿐이며, 취소일자는 약가표에서 빠졌다는 뜻일 뿐 허가 취소가 '
-               '아닙니다(약가표에 없음 ≠ 허가 취소). 「성분 매핑」 열은 성분 기록이 있는 품목을 셉니다: '
-               '51.9%(HIRA 성분 코드가 약 52% 품목을 커버); 그 성분 행 중 80.8%가 기존 성분 '
-               '마스터에 매칭되었습니다. 포장 96.3%, 구조화 제형 51.9%, ATC 70.8%, MAH 100%.'),
-        "ja": ('HIRA「약가마스터」（医療保険の薬価リスト）を data.go.kr 経由で공공누리 제1유형（KOGL Type 1、'
-               '出典表示が必要・商用可・改変可）で提供 — 出典：健康保険審査評価院（HIRA）、データ基準日 '
-               '2026-08-31。これは保険薬価リストであり、韓国の登録簿の全量ではありません：'
-               '허가번호（登録番号）はなく（품목기준코드 は品目コードで承認番号ではありません）、'
-               '販売状態もありません。状態は「薬価表にあり」（active 65,086）または「unknown」'
-               '（32,270、実際の 취소일자 あり）の 2 種類のみで、취소일자 は薬価表から外れたという'
-               '意味であり、承認の取消しではありません（薬価表にない ≠ 承認取消し）。「成分マッピング」'
-               '列は成分レコードがある品目を数えます：51.9%（HIRA の成分コードは約 52% の品目を'
-               'カバー）；その成分行のうち 80.8% が既存の成分マスタに一致しました。包装 96.3%、'
-               '構造化剤形 51.9%、ATC 70.8%、MAH 100%。'),
-        "cs": ('HIRA 약가마스터 (seznam cen léčiv pro zdravotní pojištění) přes data.go.kr pod KOGL Type 1 '
-               '(공공누리 제1유형, uvedení zdroje; komerční užití a úpravy povoleny) — uvedení zdroje: '
-               'Health Insurance Review & Assessment Service (HIRA); data k 2026-08-31. Jde o seznam '
-               'hrazených cen, nikoli o úplný korejský registr: chybí registrační číslo (허가번호; kód '
-               'položky 품목기준코드 není číslo schválení) i stav prodeje. Stav je pouze „v cenovém '
-               'seznamu“ (aktivní, 65 086) nebo „neznámý“ (32 270, se skutečným 취소일자): datum zrušení '
-               'znamená „už není v cenovém seznamu“, NIKOLI odnětí schválení. Sloupec „mapovaná látka“ '
-               'počítá položky se záznamem látky (51,9 % — kódy HIRA pokrývají ~52 % položek); z těchto '
-               'řádků se 80,8 % shodlo s existujícím kmenem. Balení 96,3 %, strukturovaná forma 51,9 %, '
-               'ATC 70,8 %, MAH 100 %.'),
-        "lv": ('HIRA 약가마스터 (veselības apdrošināšanas cenu saraksts) ar data.go.kr starpniecību '
-               'saskaņā ar KOGL Type 1 (공공누리 제1유형, avota norāde; komerciāla izmantošana un '
-               'pārveide atļauta) — norāde: Health Insurance Review & Assessment Service (HIRA); dati uz '
-               '2026-08-31. Tas ir kompensējamo cenu saraksts, nevis pilns Korejas reģistrs: nav '
-               'reģistrācijas numura (허가번호; vienības kods 품목기준코드 nav atļaujas numurs) un nav '
-               'pārdošanas statusa. Statuss ir tikai „cenu sarakstā“ (aktīvs, 65 086) vai „nezināms“ '
-               '(32 270, ar reālu 취소일자): atcelšanas datums nozīmē „vairs nav cenu sarakstā“, NEVIS '
-               'atļaujas atsaukšanu. Kolonna „kartētā viela“ skaita vienības ar vielas ierakstu (51,9 % — '
-               'HIRA vielu kodi aptver ~52 % vienību); no šīm rindām 80,8 % atbilda esošajam reģistram. '
-               'Iepakojums 96,3 %, strukturētā forma 51,9 %, ATC 70,8 %, MAH 100 %.'),
+        "en": ("HIRA 약가마스터 (drug price master, medical-insurance price list) via data.go.kr under KOGL Type 1 (공공누리 제1유형, attribution; commercial use and adaptation allowed) — attribution: Health Insurance Review & Assessment Service (HIRA); data as of 2026-11-30. This is a reimbursement price list, not the full Korean register: no 허가번호 (registration number; the item code 품목기준코드 is not an approval number) and no sale status. Status is only “in the price list” (active, 65,306) or “unknown” (32,662, with a real 취소일자): a cancellation date means “no longer in the price list”, NOT that the approval was withdrawn. The “Ingredient mapped” column counts items with an ingredient record (51.2% — HIRA ingredient codes cover about 51% of items); of those ingredient rows, 99.7% matched the existing substance master. Pack 96.3%, structured dosage form 51.2%, ATC 70.8%, MAH 100%."),
+        "es": ("HIRA 약가마스터 (lista de precios del seguro médico) vía data.go.kr bajo KOGL Tipo 1 (공공누리 제1유형, atribución; uso comercial y adaptación permitidos) — atribución: Health Insurance Review & Assessment Service (HIRA); datos al 2026-11-30. Es una lista de precios de reembolso, no el registro coreano completo: sin número de registro (허가번호; el código de ítem 품목기준코드 no es un número de aprobación) y sin estado de venta. El estado solo es «en la lista de precios» (activo, 65.306) o «desconocido» (32.662, con 취소일자 real): una fecha de cancelación significa «ya no está en la lista de precios», NO que se haya retirado la aprobación. La columna «principio activo mapeado» cuenta ítems con registro de ingrediente (51,2% — los códigos de HIRA cubren ~51% de los ítems); de esas filas, 99,7% coincidió con el maestro existente. Envase 96,3%, forma estructurada 51,2%, ATC 70,8%, MAH 100%."),
+        "zh": ("HIRA「약가마스터（医保药价清单）」经 data.go.kr 以 공공누리 第1유형（KOGL Type 1，须标明出处；可商用、可演绎）提供 —— 署名：韩国健康保险审查评价院（HIRA）；数据截至 2026-11-30。这是医保药价清单，不是韩国注册库全量：没有 허가번호（注册号）（품목기준코드 是品目码，不是批准号）、没有在售状态；status 只有「在药价表内」（active 65,306）或「unknown」（32,662，有真实 취소일자）：취소일자 只表示不在药价表内，不等于撤销批文（不在药价表内 ≠ 撤销批文）。「成分映射」列统计有成分记录的品目：51.2%（HIRA 成分码覆盖约 51% 品目）；这些成分行里 99.7% 命中既有成分主档。包装 96.3%、剂型结构化 51.2%、ATC 70.8%、MAH 100%。"),
+        "zh-Hant": ("HIRA「약가마스터（醫保藥價清單）」經 data.go.kr 以 공공누리 第1型（KOGL Type 1，須標明出處；可商用、可演繹）提供 —— 署名：韓國健康保險審查評價院（HIRA）；資料截至 2026-11-30。這是醫保藥價清單，不是韓國註冊庫全量：沒有 허가번호（註冊號）（품목기준코드 是品目碼，不是核准號）、沒有在售狀態；status 只有「在藥價表內」（active 65,306）或「unknown」（32,662，有真實 취소일자）：취소일자 只表示不在藥價表內，不等於撤銷批文（不在藥價表內 ≠ 撤銷批文）。「成分對應」欄統計有成分紀錄的品目：51.2%（HIRA 成分碼覆蓋約 51% 品目）；這些成分列裡 99.7% 命中既有成分主檔。包裝 96.3%、劑型結構化 51.2%、ATC 70.8%、MAH 100%。"),
+        "fr": ("HIRA 약가마스터 (liste des prix de l’assurance maladie) via data.go.kr sous KOGL Type 1 (공공누리 제1유형, attribution ; usage commercial et adaptation autorisés) — attribution : Health Insurance Review & Assessment Service (HIRA) ; données au 2026-11-30. Il s’agit d’une liste de prix remboursés, pas du registre coréen complet : pas de numéro d’enregistrement (허가번호 ; le code d’article 품목기준코드 n’est pas un numéro d’autorisation) et pas de statut de vente. Le statut est seulement « dans la liste des prix » (actif, 65 306) ou « inconnu » (32 662, avec une vraie 취소일자) : une date d’annulation signifie « plus dans la liste des prix », PAS un retrait de l’autorisation. La colonne « principe actif mappé » compte les articles avec un enregistrement d’ingrédient (51,2 % — les codes HIRA couvrent ~51 % des articles) ; parmi ces lignes, 99,7 % ont été rattachées au référentiel existant. Conditionnement 96,3 %, forme structurée 51,2 %, ATC 70,8 %, MAH 100 %."),
+        "ko": ("HIRA 「약가마스터」(건강보험 약가 목록)를 data.go.kr에서 공공누리 제1유형으로 제공 — 출처: 건강보험심사평가원(HIRA); 데이터 기준일 2026-11-30. 이것은 급여 약가 목록이며 한국 의약품 등록부 전체가 아닙니다: 허가번호 없음(품목기준코드는 허가번호가 아님), 판매 상태 없음. 상태는 「약가표에 있음」(active 65,306) 또는 「unknown」(32,662, 실제 취소일자 있음) 두 가지뿐이며, 취소일자는 약가표에서 빠졌다는 뜻일 뿐 허가 취소가 아닙니다(약가표에 없음 ≠ 허가 취소). 「성분 매핑」 열은 성분 기록이 있는 품목을 셉니다: 51.2%(HIRA 성분 코드가 약 51% 품목을 커버); 그 성분 행 중 99.7%가 기존 성분 마스터에 매칭되었습니다. 포장 96.3%, 구조화 제형 51.2%, ATC 70.8%, MAH 100%."),
+        "ja": ("HIRA「약가마스터」（医療保険の薬価リスト）を data.go.kr 経由で공공누리 제1유형（KOGL Type 1、出典表示が必要・商用可・改変可）で提供 — 出典：健康保険審査評価院（HIRA）、データ基準日 2026-11-30。これは保険薬価リストであり、韓国の登録簿の全量ではありません：허가번호（登録番号）はなく（품목기준코드 は品目コードで承認番号ではありません）、販売状態もありません。状態は「薬価表にあり」（active 65,306）または「unknown」（32,662、実際の 취소일자 あり）の 2 種類のみで、취소일자 は薬価表から外れたという意味であり、承認の取消しではありません（薬価表にない ≠ 承認取消し）。「成分マッピング」列は成分レコードがある品目を数えます：51.2%（HIRA の成分コードは約 51% の品目をカバー）；その成分行のうち 99.7% が既存の成分マスタに一致しました。包装 96.3%、構造化剤形 51.2%、ATC 70.8%、MAH 100%。"),
+        "cs": ("HIRA 약가마스터 (seznam cen léčiv pro zdravotní pojištění) přes data.go.kr pod KOGL Type 1 (공공누리 제1유형, uvedení zdroje; komerční užití a úpravy povoleny) — uvedení zdroje: Health Insurance Review & Assessment Service (HIRA); data k 2026-11-30. Jde o seznam hrazených cen, nikoli o úplný korejský registr: chybí registrační číslo (허가번호; kód položky 품목기준코드 není číslo schválení) i stav prodeje. Stav je pouze „v cenovém seznamu“ (aktivní, 65 306) nebo „neznámý“ (32 662, se skutečným 취소일자): datum zrušení znamená „už není v cenovém seznamu“, NIKOLI odnětí schválení. Sloupec „mapovaná látka“ počítá položky se záznamem látky (51,2 % — kódy HIRA pokrývají ~51 % položek); z těchto řádků se 99,7 % shodlo s existujícím kmenem. Balení 96,3 %, strukturovaná forma 51,2 %, ATC 70,8 %, MAH 100 %."),
+        "lv": ("HIRA 약가마스터 (veselības apdrošināšanas cenu saraksts) ar data.go.kr starpniecību saskaņā ar KOGL Type 1 (공공누리 제1유형, avota norāde; komerciāla izmantošana un pārveide atļauta) — norāde: Health Insurance Review & Assessment Service (HIRA); dati uz 2026-11-30. Tas ir kompensējamo cenu saraksts, nevis pilns Korejas reģistrs: nav reģistrācijas numura (허가번호; vienības kods 품목기준코드 nav atļaujas numurs) un nav pārdošanas statusa. Statuss ir tikai „cenu sarakstā“ (aktīvs, 65 306) vai „nezināms“ (32 662, ar reālu 취소일자): atcelšanas datums nozīmē „vairs nav cenu sarakstā“, NEVIS atļaujas atsaukšanu. Kolonna „kartētā viela“ skaita vienības ar vielas ierakstu (51,2 % — HIRA vielu kodi aptver ~51 % vienību); no šīm rindām 99,7 % atbilda esošajam reģistram. Iepakojums 96,3 %, strukturētā forma 51,2 %, ATC 70,8 %, MAH 100 %."),
     },
     "about.kr_source": {
-        "en": ('<p class="sub"><b>South Korea 韩国</b>: <b>HIRA</b> (Health Insurance Review & '
-               'Assessment Service / 건강보험심사평가원) — <b>약가마스터</b> (drug price master: '
-               '의약품표준코드 + 의약품주성분, data.go.kr datasets 15067462 / 15067461) under '
-               '<b>KOGL Type 1 (공공누리 제1유형)</b>; attribution: Source: Health Insurance Review & '
-               'Assessment Service (HIRA), “약가마스터” via data.go.kr, KOGL Type 1; changes made by '
-               'DrugCrossRef (normalisation). Data as of <b>2026-08-31</b>. <b>This is a medical-insurance '
-               'price list, not the full Korean register</b>: it carries <b>no 허가번호</b> (the item '
-               'code 품목기준코드 is not an approval number) and <b>no sale status</b>. Status is only '
-               '“in the price list” (active, 65,086) or “unknown” (32,270, with a real 취소일자); a '
-               'cancellation date means <b>no longer in the price list, not that the approval was '
-               'withdrawn</b>. Facts only (brand name, ingredients and strength, dosage form, pack, '
-               'MAH, ATC); prices and package leaflets are not stored. '
-               '<a href="https://www.data.go.kr/data/15067462/fileData.do">data.go.kr 15067462</a> · '
-               '<a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL Type 1</a>.</p>'),
-        "es": ('<p class="sub"><b>Corea del Sur 韩国</b>: <b>HIRA</b> (Health Insurance Review & '
-               'Assessment Service / 건강보험심사평가원) — <b>약가마스터</b> (lista de precios de '
-               'medicamentos: 의약품표준코드 + 의약품주성분, datasets de data.go.kr 15067462 / 15067461) '
-               'bajo <b>KOGL Tipo 1 (공공누리 제1유형)</b>; atribución: Health Insurance Review & '
-               'Assessment Service (HIRA), «약가마스터» vía data.go.kr, KOGL Type 1; cambios realizados '
-               'por DrugCrossRef (normalización). Datos al <b>2026-08-31</b>. <b>Es una lista de precios '
-               'del seguro médico, no el registro coreano completo</b>: <b>sin 허가번호</b> (el código de '
-               'ítem 품목기준코드 no es un número de aprobación) y <b>sin estado de venta</b>. El estado '
-               'solo es «en la lista de precios» (activo, 65.086) o «desconocido» (32.270, con 취소일자 '
-               'real); una fecha de cancelación significa <b>ya no está en la lista de precios, no que se '
-               'haya retirado la aprobación</b>. Solo campos fácticos (nombre comercial, principios y '
-               'concentración, forma, envase, MAH, ATC); no se guardan precios ni prospectos. '
-               '<a href="https://www.data.go.kr/data/15067462/fileData.do">data.go.kr 15067462</a> · '
-               '<a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL Tipo 1</a>.</p>'),
-        "zh": ('<p class="sub"><b>韩国</b>：韩国健康保险审查评价院（HIRA，건강보험심사평가원）的 '
-               '<b>약가마스터</b>（医保药价清单：의약품표준코드 + 의약품주성분，data.go.kr 数据集 '
-               '15067462 / 15067461），许可 <b>공공누리 第1유형（KOGL Type 1）</b>；署名：数据来自 HIRA'
-               '「약가마스터」，经 data.go.kr 以 공공누리 제1유형提供；本站已做归一化。数据截至 '
-               '<b>2026-08-31</b>。<b>这是医保药价清单，不是韩国注册库全量</b>：没有 허가번호（注册号）'
-               '（품목기준코드 是品目码，不是批准号）、没有在售状态；status 只有「在药价表内」'
-               '（active 65,086）或「unknown」（32,270，有真实 취소일자）：취소일자 只表示'
-               '<b>不在药价表内，不等于撤销批文</b>。只存事实字段（商品名、成分与含量、剂型、包装、MAH、'
-               'ATC）；不存价格与说明书正文。'
-               '<a href="https://www.data.go.kr/data/15067462/fileData.do">data.go.kr 15067462</a> · '
-               '<a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL 第1유형</a>。</p>'),
-        "zh-Hant": ('<p class="sub"><b>韓國</b>：韓國健康保險審查評價院（HIRA，건강보험심사평가원）的 '
-                    '<b>약가마스터</b>（醫保藥價清單：의약품표준코드 + 의약품주성분，data.go.kr 資料集 '
-                    '15067462 / 15067461），授權 <b>공공누리 第1型（KOGL Type 1）</b>；署名：資料來自 '
-                    'HIRA「약가마스터」，經 data.go.kr 以 공공누리 第1型提供；本站已做正規化。資料截至 '
-                    '<b>2026-08-31</b>。<b>這是醫保藥價清單，不是韓國註冊庫全量</b>：沒有 허가번호'
-                    '（註冊號）（품목기준코드 是品目碼，不是核准號）、沒有在售狀態；status 只有'
-                    '「在藥價表內」（active 65,086）或「unknown」（32,270，有真實 취소일자）：취소일자 '
-                    '只表示<b>不在藥價表內，不等於撤銷批文</b>。只存事實欄位（商品名、成分與含量、劑型、'
-                    '包裝、MAH、ATC）；不存價格與說明書正文。'
-                    '<a href="https://www.data.go.kr/data/15067462/fileData.do">data.go.kr 15067462</a> · '
-                    '<a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL 第1유형</a>。</p>'),
-        "fr": ('<p class="sub"><b>Corée du Sud 韩国</b> : <b>HIRA</b> (Health Insurance Review & '
-               'Assessment Service / 건강보험심사평가원) — <b>약가마스터</b> (liste des prix des '
-               'médicaments : 의약품표준코드 + 의약품주성분, jeux de données data.go.kr 15067462 / '
-               '15067461) sous <b>KOGL Type 1 (공공누리 제1유형)</b> ; attribution : Health Insurance '
-               'Review & Assessment Service (HIRA), « 약가마스터 » via data.go.kr, KOGL Type 1 ; '
-               'modifications apportées par DrugCrossRef (normalisation). Données au <b>2026-08-31</b>. '
-               '<b>Il s’agit d’une liste de prix de l’assurance maladie, pas du registre coréen '
-               'complet</b> : <b>pas de 허가번호</b> (le code d’article 품목기준코드 n’est pas un numéro '
-               'd’autorisation) et <b>pas de statut de vente</b>. Le statut est seulement « dans la liste '
-               'des prix » (actif, 65 086) ou « inconnu » (32 270, avec une vraie 취소일자) ; une date '
-               'd’annulation signifie <b>plus dans la liste des prix, pas un retrait de '
-               'l’autorisation</b>. Champs factuels uniquement (nom commercial, principes et dosage, '
-               'forme, conditionnement, MAH, ATC) ; prix et notices ne sont pas stockés. '
-               '<a href="https://www.data.go.kr/data/15067462/fileData.do">data.go.kr 15067462</a> · '
-               '<a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL Type 1</a>.</p>'),
-        "ko": ('<p class="sub"><b>대한민국 韩国</b>: <b>HIRA</b>(건강보험심사평가원) — <b>약가마스터</b>'
-               '(의약품표준코드 + 의약품주성분, data.go.kr 데이터셋 15067462 / 15067461), 라이선스 '
-               '<b>공공누리 제1유형(KOGL Type 1)</b>; 출처: 건강보험심사평가원(HIRA), 「약가마스터」, '
-               'data.go.kr, 공공누리 제1유형, DrugCrossRef에서 정규화함. 데이터 기준일 <b>2026-08-31</b>. '
-               '<b>이것은 건강보험 약가 목록이며 한국 의약품 등록부 전체가 아닙니다</b>: 허가번호가 '
-               '없고(품목기준코드는 허가번호가 아님) 판매 상태도 없습니다. 상태는 「약가표에 있음」'
-               '(active 65,086) 또는 「unknown」(32,270, 실제 취소일자 있음) 두 가지뿐이며, 취소일자는 '
-               '<b>약가표에서 빠졌다는 뜻일 뿐 허가 취소가 아닙니다</b>(약가표에 없음 ≠ 허가 취소). '
-               '사실 항목만 저장합니다(제품명, 성분·함량, 제형, 포장, MAH, ATC); 가격과 설명서 본문은 '
-               '저장하지 않습니다. '
-               '<a href="https://www.data.go.kr/data/15067462/fileData.do">data.go.kr 15067462</a> · '
-               '<a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a>.</p>'),
-        "ja": ('<p class="sub"><b>韓国 韩国</b>：<b>HIRA</b>（健康保険審査評価院 / 건강보험심사평가원）の '
-               '<b>약가마스터</b>（医薬品標準コード＋医薬品主成分、data.go.kr データセット 15067462 / '
-               '15067461）、ライセンス <b>공공누리 제1유형（KOGL Type 1）</b>；出典：健康保険審査評価院'
-               '（HIRA）「약가마스터」、data.go.kr、공공누리 제1유형、DrugCrossRef による正規化。データ'
-               '基準日 <b>2026-08-31</b>。<b>これは医療保険の薬価リストであり、韓国の登録簿の全量では'
-               'ありません</b>：허가번호（登録番号）はなく（품목기준코드 は承認番号ではありません）、'
-               '販売状態もありません。状態は「薬価表にあり」（active 65,086）または「unknown」'
-               '（32,270、実際の 취소일자 あり）の 2 種類のみで、취소일자 は<b>薬価表から外れたという'
-               '意味であり、承認の取消しではありません</b>（薬価表にない ≠ 承認取消し）。事実項目のみ'
-               '保存します（製品名、成分・含量、剤形、包装、MAH、ATC）。価格と添付文書本文は保存しません。'
-               '<a href="https://www.data.go.kr/data/15067462/fileData.do">data.go.kr 15067462</a> · '
-               '<a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a>。</p>'),
-        "cs": ('<p class="sub"><b>Jižní Korea 韩国</b>: <b>HIRA</b> (Health Insurance Review & '
-               'Assessment Service / 건강보험심사평가원) — <b>약가마스터</b> (seznam cen léčiv: '
-               '의약품표준코드 + 의약품주성분, datové sady data.go.kr 15067462 / 15067461) pod '
-               '<b>KOGL Type 1 (공공누리 제1유형)</b>; uvedení zdroje: Health Insurance Review & '
-               'Assessment Service (HIRA), „약가마스터“ přes data.go.kr, KOGL Type 1; úpravy provedl '
-               'DrugCrossRef (normalizace). Data k <b>2026-08-31</b>. <b>Jde o seznam cen zdravotního '
-               'pojištění, nikoli o úplný korejský registr</b>: <b>chybí 허가번호</b> (kód položky '
-               '품목기준코드 není číslo schválení) a <b>chybí stav prodeje</b>. Stav je pouze „v cenovém '
-               'seznamu“ (aktivní, 65 086) nebo „neznámý“ (32 270, se skutečným 취소일자); datum zrušení '
-               'znamená <b>už není v cenovém seznamu, nikoli odnětí schválení</b>. Pouze faktické údaje '
-               '(název, látky a síla, forma, balení, MAH, ATC); ceny a příbalové informace se neukládají. '
-               '<a href="https://www.data.go.kr/data/15067462/fileData.do">data.go.kr 15067462</a> · '
-               '<a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL Type 1</a>.</p>'),
-        "lv": ('<p class="sub"><b>Dienvidkoreja 韩国</b>: <b>HIRA</b> (Health Insurance Review & '
-               'Assessment Service / 건강보험심사평가원) — <b>약가마스터</b> (zāļu cenu saraksts: '
-               '의약품표준코드 + 의약품주성분, data.go.kr datu kopas 15067462 / 15067461) saskaņā ar '
-               '<b>KOGL Type 1 (공공누리 제1유형)</b>; norāde: Health Insurance Review & Assessment '
-               'Service (HIRA), “약가마스터” ar data.go.kr starpniecību, KOGL Type 1; izmaiņas veicis '
-               'DrugCrossRef (normalizācija). Dati uz <b>2026-08-31</b>. <b>Tas ir veselības '
-               'apdrošināšanas cenu saraksts, nevis pilns Korejas reģistrs</b>: <b>nav 허가번호</b> '
-               '(vienības kods 품목기준코드 nav atļaujas numurs) un <b>nav pārdošanas statusa</b>. '
-               'Statuss ir tikai „cenu sarakstā“ (aktīvs, 65 086) vai „nezināms“ (32 270, ar reālu '
-               '취소일자); atcelšanas datums nozīmē <b>vairs nav cenu sarakstā, nevis atļaujas '
-               'atsaukšanu</b>. Tikai faktiskie lauki (nosaukums, vielas un stiprums, forma, iepakojums, '
-               'MAH, ATC); cenas un lietošanas instrukcijas netiek glabātas. '
-               '<a href="https://www.data.go.kr/data/15067462/fileData.do">data.go.kr 15067462</a> · '
-               '<a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL Type 1</a>.</p>'),
+        "en": ("<p class=\"sub\"><b>South Korea 韩国</b>: <b>HIRA</b> (Health Insurance Review & Assessment Service / 건강보험심사평가원) — <b>약가마스터</b> (drug price master: 의약품표준코드 + 의약품주성분, data.go.kr datasets 15067462 / 15067461) under <b>KOGL Type 1 (공공누리 제1유형)</b>; attribution: Source: Health Insurance Review & Assessment Service (HIRA), “약가마스터” via data.go.kr, KOGL Type 1; changes made by DrugCrossRef (normalisation). Data as of <b>2026-11-30</b>. <b>This is a medical-insurance price list, not the full Korean register</b>: it carries <b>no 허가번호</b> (the item code 품목기준코드 is not an approval number) and <b>no sale status</b>. Status is only “in the price list” (active, 65,306) or “unknown” (32,662, with a real 취소일자); a cancellation date means <b>no longer in the price list, not that the approval was withdrawn</b>. Facts only (brand name, ingredients and strength, dosage form, pack, MAH, ATC); prices and package leaflets are not stored. <a href=\"https://www.data.go.kr/data/15067462/fileData.do\">data.go.kr 15067462</a> · <a href=\"https://www.kogl.or.kr/info/licenseType1.do\">KOGL Type 1</a>.</p>"),
+        "es": ("<p class=\"sub\"><b>Corea del Sur 韩国</b>: <b>HIRA</b> (Health Insurance Review & Assessment Service / 건강보험심사평가원) — <b>약가마스터</b> (lista de precios de medicamentos: 의약품표준코드 + 의약품주성분, datasets de data.go.kr 15067462 / 15067461) bajo <b>KOGL Tipo 1 (공공누리 제1유형)</b>; atribución: Health Insurance Review & Assessment Service (HIRA), «약가마스터» vía data.go.kr, KOGL Type 1; cambios realizados por DrugCrossRef (normalización). Datos al <b>2026-11-30</b>. <b>Es una lista de precios del seguro médico, no el registro coreano completo</b>: <b>sin 허가번호</b> (el código de ítem 품목기준코드 no es un número de aprobación) y <b>sin estado de venta</b>. El estado solo es «en la lista de precios» (activo, 65.306) o «desconocido» (32.662, con 취소일자 real); una fecha de cancelación significa <b>ya no está en la lista de precios, no que se haya retirado la aprobación</b>. Solo campos fácticos (nombre comercial, principios y concentración, forma, envase, MAH, ATC); no se guardan precios ni prospectos. <a href=\"https://www.data.go.kr/data/15067462/fileData.do\">data.go.kr 15067462</a> · <a href=\"https://www.kogl.or.kr/info/licenseType1.do\">KOGL Tipo 1</a>.</p>"),
+        "zh": ("<p class=\"sub\"><b>韩国</b>：韩国健康保险审查评价院（HIRA，건강보험심사평가원）的 <b>약가마스터</b>（医保药价清单：의약품표준코드 + 의약품주성분，data.go.kr 数据集 15067462 / 15067461），许可 <b>공공누리 第1유형（KOGL Type 1）</b>；署名：数据来自 HIRA「약가마스터」，经 data.go.kr 以 공공누리 제1유형提供；本站已做归一化。数据截至 <b>2026-11-30</b>。<b>这是医保药价清单，不是韩国注册库全量</b>：没有 허가번호（注册号）（품목기준코드 是品目码，不是批准号）、没有在售状态；status 只有「在药价表内」（active 65,306）或「unknown」（32,662，有真实 취소일자）：취소일자 只表示<b>不在药价表内，不等于撤销批文</b>。只存事实字段（商品名、成分与含量、剂型、包装、MAH、ATC）；不存价格与说明书正文。<a href=\"https://www.data.go.kr/data/15067462/fileData.do\">data.go.kr 15067462</a> · <a href=\"https://www.kogl.or.kr/info/licenseType1.do\">KOGL 第1유형</a>。</p>"),
+        "zh-Hant": ("<p class=\"sub\"><b>韓國</b>：韓國健康保險審查評價院（HIRA，건강보험심사평가원）的 <b>약가마스터</b>（醫保藥價清單：의약품표준코드 + 의약품주성분，data.go.kr 資料集 15067462 / 15067461），授權 <b>공공누리 第1型（KOGL Type 1）</b>；署名：資料來自 HIRA「약가마스터」，經 data.go.kr 以 공공누리 第1型提供；本站已做正規化。資料截至 <b>2026-11-30</b>。<b>這是醫保藥價清單，不是韓國註冊庫全量</b>：沒有 허가번호（註冊號）（품목기준코드 是品目碼，不是核准號）、沒有在售狀態；status 只有「在藥價表內」（active 65,306）或「unknown」（32,662，有真實 취소일자）：취소일자 只表示<b>不在藥價表內，不等於撤銷批文</b>。只存事實欄位（商品名、成分與含量、劑型、包裝、MAH、ATC）；不存價格與說明書正文。<a href=\"https://www.data.go.kr/data/15067462/fileData.do\">data.go.kr 15067462</a> · <a href=\"https://www.kogl.or.kr/info/licenseType1.do\">KOGL 第1유형</a>。</p>"),
+        "fr": ("<p class=\"sub\"><b>Corée du Sud 韩国</b> : <b>HIRA</b> (Health Insurance Review & Assessment Service / 건강보험심사평가원) — <b>약가마스터</b> (liste des prix des médicaments : 의약품표준코드 + 의약품주성분, jeux de données data.go.kr 15067462 / 15067461) sous <b>KOGL Type 1 (공공누리 제1유형)</b> ; attribution : Health Insurance Review & Assessment Service (HIRA), « 약가마스터 » via data.go.kr, KOGL Type 1 ; modifications apportées par DrugCrossRef (normalisation). Données au <b>2026-11-30</b>. <b>Il s’agit d’une liste de prix de l’assurance maladie, pas du registre coréen complet</b> : <b>pas de 허가번호</b> (le code d’article 품목기준코드 n’est pas un numéro d’autorisation) et <b>pas de statut de vente</b>. Le statut est seulement « dans la liste des prix » (actif, 65 306) ou « inconnu » (32 662, avec une vraie 취소일자) ; une date d’annulation signifie <b>plus dans la liste des prix, pas un retrait de l’autorisation</b>. Champs factuels uniquement (nom commercial, principes et dosage, forme, conditionnement, MAH, ATC) ; prix et notices ne sont pas stockés. <a href=\"https://www.data.go.kr/data/15067462/fileData.do\">data.go.kr 15067462</a> · <a href=\"https://www.kogl.or.kr/info/licenseType1.do\">KOGL Type 1</a>.</p>"),
+        "ko": ("<p class=\"sub\"><b>대한민국 韩国</b>: <b>HIRA</b>(건강보험심사평가원) — <b>약가마스터</b>(의약품표준코드 + 의약품주성분, data.go.kr 데이터셋 15067462 / 15067461), 라이선스 <b>공공누리 제1유형(KOGL Type 1)</b>; 출처: 건강보험심사평가원(HIRA), 「약가마스터」, data.go.kr, 공공누리 제1유형, DrugCrossRef에서 정규화함. 데이터 기준일 <b>2026-11-30</b>. <b>이것은 건강보험 약가 목록이며 한국 의약품 등록부 전체가 아닙니다</b>: 허가번호가 없고(품목기준코드는 허가번호가 아님) 판매 상태도 없습니다. 상태는 「약가표에 있음」(active 65,306) 또는 「unknown」(32,662, 실제 취소일자 있음) 두 가지뿐이며, 취소일자는 <b>약가표에서 빠졌다는 뜻일 뿐 허가 취소가 아닙니다</b>(약가표에 없음 ≠ 허가 취소). 사실 항목만 저장합니다(제품명, 성분·함량, 제형, 포장, MAH, ATC); 가격과 설명서 본문은 저장하지 않습니다. <a href=\"https://www.data.go.kr/data/15067462/fileData.do\">data.go.kr 15067462</a> · <a href=\"https://www.kogl.or.kr/info/licenseType1.do\">공공누리 제1유형</a>.</p>"),
+        "ja": ("<p class=\"sub\"><b>韓国 韩国</b>：<b>HIRA</b>（健康保険審査評価院 / 건강보험심사평가원）の <b>약가마스터</b>（医薬品標準コード＋医薬品主成分、data.go.kr データセット 15067462 / 15067461）、ライセンス <b>공공누리 제1유형（KOGL Type 1）</b>；出典：健康保険審査評価院（HIRA）「약가마스터」、data.go.kr、공공누리 제1유형、DrugCrossRef による正規化。データ基準日 <b>2026-11-30</b>。<b>これは医療保険の薬価リストであり、韓国の登録簿の全量ではありません</b>：허가번호（登録番号）はなく（품목기준코드 は承認番号ではありません）、販売状態もありません。状態は「薬価表にあり」（active 65,306）または「unknown」（32,662、実際の 취소일자 あり）の 2 種類のみで、취소일자 は<b>薬価表から外れたという意味であり、承認の取消しではありません</b>（薬価表にない ≠ 承認取消し）。事実項目のみ保存します（製品名、成分・含量、剤形、包装、MAH、ATC）。価格と添付文書本文は保存しません。<a href=\"https://www.data.go.kr/data/15067462/fileData.do\">data.go.kr 15067462</a> · <a href=\"https://www.kogl.or.kr/info/licenseType1.do\">공공누리 제1유형</a>。</p>"),
+        "cs": ("<p class=\"sub\"><b>Jižní Korea 韩国</b>: <b>HIRA</b> (Health Insurance Review & Assessment Service / 건강보험심사평가원) — <b>약가마스터</b> (seznam cen léčiv: 의약품표준코드 + 의약품주성분, datové sady data.go.kr 15067462 / 15067461) pod <b>KOGL Type 1 (공공누리 제1유형)</b>; uvedení zdroje: Health Insurance Review & Assessment Service (HIRA), „약가마스터“ přes data.go.kr, KOGL Type 1; úpravy provedl DrugCrossRef (normalizace). Data k <b>2026-11-30</b>. <b>Jde o seznam cen zdravotního pojištění, nikoli o úplný korejský registr</b>: <b>chybí 허가번호</b> (kód položky 품목기준코드 není číslo schválení) a <b>chybí stav prodeje</b>. Stav je pouze „v cenovém seznamu“ (aktivní, 65 306) nebo „neznámý“ (32 662, se skutečným 취소일자); datum zrušení znamená <b>už není v cenovém seznamu, nikoli odnětí schválení</b>. Pouze faktické údaje (název, látky a síla, forma, balení, MAH, ATC); ceny a příbalové informace se neukládají. <a href=\"https://www.data.go.kr/data/15067462/fileData.do\">data.go.kr 15067462</a> · <a href=\"https://www.kogl.or.kr/info/licenseType1.do\">KOGL Type 1</a>.</p>"),
+        "lv": ("<p class=\"sub\"><b>Dienvidkoreja 韩国</b>: <b>HIRA</b> (Health Insurance Review & Assessment Service / 건강보험심사평가원) — <b>약가마스터</b> (zāļu cenu saraksts: 의약품표준코드 + 의약품주성분, data.go.kr datu kopas 15067462 / 15067461) saskaņā ar <b>KOGL Type 1 (공공누리 제1유형)</b>; norāde: Health Insurance Review & Assessment Service (HIRA), “약가마스터” ar data.go.kr starpniecību, KOGL Type 1; izmaiņas veicis DrugCrossRef (normalizācija). Dati uz <b>2026-11-30</b>. <b>Tas ir veselības apdrošināšanas cenu saraksts, nevis pilns Korejas reģistrs</b>: <b>nav 허가번호</b> (vienības kods 품목기준코드 nav atļaujas numurs) un <b>nav pārdošanas statusa</b>. Statuss ir tikai „cenu sarakstā“ (aktīvs, 65 306) vai „nezināms“ (32 662, ar reālu 취소일자); atcelšanas datums nozīmē <b>vairs nav cenu sarakstā, nevis atļaujas atsaukšanu</b>. Tikai faktiskie lauki (nosaukums, vielas un stiprums, forma, iepakojums, MAH, ATC); cenas un lietošanas instrukcijas netiek glabātas. <a href=\"https://www.data.go.kr/data/15067462/fileData.do\">data.go.kr 15067462</a> · <a href=\"https://www.kogl.or.kr/info/licenseType1.do\">KOGL Type 1</a>.</p>"),
     },
 }
 

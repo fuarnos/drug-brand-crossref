@@ -28,14 +28,15 @@ Q6_MANIFEST = ROOT / "data" / "sources" / "cz_component_fill_manifest_20261118.j
 # （+34 个成分行，走的是既有 strip_salt / 名称精确命中路径，不是 Q6 回退）；
 # 2026-11-22 KR（HIRA 약가마스터）写库新增 2,544 个成分主档后，CZ 重跑计划再多匹配 141 个产品
 # （+169 个成分行，同样走既有精确/去盐命中，不是 Q6 回退）。
-# 下面改成「KR 窗口后的重跑计划」基线，并与现库用 ≤/≥ 比较：共享主档只会让计划多映射。
-CZ_NO_COMPONENT = 1268
-CZ_WITH_COMPONENT = 67313
-CZ_COMPONENTS = 91184
-# 现库（上一次 CZ 写库）口径，用于「不回退」比较
-CZ_DB_NO_COMPONENT = 1424
-CZ_DB_WITH_COMPONENT = 67157
-CZ_DB_COMPONENTS = 90981
+# 2026-12-17 DATA-3 窗口：CZ 刷新到 DLP20261215（68,825 产品），重跑计划与现库一致：
+# 无组件 1,267 / 有组件 67,558 / 组件行 91,474（旧 1,424 / 67,157 / 90,981）。
+CZ_NO_COMPONENT = 1267
+CZ_WITH_COMPONENT = 67558
+CZ_COMPONENTS = 91474
+# 现库（2026-12-17 DLP20261215 写后）口径，用于「不回退」比较
+CZ_DB_NO_COMPONENT = 1267
+CZ_DB_WITH_COMPONENT = 67558
+CZ_DB_COMPONENTS = 91474
 
 
 class NameMapTables(unittest.TestCase):
@@ -131,7 +132,7 @@ class RerunKeepsQ6Fill(unittest.TestCase):
         finally:
             db.close()
 
-    def test_rerun_keeps_cz_no_component_at_1268(self):
+    def test_rerun_keeps_cz_no_component_at_1267(self):
         no_comp = sum(1 for p in self.plan["products"] if not p["components"])
         with_comp = sum(1 for p in self.plan["products"] if p["components"])
         self.assertEqual(no_comp, CZ_NO_COMPONENT,
@@ -147,8 +148,8 @@ class RerunKeepsQ6Fill(unittest.TestCase):
         self.assertGreaterEqual(with_comp, self.db_with_component)
         self.assertGreaterEqual(self.plan["stats"]["components"], self.db_components)
         self.assertEqual(self.plan["stats"]["components"], CZ_COMPONENTS)
-        self.assertEqual(self.plan["stats"]["products_components_skipped"], 1265)
-        self.assertEqual(self.plan["stats"]["products_without_ingredient"], 3)
+        self.assertEqual(self.plan["stats"]["products_components_skipped"], 1261)
+        self.assertEqual(self.plan["stats"]["products_without_ingredient"], 6)
 
     def test_all_q6_filled_products_keep_components(self):
         plan_ids = {p["product_id"] for p in self.plan["products"] if p["components"]}

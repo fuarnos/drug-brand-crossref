@@ -5,7 +5,7 @@
 Given a name (or a line of text on a package), identify which drug it is and what strength it has, then show the corresponding products in other countries.
 
 **Scope**: Publicly live · United States / United Kingdom / Spain / Mexico / China / South Korea (v1.2.0) / Australia / Canada / Taiwan / Singapore / Hong Kong SAR, China / France / Japan / **Czechia / Latvia (v0.13.0)** / **Malaysia (v0.18.0)** / **Norway (v1.1.0)** **+ EU regional layer (centralised EU authorisations)** · Macao pending launch/audit · We use only sources with a public licence (or clear official permission to republish); per-source licence notes are in [docs/许可清单.md](docs/许可清单.md).
-**Current status**: **All 18 markets are loaded (17 countries + EU regional layer)**, with **731,078** products / **942,585** product names, generated as a static site. The United States, United Kingdom, China and Canada are complete; Spain, Mexico, Australia and Hong Kong each have their own gaps, stated on the pages. Taiwan has been live since v0.7.0 (16,457 TFDA products; strengths parsed from product names, with limited confidence); Hong Kong since v0.9.0 at the name/ingredient layer (13,935 registered products; no strength, dosage form or status); Japan since v0.12.0 (12,442 items from the NHI price list — a reimbursement list, not a register); **South Korea since v1.2.0 (97,356 products from HIRA's 약가마스터 reimbursement price list: 65,086 in the price list and 32,270 not; 50,533 (51.9%) have a resolvable strength; this is not the full register and has no registration number)**; **Czechia v0.13.0 (SÚKL DLP, 68,581 products) and Latvia v0.13.0 (ZVA, 18,766 registration numbers)** — both are registers, so "listed/authorised ≠ currently on sale"; **Malaysia v0.18.0 (NPRA/QUEST3+, 29,956 records: 28,333 approved + 1,623 cancelled, CC BY 4.0)**; **Norway v1.1.0 (DMP FEST 2.5.1: 8,985 brands / 10,867 packages, NLOD 2.0)** — a prescription-chain data service, not a full register, active entries only, no registration number.
+**Current status**: **All 18 markets are loaded (17 countries + EU regional layer)**, with **736,189** products / **950,207** product names, generated as a static site. The United States, United Kingdom, China and Canada are complete; Spain, Mexico, Australia and Hong Kong each have their own gaps, stated on the pages. Taiwan has been live since v0.7.0 (17,179 TFDA products; strengths parsed from product names, with limited confidence); Hong Kong since v0.9.0 at the name/ingredient layer (14,056 registered products; no strength, dosage form or status); Japan since v0.12.0 (12,590 items from the NHI price list — a reimbursement list, not a register); **South Korea since v1.2.0 (97,968 products from HIRA's 약가마스터 reimbursement price list: 65,306 in the price list and 32,662 not; 50,198 (51.2%) have a resolvable strength; this is not the full register and has no registration number)**; **Czechia v0.13.0 (SÚKL DLP, 68,825 products) and Latvia v0.13.0 (ZVA, 18,865 registration numbers)** — both are registers, so "listed/authorised ≠ currently on sale"; **Malaysia v0.18.0 (NPRA/QUEST3+, 30,006 records: 28,378 approved + 1,628 cancelled, CC BY 4.0)**; **Norway v1.1.0 (DMP FEST 2.5.1: 9,010 brands / 10,877 packages, NLOD 2.0)** — a prescription-chain data service, not a full register, active entries only, no registration number.
 
 ![Search example](docs/img/search-tainuo.png)
 
@@ -13,29 +13,29 @@ Given a name (or a line of text on a package), identify which drug it is and wha
 
 | Capability | Status |
 |---|---|
-| United States — 110,179 products loaded (openFDA NDC) | ✅ |
-| United Kingdom — 61,051 products loaded (full dm+d, 129,266 AMP records → after filtering out devices) | ✅ |
+| United States — 112,701 products loaded (openFDA NDC) | ✅ |
+| United Kingdom — 61,335 products loaded (full dm+d, 167,958 AMP records → 61,332 after filtering out devices + 3 manual seeds) | ✅ |
 | China — 145,051 products loaded (NHSA drug classification and code database, chemical drugs only; traditional Chinese medicines not included) | ✅ |
-| South Korea — 97,356 products loaded (HIRA 약가마스터 reimbursement price list; KOGL Type 1, attribution required; a price list ≠ a register, no registration number) | ✅ |
+| South Korea — 97,968 products loaded (HIRA 약가마스터 reimbursement price list; KOGL Type 1, attribution required; a price list ≠ a register, no registration number) | ✅ |
 | Spain — 25,395 products loaded (full CIMA / AEMPS + 102 restored combinations) | ✅ |
 | Mexico — 10,878 registrations loaded (26 annual COFEPRIS PDFs + 3 renewal lists; 1,040 are pre-2001 registration numbers) | ✅ |
 | Australia — 44,794 products loaded (PBS 5,452 + TGA CMI 4,730 + ARTG details 1,559 + ARTG enrichment 144 + TGA ARTG Medicines 2026-10-28 32,904 + 5 manually checked) | ✅ |
-| Canada — 43,847 products loaded (full Health Canada DPD; one row = one DIN; homeopathic/veterinary/disinfectant products excluded) | ✅ |
-| Taiwan — 16,457 products loaded (TFDA "All Drug Permit Data"; strengths parsed from product names because the official list has no structured strength column) | ✅ |
+| Canada — 44,029 products loaded (full Health Canada DPD; one row = one DIN; homeopathic/veterinary/disinfectant products excluded) | ✅ |
+| Taiwan — 17,179 products loaded (TFDA "All Drug Permit Data"; strengths parsed from product names because the official list has no structured strength column) | ✅ |
 | Singapore — 5,511 products loaded (HSA "Listing of Registered Therapeutic Products"; SODL v1.0) | ✅ |
-| Hong Kong SAR, China — 13,935 registered products (Drug Office, Department of Health; name/ingredient layer only, no strength/dosage form/status; registered ≠ on sale) | ✅ |
-| France — 15,799 products loaded (BDPM / ANSM; Licence Ouverte / etalab-2.0, attribution required; data as of 2026-11-03) | ✅ |
-| Japan — 12,442 items (MHLW "NHI price-listed items"; a reimbursement list, not a register) | ✅ |
-| Czechia — 68,581 products (SÚKL "Drug Database DLP", 46 registration fields; open-data terms, attribution required; SPC/PIL not taken or republished) | ✅ |
-| Latvia — 18,766 registration numbers (ZVA "HumanProducts"; 40,600 package-level records grouped by registration number; CC0 1.0, attribution customary) | ✅ |
-| Malaysia — 29,956 records loaded (NPRA/QUEST3+: 28,333 approved + 1,623 cancelled; CC BY 4.0; administrative records ≠ currently on sale) | ✅ |
-| Norway — 8,985 products (DMP "FEST 2.5.1", brand + package layers; NLOD 2.0 attribution; prescription-chain data service, active entries only, no registration number; discontinuation inferred from package-level flags) | ✅ |
-| EU regional layer — 2,095 centrally authorised products (EC Union Register + EMA; no strength/dosage form/package; authorisation valid ≠ on sale in each country) | ✅ |
+| Hong Kong SAR, China — 14,056 registered products (Drug Office, Department of Health; name/ingredient layer only, no strength/dosage form/status; registered ≠ on sale) | ✅ |
+| France — 15,884 products loaded (BDPM / ANSM; Licence Ouverte / etalab-2.0, attribution required; data as of 2026-11-30) | ✅ |
+| Japan — 12,590 items (MHLW "NHI price-listed items"; a reimbursement list, not a register) | ✅ |
+| Czechia — 68,825 products (SÚKL "Drug Database DLP", 46 registration fields; open-data terms, attribution required; SPC/PIL not taken or republished) | ✅ |
+| Latvia — 18,865 registration numbers (ZVA "HumanProducts"; 41,008 package-level records grouped by registration number; CC0 1.0, attribution customary) | ✅ |
+| Malaysia — 30,006 records loaded (NPRA/QUEST3+: 28,378 approved + 1,628 cancelled; CC BY 4.0; administrative records ≠ currently on sale) | ✅ |
+| Norway — 9,010 products (DMP "FEST 2.5.1", brand + package layers; NLOD 2.0 attribution; prescription-chain data service, active entries only, no registration number; discontinuation inferred from package-level flags) | ✅ |
+| EU regional layer — 2,112 centrally authorised products (EC Union Register + EMA; no strength/dosage form/package; authorisation valid ≠ on sale in each country) | ✅ |
 | Input normalisation for Chinese / full-width / Cyrillic / dose-bearing names | ✅ |
 | Search enhancements: pinyin / initials, typo tolerance, short Chinese fragments, autocomplete, results grouped by ingredient | ✅ P50 match ~1 ms |
 | First-search index sharding: only the shard for the first character is fetched | ✅ 68 MB → ~150 KB (gz) |
 | Nickname / internet alias / former name search (两只青蛙 → metformin) | ✅ **396 `nickname` records** (pointing to ingredients) |
-| Folk / category / Chinese-internet names (water pill, blood thinner, 必理痛, 减肥针…; no illicit or recreational drugs) | ✅ 1,017 `drug_term` / 1,074 `alias_all` |
+| Folk / category / Chinese-internet names (water pill, blood thinner, 必理痛, 减肥针…; no illicit or recreational drugs) | ✅ 1,017 `drug_term` / 1,413 `alias_all` |
 | /warn "same name, different drug / not interchangeable" warning page | ✅ header entry + ingredient-page notice |
 | Visit statistics (GoatCounter, cookieless, admin-only, counts not public) | ✅ privacy note on About |
 | Confusable drug pairs (FDA tall-man, hydrALAZINE ↔ hydrOXYzine…) | ✅ 22 pairs |
@@ -43,8 +43,8 @@ Given a name (or a line of text on a package), identify which drug it is and wha
 | Automatic same-name collision derivation (different ingredients → severe; release-mechanism differences → warning) | ✅ |
 | Cross-language brand families (Tylenol ↔ 泰诺 ↔ 泰诺林) | ✅ 4 groups |
 | BAN↔USAN synonyms (paracetamol ↔ acetaminophen, salbutamol ↔ albuterol, 34 groups) | ✅ |
-| Ingredient identity cards (brand names across countries) | ✅ **16,350 ingredient pages** + brand/combination/manufacturer page layers (since v0.10.1) |
-| Name-collision pages | ✅ **163,379 name pages** (since v0.10.1) |
+| Ingredient identity cards (brand names across countries) | ✅ **16,371 ingredient pages** + brand/combination/manufacturer page layers (since v0.10.1) |
+| Name-collision pages | ✅ **165,907 name pages** (since v0.10.1) |
 
 ## Running it
 
@@ -182,24 +182,24 @@ When a term is not found, the page distinguishes three cases: a category word (n
 
 | Market | Official bulk file | Includes brand names | Public re-use | Status |
 |---|---|---|---|---|
-| United States | openFDA NDC / RxNorm | Yes | Yes | ✅ 110,179 records loaded |
-| United Kingdom | dm+d (OGL) | Yes | Yes (attribution required) | ✅ 61,051 records loaded |
+| United States | openFDA NDC / RxNorm | Yes | Yes | ✅ 112,701 records loaded |
+| United Kingdom | dm+d (OGL) | Yes | Yes (attribution required) | ✅ 61,335 records loaded |
 | Spain | full CIMA / AEMPS | Yes | Yes (attribution required) | ✅ 25,395 records loaded |
 | Mexico | annual COFEPRIS PDFs + renewal lists | Yes | No open licence stated (attribute if used) | ✅ 10,878 records loaded, **no strength column** |
 | China | NHSA drug classification and code database | Has a column, mostly empty | No licence found | ✅ 145,051 chemical-drug records |
 | Australia | PBS API v3 + TGA CMI directory + ARTG name layer + **TGA ARTG Medicines 2026-10-28** + manual seeds | Yes | PBS API may be republished (keep copyright notice); CMI/ARTG factual fields only, attribute TGA/ARTG | ✅ 44,794 = PBS 5,452 + CMI 4,730 + ARTG details 1,559 + enrichment 144 + ARTG Medicines 2026-10-28 32,904 + Gaviscon 5; **3,911 products without ingredients are shown at the name layer**; the ARTG export has no registration-status column, so status is always unconfirmed |
-| Canada | DPD data extract (if the authorised download path is unavailable, the DPD Open API on the same host) | Yes | Non-commercial re-use, source acknowledgement required | ✅ 43,847 records loaded (Human, DPD 2026-10-23) |
-| Taiwan | TFDA "All Drug Permit Data" (data.gov.tw #9122) | Yes | Open Government Data Licence (OGDL v1.0), attribution required | ✅ 16,457 records loaded (strengths parsed from product names, limited confidence; data as of 2026-10-22) |
+| Canada | DPD data extract (if the authorised download path is unavailable, the DPD Open API on the same host) | Yes | Non-commercial re-use, source acknowledgement required | ✅ 44,029 records loaded (Human, DPD 2026-12-15) |
+| Taiwan | TFDA "All Drug Permit Data" (data.gov.tw #9122) | Yes | Open Government Data Licence (OGDL v1.0), attribution required | ✅ 17,179 records loaded (strengths parsed from product names, limited confidence; data as of 2026-12-16) |
 | Singapore | HSA "Listing of Registered Therapeutic Products" (data.gov.sg) | Yes | Singapore Open Data Licence (SODL v1.0), attribution required | ✅ 5,511 records loaded (registered ≠ on sale; data as of 2026-08-07, updated every 6 months) |
-| Hong Kong SAR, China | Drug Office, Department of Health, "Registered Pharmaceutical Products" list (data.gov.hk) | Yes | DATA.GOV.HK terms of use; source attribution only in the style of TGA/ARTG, no licensing wording | ✅ 13,935 records loaded (**name/ingredient layer only; no strength/dosage form/status**; registered ≠ on sale; data as of 2026-10-23) |
+| Hong Kong SAR, China | Drug Office, Department of Health, "Registered Pharmaceutical Products" list (data.gov.hk) | Yes | DATA.GOV.HK terms of use; source attribution only in the style of TGA/ARTG, no licensing wording | ✅ 14,056 records loaded (**name/ingredient layer only; no strength/dosage form/status**; registered ≠ on sale; data as of 2026-12-11) |
 
-**TW (Taiwan)**: live since v0.7.0 — 16,457 TFDA products loaded, quick_check ok / FK 0; TW is enabled in `data/markets.json` and zh-Hant in `data/languages.json`; at v0.7.0 the site covered **14 countries + the EU regional layer (15 markets)** in five languages (including full-site zh-Hant and fr), and About carries the TFDA / OGDL v1.0 attribution (data as of 2026-10-22). TW strengths are parsed from product names, and ingredient pages state the limited confidence. **HK (Hong Kong SAR, China)** has been live since v0.9.0 at the name/ingredient layer (13,935 registered products; no strength/dosage form/status). **EU (regional layer)** has been live since v0.11.0 — EC Union Register (CC BY 4.0) + EMA, **2,095** centrally authorised products and 2,138 ingredient records (no strength/dosage form/package; authorisation valid ≠ on sale in each country). **JP (Japan)** since v0.12.0 — 12,442 items from the MHLW "NHI price-listed items" list (a reimbursement list, not a register). **CZ (Czechia) / LV (Latvia)** since v0.13.0 — SÚKL DLP **68,581** products (data as of 2026-11-01) / ZVA HumanProducts **18,766** registration numbers (data as of 2026-11-11); both are registers, and listed ≠ on sale. **MO (Macao)** starts with a link layer + an application letter (not loaded before approval). The database now holds **731,078** products (KR 97,356; AU 44,794; EU 2,095; FR 15,799, data as of 2026-11-03; TGA ARTG Medicines 2026-10-28 loaded).
+**TW (Taiwan)**: live since v0.7.0 — 17,179 TFDA products loaded, quick_check ok / FK 0; TW is enabled in `data/markets.json` and zh-Hant in `data/languages.json`; at v0.7.0 the site covered **14 countries + the EU regional layer (15 markets)** in five languages (including full-site zh-Hant and fr), and About carries the TFDA / OGDL v1.0 attribution (data as of 2026-12-16). TW strengths are parsed from product names, and ingredient pages state the limited confidence. **HK (Hong Kong SAR, China)** has been live since v0.9.0 at the name/ingredient layer (14,056 registered products; no strength/dosage form/status). **EU (regional layer)** has been live since v0.11.0 — EC Union Register (CC BY 4.0) + EMA, **2,112** centrally authorised products and 2,195 ingredient records (no strength/dosage form/package; authorisation valid ≠ on sale in each country). **JP (Japan)** since v0.12.0 — 12,590 items from the MHLW "NHI price-listed items" list (a reimbursement list, not a register). **CZ (Czechia) / LV (Latvia)** since v0.13.0 — SÚKL DLP **68,825** products (data as of 2026-12-15) / ZVA HumanProducts **18,865** registration numbers (data as of 2026-12-16); both are registers, and listed ≠ on sale. **MO (Macao)** starts with a link layer + an application letter (not loaded before approval). The database now holds **736,189** products (KR 97,968; AU 44,794; EU 2,112; FR 15,884, data as of 2026-11-30; TGA ARTG Medicines 2026-10-28 loaded).
 
-The 61,051 UK records were filtered from 167,533 AMP records: the dm+d entry also contains **devices/consumables** (stoma bags, compression stockings, dressings, braces), and the single rule "does the name contain a dose" removed about 100,000 of them.
+The 61,335 UK records (dm+d 61,332 + 3 manual seeds) were filtered from 167,958 AMP records (61,332 kept, skip_device 106,626): the dm+d entry also contains **devices/consumables** (stoma bags, compression stockings, dressings, braces), and the single rule "does the name contain a dose" removed about 100,000 of them.
 
-**UK salt-form recovery**: dm+d ingredient names carry salt forms (besilate / fumarate / trihydrate…), but the early ingest created only the base variant and dropped the salt. `etl/fix_dmd_salts.py` parses salt forms from `f_ingredient2` and has restored **15,083 GB components** (salt coverage 2.0% → 25.0%, 127 new variants), preparing the ground for D2 base conversion; see [reports/gb-salt-recovery.md](reports/gb-salt-recovery.md).
+**UK salt-form recovery**: dm+d ingredient names carry salt forms (besilate / fumarate / trihydrate…), but the early ingest created only the base variant and dropped the salt. `etl/fix_dmd_salts.py` parses salt forms from `f_ingredient2`, preparing the ground for D2 base conversion. **After the v1.2.15 refresh it was re-run**, remapping **10,596 GB components** (0 new variants). **DB check on 2026-12-17**: of 65,914 GB dm+d components, **11,911 (18.1%)** sit on a variant with a non-empty `variant.salt`. The historical first-round figure (2026-10: 15,083 components / 25.0%, [reports/gb-salt-recovery.md](reports/gb-salt-recovery.md)) is no longer the current number; see [reports/2026-12-17-data3-write-window.md](reports/2026-12-17-data3-write-window.md) for the v1.2.15 handling.
 
-**ATC coverage** (as queried on 2026-11-18): **44.2%** of all substances (6,029 / 13,645); counting drug entities only (INN / biologics / nutritional agents), **67.3%** (5,690 / 8,458). v0.13.3 added all 908 Czech substances introduced in v0.13.0 to `data/entity_type.csv` (519 with a type; 389 counted as "cannot decide, leave blank"), which moved the denominator from 8,447 to 8,458; v0.13.6 then merged 3 groups of synonyms (acetic acid / micronised ethinylestradiol / dried ferrous sulfate), moving the all-substance denominator from 13,648 to 13,645. Non-INN entities such as crude drugs / homeopathics / materials are no longer chased for ATC gaps — `data/entity_type.csv` classifies entities, and ChEMBL (CC BY-SA) only fills blanks.
+**ATC coverage** (as queried on 2026-12-17; `site/dist/about.html` matches the DB): **41.4%** of all substances (6,878 / 16,606); counting drug entities only (`inn_drug` in `entity_type.csv` that exist in the current database), **69.2%** (5,853 / 8,459). Historical note: v0.13.3 added all 908 Czech substances introduced in v0.13.0 to `data/entity_type.csv` (519 with a type; 389 counted as "cannot decide, leave blank"; denominator then 8,447 → 8,458); v0.13.6 merged 3 groups of synonyms (acetic acid / micronised ethinylestradiol / dried ferrous sulfate; all-substance denominator then 13,648 → 13,645). With the new sources loaded the denominators are now 8,459 / 16,606. Non-INN entities such as crude drugs / homeopathics / materials are no longer chased for ATC gaps — `data/entity_type.csv` classifies entities, and ChEMBL (CC BY-SA) only fills blanks.
 
 > 2026-10 review: the NHSA "drug classification and code database" has a separate brand-name column, but the public entry point only offers increments by "announcement batch" and cannot export the whole database; in a sample of 1,768 rows, 5.1% had a brand name. The CN layer is therefore designed around **generic name + manufacturer + strength + approval number**, with the brand name optional.
 
@@ -227,11 +227,11 @@ The ingest does four things:
 
 | Item | Value |
 |---|---|
-| DPD product rows | 58,379 |
-| Loaded (Human, non-homeopathic, ≤8 ingredients, excipients removed) | **43,847** (active 14,519 / discontinued 29,323 / withdrawn 5) |
-| With strength | 43,775 / 43,847 ≈ 99.8% |
-| Excluded | veterinary/radiopharmaceutical/disinfectant 7,340 · homeopathic 5,571 · multivitamins (ingredients >8) 1,169 |
-| Names (index keys) with CA | 25,223; names that occur only in Canada 22,172 |
+| DPD product rows | 58,566 |
+| Loaded (Human, non-homeopathic, ≤8 ingredients, excipients removed) | **44,029** (active 14,645 / discontinued 29,379 / withdrawn 5) |
+| With strength | 43,958 / 44,029 ≈ 99.8% |
+| Excluded | veterinary/radiopharmaceutical/disinfectant 7,341 · homeopathic 5,571 · multivitamins (ingredients >8) 1,169 · no ingredient 371 |
+| Names (index keys) with CA | 30,364; names that occur only in Canada 28,177 |
 
 **Known gaps**: DPD has no package quantity or price; many OTC consumer packs (older Tylenol / Advil / Motrin packs) were approved before computerisation, only some DINs are in DPD, and some OTC products on the shelf may not be found.
 
