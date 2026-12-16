@@ -291,3 +291,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File deploy\sync_r2.ps1 -ApproveL
 | 11 | SEO / 链接 | ✅ sitemap 5 片 232,815 URL；robots/404/canonical/hreflang 经 verify；长尾稳定名/无版本号/9 语切换器门禁通过 |
 | 12 | 隐私 / 署名 / 合规 | ✅ GoatCounter/隐私说明经 verify；三条底线未变（CHANGELOG 明示）；About 含 736,189 产品与来源日期 |
 | 13 | 首屏可见性 | ✅ `first_screen_check.py --gate`：24 扫描 0 项未达、baseline 退化 0；CI first-screen 24 扫描 0 项未达 |
+
+## 11. 收尾：tag + GitHub Release（task-12，2026-12-17 北京 05:2x）
+
+- 前置：Lead 已审阅并 commit + push main `2a2a3133b92bd421b1c003b3214a9c0183ed04c4`（`v1.2.15: 13 源数据刷新（736,189 产品）+ 11 语文案同步 + 发布台账`）；`HEAD = origin/main = 2a2a3133b92`，`CHANGELOG` 第一节 `## v1.2.15 — 2026-12-17`，tag `v1.2.15` 此前不存在；工作区仅既有 `.dsh` 未提交项。
+- **annotated tag**：`& .\tools\git\cmd\git.exe tag -a v1.2.15 -m "v1.2.15 — 13 源数据刷新（736,189 产品）+ 11 语文案同步"` → exit 0；tag 对象 `0b008305a6d50a35fab0948eb9cda028db0c0a7c`，指向 commit **`2a2a3133b92bd421b1c003b3214a9c0183ed04c4`**。
+- **push tag**：`& .\tools\git\cmd\git.exe push origin v1.2.15` → exit 0，`[new tag] v1.2.15 -> v1.2.15`；`git ls-remote --tags origin v1.2.15` 返回 `0b008305a6d5… refs/tags/v1.2.15`，远端一致。
+- **GitHub Release**：`& $py deploy\github_release.py --tag v1.2.15 --dry-run` exit 0（tag v1.2.15 / name v1.2.15 / site https://drugcrossref.com/ / body_len 633 / link_hosts {"drugcrossref.com": 1}）→ 真发 `& $py deploy\github_release.py --tag v1.2.15` exit 0：`created: https://github.com/fuarnos/drug-brand-crossref/releases/tag/v1.2.15`。API 回查：**Release ID `485483550`**，`tag_name=v1.2.15`、`name=v1.2.15`、`draft=false`、`prerelease=false`、`target_commitish=main`、`published_at=2026-12-16T21:27:31Z`（北京 2026-12-17 05:27:31），正文 633 字符 = CHANGELOG v1.2.15 该节。
+- 本轮未 build / 未 sync / 未动 dist、R2 / 未改代码 / 未 commit。仅在本报告追加本节（此节尚未随 Lead 的 `2a2a3133b92` 提交，留待 Lead 下次 docs 提交或按需处理）。
