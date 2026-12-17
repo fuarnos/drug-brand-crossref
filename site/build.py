@@ -210,7 +210,7 @@ I18N = {
         "flow.s1": "Name", "flow.s2": "Confirm product", "flow.s3": "Target market",
         "home.recent": "Recently updated",
         "home.recent_all": "See all updates →",
-        "home.ph": "Enter a brand name, generic name, or text from the pack",
+        "home.ph": "Brand, generic or a line from the pack",
         "home.all": "All countries and regions", "home.us": "United States",
         "home.gb": "United Kingdom", "home.cn": "China", "home.es": "Spain",
         "home.mx": "Mexico", "home.au": "Australia", "home.ca": "Canada",
@@ -457,7 +457,7 @@ I18N = {
         "flow.s1": "Nombre", "flow.s2": "Confirmar producto", "flow.s3": "Mercado destino",
         "home.recent": "Novedades recientes",
         "home.recent_all": "Ver todas las novedades →",
-        "home.ph": "Introduce el nombre comercial, el genérico o texto del envase",
+        "home.ph": "Marca, genérico o una línea del envase",
         "home.all": "Todos los países y regiones", "home.us": "Estados Unidos",
         "home.gb": "Reino Unido", "home.cn": "China", "home.es": "España",
         "home.mx": "México", "home.au": "Australia", "home.ca": "Canadá",
@@ -698,7 +698,7 @@ I18N = {
         "flow.s1": "输名", "flow.s2": "确认产品", "flow.s3": "选目标市场",
         "home.recent": "最近更新",
         "home.recent_all": "查看全部更新 →",
-        "home.ph": "输入药品商品名、通用名或包装文字",
+        "home.ph": "输入商品名、通用名或包装文字",
         "home.all": "全部国家和地区", "home.us": "美国",
         "home.gb": "英国", "home.cn": "中国", "home.es": "西班牙",
         "home.mx": "墨西哥", "home.au": "澳大利亚", "home.ca": "加拿大",
@@ -921,7 +921,7 @@ FR_I18N: dict[str, str] = {
     "home.candidate": "Vous obtenez toujours un ensemble de candidats, jamais une réponse unique.",
     "flow.s1": "Nom", "flow.s2": "Confirmer le produit", "flow.s3": "Marché cible",
     "home.recent": "Récemment mis à jour", "home.recent_all": "Voir toutes les mises à jour →",
-    "home.ph": "Saisissez un nom commercial, un générique ou un texte de l’emballage",
+    "home.ph": "Marque, générique ou une ligne de la boîte",
     "home.all": "Tous les pays et régions", "home.us": "États-Unis", "home.gb": "Royaume-Uni",
     "home.cn": "Chine", "home.es": "Espagne", "home.mx": "Mexique", "home.au": "Australie",
     "home.ca": "Canada", "home.sg": "Singapour", "home.tw": "Chine Taïwan",
@@ -1105,12 +1105,12 @@ FR_I18N: dict[str, str] = {
     "release.MR": "libération modifiée", "release.none": "—",
     "unit.iu": "UI", "unit.unit": "unité", "unit.meq": "mEq", "unit.mci": "mCi",
     "unit.ug": "µg", "unit.microgram": "µg", "unit.万iu": "100 000 UI",
-    "hero.title": "Trouvez le même médicament dans un autre pays",
+    "hero.title": "Comment ce médicament s’appelle-t-il ailleurs ?",
     "hero.label": "Saisissez le nom figurant sur la boîte",
     "hero.try": "Essayez : Tylenol aux États-Unis → noms associés en Chine",
     "hero.sub": "Saisissez le nom figurant sur la boîte et voyez comment il s’appelle ailleurs.",
     "hero.howto": "Comment ça marche", "hero.sources": "Sources de données",
-    "hero.about": "À propos", "hero.cta": "Lancer la recherche",
+    "hero.about": "À propos", "hero.cta": "Rechercher",
     "u1.title": "Comprendre en 3 étapes", "u1.step1": "Saisissez le nom de la boîte",
     "u1.step1_hint": "Marque, générique, surnom ou une ligne de la boîte ; le dosage peut être inclus.",
     "u1.step2": "Vérifiez ce candidat : principe, dosage, forme",
@@ -1253,11 +1253,6 @@ FR_I18N: dict[str, str] = {
     "t11.cmp_note": "Comparaison de champs d'identité uniquement. Un nom ou un principe actif identique ne signifie pas que les produits sont interchangeables.",
     "t11.adv": "Filtres avancés",
     "res.src_label": "Marché d'enregistrement (seulement les enregistrements de ce marché)",
-    "home.target_label": "Pays de destination",
-    "home.tasks_title": "Tâches courantes",
-    "home.task_us_cn": "Médicament américain → nom en Chine",
-    "home.task_pack": "Je n’ai que le texte de l’emballage",
-    "home.task_browse": "Parcourir par catégorie de médicament",
 }
 FR_I18N.update({
     # v0.11.5 task-3：fr 启用时由 FR_PREP_KEYS 覆盖本行，两处保持同一句。
@@ -1964,12 +1959,12 @@ for _lang, _kv in NAME_LANG_I18N.items():
 UI_I18N = {
     "en": {
         # H0（v1.2.6）：首页极简 hero（用户 2026-11-26 参考图改版）
-        "hero.title": "Find the same medicine in another country",
+        "hero.title": "What is this medicine called in other countries?",
         "hero.label": "Type the name on the pack",
         "hero.try": "Try: US Tylenol → see related names in China",
         "hero.sub": "Type the name on the pack — see what it is called in other countries or regions.",
         "hero.howto": "How it works", "hero.sources": "Data sources", "hero.about": "About us",
-        "hero.cta": "Start search",
+        "hero.cta": "Look up",
         "u1.title": "How to use it in 3 steps",
         "u1.step1": "Type the name from the pack",
         "u1.step1_hint": ("Brand, generic name, nickname, or a line from the pack — "
@@ -2192,20 +2187,15 @@ UI_I18N = {
         "t11.cmp_note": "Field-by-field identity comparison only. Same name or same ingredient does not mean the products are interchangeable.",
         "t11.adv": "Advanced filters",
         "res.src_label": "Record market (only records registered here)",
-            "home.target_label": "Target country",
-        "home.tasks_title": "Common tasks",
-        "home.task_us_cn": "US medicine → name in China",
-        "home.task_pack": "I only have the text on the pack",
-        "home.task_browse": "Browse by medicine category",
-},
+    },
     "es": {
         # H0（v1.2.6）：首页极简 hero（用户 2026-11-26 参考图改版）
-        "hero.title": "Encuentra el mismo medicamento en otro país",
+        "hero.title": "¿Cómo se llama este medicamento en otros países?",
         "hero.label": "Escribe el nombre del envase",
         "hero.try": "Prueba: Tylenol en EE. UU. → nombres relacionados en China",
         "hero.sub": "Escribe el nombre del envase y mira cómo se llama en otros países o regiones.",
         "hero.howto": "Cómo funciona", "hero.sources": "Fuentes de datos", "hero.about": "Quiénes somos",
-        "hero.cta": "Iniciar búsqueda",
+        "hero.cta": "Buscar",
         "u1.title": "Cómo funciona en 3 pasos",
         "u1.step1": "Escribe el nombre del envase",
         "u1.step1_hint": ("Marca, genérico, apodo o una línea del envase; la dosis puede "
@@ -2409,20 +2399,15 @@ UI_I18N = {
         "t11.cmp_note": "Solo se comparan campos de identidad. Mismo nombre o mismo principio no significa que los productos sean intercambiables.",
         "t11.adv": "Filtros avanzados",
         "res.src_label": "Mercado del registro (solo registros de aquí)",
-            "home.target_label": "País de destino",
-        "home.tasks_title": "Tareas frecuentes",
-        "home.task_us_cn": "Medicamento de EE. UU. → nombre en China",
-        "home.task_pack": "Solo tengo el texto del envase",
-        "home.task_browse": "Explorar por categoría de medicamento",
-},
+    },
     "zh": {
         # H0（v1.2.6）：首页极简 hero（用户 2026-11-26 参考图改版）
-        "hero.title": "查同一种药在其他国家叫什么",
+        "hero.title": "查一个药在其他国家叫什么",
         "hero.label": "输入药盒上写的名字",
         "hero.try": "试试看：美国 Tylenol → 查中国的相关药名",
         "hero.sub": "查药盒上的名字，看它在其他国家或地区叫什么。",
         "hero.howto": "怎么用", "hero.sources": "数据来源", "hero.about": "关于我们",
-        "hero.cta": "开始查询",
+        "hero.cta": "查药名",
         "u1.title": "三步看懂",
         "u1.step1": "输入包装上的名字",
         "u1.step1_hint": "商品名、通用名、俗称或包装上一行字；可连剂量一起输入。",
@@ -2602,20 +2587,15 @@ UI_I18N = {
         "t11.cmp_note": "只按登记字段做身份对照；名字相同或成分相同都不代表这些产品可以互换。",
         "t11.adv": "高级筛选",
         "res.src_label": "记录市场（只看登记在这里的记录）",
-            "home.target_label": "目标国家",
-        "home.tasks_title": "常见任务",
-        "home.task_us_cn": "美国的药在中国叫什么？",
-        "home.task_pack": "我只有包装上的文字",
-        "home.task_browse": "按药品类别浏览",
-},
+    },
     "zh-Hant": {
         # H0（v1.2.6）：首頁極簡 hero（使用者 2026-11-26 參考圖改版）
-        "hero.title": "查同一種藥在其他國家叫什麼",
+        "hero.title": "查一個藥在其他國家叫什麼",
         "hero.label": "輸入藥盒上寫的名字",
         "hero.try": "試試看：美國 Tylenol → 查中國的相關藥名",
         "hero.sub": "查藥盒上的名字，看它在其他國家或地區叫什麼。",
         "hero.howto": "怎麼用", "hero.sources": "資料來源", "hero.about": "關於我們",
-        "hero.cta": "開始查詢",
+        "hero.cta": "查藥名",
         "u1.title": "三步看懂",
         "u1.step1": "輸入包裝上的名字",
         "u1.step1_hint": "商品名、通用名、俗稱或包裝上一行字；可連劑量一起輸入。",
@@ -2882,12 +2862,7 @@ UI_I18N = {
         "t11.cmp_note": "只按登記欄位做身分對照；名稱相同或成分相同都不代表這些產品可以互換。",
         "t11.adv": "進階篩選",
         "res.src_label": "記錄市場（只看登記在這裡的記錄）",
-            "home.target_label": "目標國家",
-        "home.tasks_title": "常見任務",
-        "home.task_us_cn": "美國的藥在中國叫什麼？",
-        "home.task_pack": "我只有包裝上的文字",
-        "home.task_browse": "按藥品類別瀏覽",
-},
+    },
 }
 
 # ── v0.9.8 task-13（UI 批次 A-2）：统一外壳 / 名字页警示 / 成分页身份行文案 ──
@@ -4041,7 +4016,7 @@ KO_I18N: dict[str, str] = {
     'home.loading': '색인 불러오는 중…',
     'home.lv': '라트비아',
     'home.mx': '멕시코',
-    'home.ph': "상품명, 일반명 또는 포장에 적힌 문구를 입력하세요",
+    'home.ph': '상품명, 일반명 또는 포장에 적힌 한 줄',
     'home.recent': '최근 업데이트',
     'home.recent_all': '전체 업데이트 보기 →',
     'home.sg': '싱가포르',
@@ -4344,12 +4319,12 @@ KO_I18N: dict[str, str] = {
     'u1.step2_hint': '카드는 후보 하나를 보여줄 뿐 정답이 아닙니다 — 성분·함량·제형을 포장과 대조하세요.',
     'u1.step3': '대상 시장을 선택하세요',
     'u1.step3_hint': '대상 시장을 선택하면 같은 성분이 그곳에서 무엇으로 불리는지 볼 수 있습니다. 후보 목록 자체는 바뀌지 않습니다.',
-    'hero.title': "같은 약이 다른 나라에서는 뭐라고 불리는지 찾아보세요",
+    'hero.title': '이 약은 다른 나라에서 뭐라고 부를까요?',
     'hero.label': '약 상자에 적힌 이름을 입력하세요',
     'hero.try': '예: 미국 Tylenol → 중국의 관련 약 이름 보기',
     'hero.sub': '약 상자의 이름을 입력하면 다른 나라·지역에서 뭐라고 부르는지 볼 수 있습니다.',
     'hero.howto': '사용 방법', 'hero.sources': '데이터 출처', 'hero.about': '소개',
-    'hero.cta': "검색 시작",
+    'hero.cta': '약 이름 검색',
     'u1.title': '3단계로 사용하는 방법',
     'u1.try': '예시:',
     # V4（v0.14.0）：首页「跨国查名」示例链接 + 「按包装文字搜索」分组标签
@@ -4394,11 +4369,6 @@ KO_I18N: dict[str, str] = {
     'whatsnew.lang_note': '릴리스 노트는 기계 번역(AI)이며, CHANGELOG.md의 중국어 원문이 기준입니다.',
     'whatsnew.pending': '중국어 원문만 있음 — 영어/스페인어 번역 대기 중.',
     'whatsnew.title': '새 소식',
-    "home.target_label": "대상 국가",
-    "home.tasks_title": "자주 하는 작업",
-    "home.task_us_cn": "미국 약 → 중국에서의 이름",
-    "home.task_pack": "포장에 적힌 문구만 있어요",
-    "home.task_browse": "의약품 분류별로 찾아보기",
 }
 
 # ── L2（v0.16.0）：日语界面文案（第 7 语言）────────────────────────────────
@@ -4750,7 +4720,7 @@ JA_I18N: dict[str, str] = {
     'home.loading': '索引を読み込み中…',
     'home.lv': 'ラトビア',
     'home.mx': 'メキシコ',
-    'home.ph': "商品名・一般名・包装の記載を入力",
+    'home.ph': 'ブランド名・一般名・包装の一行',
     'home.recent': '最近の更新',
     'home.recent_all': 'すべての更新を見る →',
     'home.sg': 'シンガポール',
@@ -5057,12 +5027,12 @@ JA_I18N: dict[str, str] = {
     'u1.step2_hint': 'カードは候補を1つ示すだけで、答えではありません — 包装と照らして成分・含量・剤形を確認してください。',
     'u1.step3': '対象市場を選ぶ',
     'u1.step3_hint': '対象市場を選ぶと同じ成分がそこで何と呼ばれているか分かります。候補リスト自体は変わりません。',
-    'hero.title': "同じ薬が他の国で何と呼ばれているか調べる",
+    'hero.title': 'この薬は他の国で何と呼ばれている？',
     'hero.label': '箱に書かれた名前を入力',
     'hero.try': '例：米国 Tylenol → 中国の関連名を見る',
     'hero.sub': '箱に書かれた名前を入力すると、他の国・地域での呼び名がわかります。',
     'hero.howto': '使い方', 'hero.sources': 'データの出典', 'hero.about': '運営について',
-    'hero.cta': "検索開始",
+    'hero.cta': '薬名を検索',
     'u1.title': '3ステップで使う',
     'u1.try': '例：',
     'u2.hint': '同じ成分の現地名称 — 国・地域をクリックすると製品を表示します。未収録でも、そこに存在しない証明にはなりません。',
@@ -5104,11 +5074,6 @@ JA_I18N: dict[str, str] = {
     'whatsnew.lang_note': 'リリースノートは機械翻訳（AI）であり、CHANGELOG.md の中国語原文が基準です。',
     'whatsnew.pending': '中国語原文のみ — 英語/スペイン語の翻訳待ち。',
     'whatsnew.title': '新着情報',
-    "home.target_label": "対象国",
-    "home.tasks_title": "よくある作業",
-    "home.task_us_cn": "米国の薬 → 中国での名称",
-    "home.task_pack": "包装の記載しかない",
-    "home.task_browse": "薬の分類から探す",
 }
 
 
@@ -5461,7 +5426,7 @@ CS_I18N: dict[str, str] = {
     'home.loading': 'Načítá se index…',
     'home.lv': 'Lotyšsko',
     'home.mx': 'Mexiko',
-    'home.ph': "Zadejte obchodní název, generický název nebo text z obalu",
+    'home.ph': 'Ochranná známka, generický název nebo řádek z obalu',
     'home.recent': 'Nedávno aktualizováno',
     'home.recent_all': 'Zobrazit všechny aktualizace →',
     'home.sg': 'Singapur',
@@ -5768,12 +5733,12 @@ CS_I18N: dict[str, str] = {
     'u1.step2_hint': 'Karta ukazuje jednoho kandidáta, nikdy ne konečnou odpověď — porovnejte jeho léčivou látku, sílu a lékovou formu s obalem.',
     'u1.step3': 'Vyberte cílový trh',
     'u1.step3_hint': 'Zvolte cílový trh a zjistěte, jak se stejná léčivá látka nazývá tam; samotný seznam kandidátů se nemění.',
-    'hero.title': "Najděte stejný lék v jiné zemi",
+    'hero.title': 'Jak se tento lék jmenuje v jiných zemích?',
     'hero.label': 'Zadejte název z krabičky',
     'hero.try': 'Zkuste: Tylenol v USA → související názvy v Číně',
     'hero.sub': 'Zadejte název z krabičky a zjistěte, jak se jmenuje v jiných zemích či regionech.',
     'hero.howto': 'Jak to funguje', 'hero.sources': 'Zdroje dat', 'hero.about': 'O nás',
-    'hero.cta': "Začít hledat",
+    'hero.cta': 'Vyhledat lék',
     'u1.title': 'Jak to používat ve 3 krocích',
     'u1.try': 'Zkuste:',
     'u2.hint': 'Stejná léčivá látka, místní název — klikněte na zemi/region a zobrazí se její přípravky. To, že záznam v seznamu není, neznamená, že tam není dostupný.',
@@ -5815,11 +5780,6 @@ CS_I18N: dict[str, str] = {
     'whatsnew.lang_note': 'Poznámky k vydání jsou strojově přeložené (AI); závazný je čínský originál v CHANGELOG.md.',
     'whatsnew.pending': 'Pouze čínský originál — anglický a španělský překlad se připravuje.',
     'whatsnew.title': 'Co je nového',
-    "home.target_label": "Cílová země",
-    "home.tasks_title": "Běžné úkoly",
-    "home.task_us_cn": "Lék z USA → název v Číně",
-    "home.task_pack": "Mám jen text z obalu",
-    "home.task_browse": "Procházet podle kategorie léku",
 }
 
 
@@ -6168,7 +6128,7 @@ LV_I18N: dict[str, str] = {
     'home.loading': 'Ielādē indeksu…',
     'home.lv': 'Latvija',
     'home.mx': 'Meksika',
-    'home.ph': "Ievadiet zīmola nosaukumu, vispārējo nosaukumu vai tekstu no iepakojuma",
+    'home.ph': 'Zīmols, vispārējais nosaukums vai teksts no iepakojuma',
     'home.recent': 'Nesen atjaunināts',
     'home.recent_all': 'Skatīt visus atjauninājumus →',
     'home.sg': 'Singapūra',
@@ -6475,12 +6435,12 @@ LV_I18N: dict[str, str] = {
     'u1.step2_hint': 'Kartīte rāda vienu kandidātu, nekad galīgo atbildi — salīdziniet tā aktīvo vielu, stiprumu un zāļu formu ar savu iepakojumu.',
     'u1.step3': 'Izvēlieties mērķa tirgu',
     'u1.step3_hint': 'Izvēlieties mērķa tirgu, lai redzētu, kā tur sauc to pašu aktīvo vielu; pats kandidātu saraksts nemainās.',
-    'hero.title': "Atrodiet tās pašas zāles citā valstī",
+    'hero.title': 'Kā šīs zāles sauc citās valstīs?',
     'hero.label': 'Ievadiet nosaukumu no iepakojuma',
     'hero.try': 'Izmēģiniet: Tylenol ASV → saistītie nosaukumi Ķīnā',
     'hero.sub': 'Ievadiet nosaukumu no iepakojuma un uzziniet, kā to sauc citās valstīs vai reģionos.',
     'hero.howto': 'Kā tas darbojas', 'hero.sources': 'Datu avoti', 'hero.about': 'Par mums',
-    'hero.cta': "Sākt meklēšanu",
+    'hero.cta': 'Meklēt zāles',
     'u1.title': 'Kā to lietot trīs soļos',
     'u1.try': 'Izmēģiniet:',
     'u2.hint': 'Tā pati aktīvā viela, vietējais nosaukums — noklikšķiniet uz valsts/reģiona, lai redzētu tā produktus. Ja produkts nav sarakstā, tas nenozīmē, ka tas tur nav pieejams.',
@@ -6522,11 +6482,6 @@ LV_I18N: dict[str, str] = {
     'whatsnew.lang_note': 'Versijas piezīmes ir mašīntulkotas (AI); noteicošais ir ķīniešu oriģināls failā CHANGELOG.md.',
     'whatsnew.pending': 'Tikai ķīniešu oriģināls — tulkojums angļu/spāņu valodā vēl nav gatavs.',
     'whatsnew.title': 'Kas jauns',
-    "home.target_label": "Mērķa valsts",
-    "home.tasks_title": "Bieži veicamie uzdevumi",
-    "home.task_us_cn": "ASV zāles → nosaukums Ķīnā",
-    "home.task_pack": "Man ir tikai teksts uz iepakojuma",
-    "home.task_browse": "Pārlūkot pēc zāļu kategorijas",
 }
 
 
@@ -6866,12 +6821,12 @@ NB_I18N: dict[str, str] = {
     "glossary.term": "Begrep",
     "glossary.title": "Ordliste",
     "hero.about": "Om oss",
-    "hero.cta": "Start søk",
+    "hero.cta": "Slå opp",
     "hero.howto": "Hvordan det virker",
     "hero.label": "Skriv navnet på pakningen",
     "hero.sources": "Datakilder",
     "hero.sub": "Skriv navnet på pakningen — se hva det heter i andre land eller regioner.",
-    "hero.title": "Finn det samme legemiddelet i et annet land",
+    "hero.title": "Hva heter dette legemiddelet i andre land?",
     "hero.try": "Prøv: amerikanske Tylenol → se relaterte navn i Kina",
     "home.all": "Alle land og regioner",
     "home.au": "Australia",
@@ -6898,7 +6853,7 @@ NB_I18N: dict[str, str] = {
     "home.mx": "Mexico",
     "home.my": "Malaysia",
     "home.no": "Norge",
-    "home.ph": "Skriv inn merkenavn, generisk navn eller tekst fra pakningen",
+    "home.ph": "Navnet på pakningen",
     "home.q_ph": "f.eks. Tylenol Extra Strength",
     "home.recent": "Nylig oppdatert",
     "home.recent_all": "Se alle oppdateringer →",
@@ -7288,11 +7243,6 @@ NB_I18N: dict[str, str] = {
     "whatsnew.lang_note": "Utgivelsesnotatene er maskinoversatt (AI); den kinesiske originalen i CHANGELOG.md er avgjørende.",
     "whatsnew.pending": "Bare kinesisk original — engelsk/spansk oversettelse mangler.",
     "whatsnew.title": "Nyheter",
-    "home.target_label": "Målland",
-    "home.tasks_title": "Vanlige oppgaver",
-    "home.task_us_cn": "Amerikansk legemiddel → navn i Kina",
-    "home.task_pack": "Jeg har bare teksten på pakningen",
-    "home.task_browse": "Bla gjennom etter legemiddelkategori",
 }
 MS_I18N: dict[str, str] = {
     "a1.approval": "Kelulusan / NDC / DIN",
@@ -7624,12 +7574,12 @@ MS_I18N: dict[str, str] = {
     "glossary.term": "Istilah",
     "glossary.title": "Glosari",
     "hero.about": "Tentang kami",
-    "hero.cta": "Mula cari",
+    "hero.cta": "Cari ubat",
     "hero.howto": "Cara ia berfungsi",
     "hero.label": "Taip nama pada pek",
     "hero.sources": "Sumber data",
     "hero.sub": "Taip nama pada pek — lihat apa namanya di negara atau wilayah lain.",
-    "hero.title": "Cari ubat yang sama di negara lain",
+    "hero.title": "Apakah nama ubat ini di negara lain?",
     "hero.try": "Cuba: Tylenol AS → lihat nama berkaitan di China",
     "home.all": "Semua negara dan wilayah",
     "home.au": "Australia",
@@ -7656,7 +7606,7 @@ MS_I18N: dict[str, str] = {
     "home.mx": "Mexico",
     "home.my": "Malaysia",
     "home.no": "Norway",
-    "home.ph": "Masukkan nama jenama, nama generik atau teks pada pek",
+    "home.ph": "Nama pada pek",
     "home.q_ph": "contohnya Tylenol Extra Strength",
     "home.recent": "Dikemas kini baru-baru ini",
     "home.recent_all": "Lihat semua kemas kini →",
@@ -8046,11 +7996,6 @@ MS_I18N: dict[str, str] = {
     "whatsnew.lang_note": "Nota keluaran diterjemah mesin (AI); asal Cina dalam CHANGELOG.md ialah rujukan muktamad.",
     "whatsnew.pending": "Asal Cina sahaja — terjemahan Inggeris/Sepanyol belum sedia.",
     "whatsnew.title": "Apa yang baharu",
-    "home.target_label": "Negara sasaran",
-    "home.tasks_title": "Tugasan biasa",
-    "home.task_us_cn": "Ubat AS → nama di China",
-    "home.task_pack": "Saya hanya ada teks pada pek",
-    "home.task_browse": "Layari mengikut kategori ubat",
 }
 
 
@@ -8222,15 +8167,15 @@ V019_I18N: dict[str, dict[str, str]] = {
         "lv": 'Kā šīs zāles sauc citur?',
     },
     "home.ph": {
-        "en": "Enter a brand name, generic name, or text from the pack",
-        "es": "Introduce el nombre comercial, el genérico o texto del envase",
-        "zh": "输入药品商品名、通用名或包装文字",
-        "zh-Hant": "輸入藥品商品名、通用名或包裝文字",
-        "fr": "Saisissez un nom commercial, un générique ou un texte de l’emballage",
-        "ko": "상품명, 일반명 또는 포장에 적힌 문구를 입력하세요",
-        "ja": "商品名・一般名・包装の記載を入力",
-        "cs": "Zadejte obchodní název, generický název nebo text z obalu",
-        "lv": "Ievadiet zīmola nosaukumu, vispārējo nosaukumu vai tekstu no iepakojuma",
+        "en": 'The name on the pack',
+        "es": 'El nombre del envase',
+        "zh": '药盒上写的名字',
+        "zh-Hant": '藥盒上寫的名字',
+        "fr": 'Le nom sur la boîte',
+        "ko": '약 상자에 적힌 이름',
+        "ja": '薬の箱に書かれた名前',
+        "cs": 'Název na krabičce',
+        "lv": 'Nosaukums uz iepakojuma',
     },
     "home.q_ph": {
         "en": 'e.g. Tylenol Extra Strength',
@@ -13758,7 +13703,7 @@ function render(){
     if(identityEl) identityEl.innerHTML='';
     var tb0 = document.getElementById('targetbar');
     if(tb0){ tb0.hidden = true; tb0.innerHTML = ''; }
-    setH1('', 'hero.title');
+    setH1('', 'home.h1');
     document.title = TITLE_DEFAULT;
     const r0 = document.getElementById('report'); if(r0) r0.style.display='none'; return; }
   document.documentElement.classList.add('has-q');   // task-12：移动端粘性搜索条
@@ -16201,7 +16146,7 @@ def page(title: str, body: str, prefix: str = "", lang: str = "en",
 <header class="hdr-shell hdr-hero"><div class="wrap">
   <a class="logo logo-word" href="{prefix}index.html" title="DrugCrossRef — 药品商品名跨国定位">DrugCrossRef
     <span class="logo-zh">药品商品名跨国定位</span></a>
-  {_shell_right(prefix, sw, lang, hero=True)}
+  {_hero_nav_html(prefix)}{_shell_right(prefix, sw, lang, hero=True)}
 </div></header>
 <main id="main"><div class="wrap">"""
         else:
@@ -20954,158 +20899,121 @@ def _home_recent(prefix: str, lang: str = "en", limit: int = 3) -> str:
 
 
 HOME_HERO_CSS = """<style>
-/* v1.2.16（RV15/RV18/RV20）：首页极简首屏 —— H1 一句话 + [搜索框][目标国家][开始查询]。
-   只随首页内联注入（head_js），不进 assets/style.css；长尾六类 HTML/CSS 零变化。
-   颜色只用 :root 现有 token（--bg/--fg/--muted/--line/--card/--accent/--accent-weak/--surface-2）。 */
+/* H0（v1.2.6）：首页极简 hero（用户 2026-11-26 参考图；配色只用 :root 现有 token，不引入新色值）。
+   只随首页内联注入（head_js），不进 assets/style.css —— 其它页面与 33 万长尾页字节不变。 */
 .home-hero main{padding:0 0 56px}
 .home-hero .hdr-hero{border-bottom:0;background:var(--bg)}
-.home-hero .hdr-hero .wrap{height:64px;min-height:56px;width:100%;max-width:none;padding:0 clamp(16px,3vw,40px)}
+.home-hero .hdr-hero .wrap{height:72px;width:100%;max-width:none;padding:0 clamp(16px,3vw,40px)}
 .home-hero .logo-word{font-size:22px;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--fg)}
 .home-hero .logo-word:hover{text-decoration:none;color:var(--accent)}
-.home-hero .logo-zh{display:none}
-/* RV20：右上固定语言胶囊（只显示 🌐 + 当前语言自称；列表展开才见其它语言） */
-.home-hero .sn-right{position:fixed;top:8px;right:clamp(12px,3vw,40px);z-index:70;margin-left:0}
-.home-hero .sn-right .langdd>summary.langsum{min-height:44px;padding:0 14px;gap:6px;
- border:1px solid var(--line);background:var(--card);border-radius:999px;
- box-shadow:0 2px 8px rgba(31,35,40,.08);font-size:15px;font-weight:700}
-.home-hero .sn-right .langsum .llabel,.home-hero .sn-right .langsum .lsep{display:none}
-.home-hero .sn-right .langsum .globe{font-size:18px}
-.home-hero .sn-right .langsum .lname{color:var(--fg);font-weight:700}
-.home-hero .sn-right .sn-panel{right:0;left:auto;top:calc(100% + 6px);
- max-height:var(--float-max-h);max-width:calc(100vw - 2 * var(--float-gutter));overflow:auto}
-/* hero 不再撑满一屏：说明 + 搜索行 + 按钮在首屏，示例/步骤紧邻其下 */
 .home-hero .hero{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
- text-align:center;min-height:0;padding:clamp(20px,6vh,56px) 0 14px}
-.home-hero .hero-title{font-size:clamp(28px,4.4vw,48px);line-height:1.15;font-weight:800;
- letter-spacing:-.02em;color:var(--fg);margin:0 0 clamp(14px,2.6vh,24px);max-width:24em}
-.home-hero .hero-label{display:none}
+ text-align:center;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);
+ padding:clamp(20px,9vh,104px) 0 32px}
+.home-hero .hero-title{font-size:clamp(30px,4.8vw,54px);line-height:1.15;font-weight:800;
+ letter-spacing:-.02em;color:var(--fg);margin:0 0 clamp(20px,3.4vh,34px);max-width:20em}
+.home-hero .hero-label{display:block;text-align:left;font-size:clamp(17px,1.7vw,18px);
+ font-weight:600;line-height:1.4;color:var(--fg);margin:0 0 10px}
 .home-hero .hero-sub{display:none}
-.home-hero .hero-try{display:none}
-.home-hero .hero-search{width:min(980px,100%);margin:clamp(12px,2.6vw,26px) auto 0;text-align:left}
-/* RV18：搜索行三列 grid —— 输入框自适应 + 目标国家 + 主按钮 */
-.home-hero .searchbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,200px) auto;
- gap:10px;align-items:stretch}
-.home-hero .sb-field{position:relative;display:flex;grid-column:1;min-width:0}
+.home-hero .hero-try{display:inline-block;margin:clamp(14px,2.4vh,20px) 0 0;
+ font-size:clamp(15px,1.8vw,17px);line-height:1.5;color:var(--accent);text-decoration:none;
+ border-bottom:1px dashed var(--accent)}
+.home-hero .hero-try:hover,.home-hero .hero-try:focus-visible{text-decoration:underline}
+/* H2（v1.2.7）：页头三链接 + 语言胶囊（🌐 语言 · 简体中文 ▾）。胶囊的 .llabel/.lsep
+   已在通用壳 CSS 里（.sn-right .langsum …）；这里只把「链接 + 胶囊」整组靠右：
+   h2nav 吸收剩余空间（margin-left:auto），胶囊不再自带 auto 左外边距，两者相邻。 */
+.home-hero .h2nav{display:flex;align-items:center;gap:18px;margin-left:auto;font-size:15px}
+.home-hero .h2nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+.home-hero .h2nav a:hover,.home-hero .h2nav a:focus-visible{color:var(--accent);text-decoration:underline}
+.home-hero .sn-right{margin-left:0}
+/* 768–1024 的通用壳会把 .sn 换成第二行（header.hdr-shell .sn{order:3;flex-basis:100%}），
+   首页一行放得下（字标 + 三链接 + 胶囊），这里按单行排，避免多占 44px 首屏。 */
+@media (min-width:768px){.home-hero .h2nav{order:0;flex-basis:auto}}
+.home-hero .hero-search{width:min(880px,100%);margin:clamp(22px,4vw,40px) auto 0}
+.home-hero .searchbar{display:flex;align-items:center;gap:12px;row-gap:10px}
+.home-hero .sb-field{position:relative;display:flex;flex:1 1 auto;min-width:0}
 .home-hero .sb-mag{position:absolute;left:18px;top:50%;transform:translateY(-50%);
  color:var(--muted);display:inline-flex;pointer-events:none}
-.home-hero .searchbar #q{flex:1 1 auto;width:100%;min-width:0;height:60px;padding:0 16px 0 50px;
+.home-hero .searchbar #q{flex:1 1 auto;min-width:0;height:60px;padding:0 18px 0 50px;
  font-size:17px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}
 .home-hero .searchbar #q:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
-.home-hero .target-country{height:60px;width:100%;min-width:0;padding:0 12px;font-size:16px;
- border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);
- font-family:inherit;text-overflow:ellipsis}
-.home-hero .target-country:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
-.home-hero .sb-go{position:static;transform:none;height:60px;min-width:0;padding:0 24px;
+.home-hero .sb-go{position:static;transform:none;height:60px;min-width:132px;padding:0 26px;
  border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#fff;
- font-size:17px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+ font-size:17px;font-weight:600}
 .home-hero .sb-go:hover{filter:brightness(.94)}
 .home-hero .sb-go:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .home-hero .sb-go .sbg-ico{display:none}
 .home-hero .sb-hint{display:none}
-/* 示例/三步/常见任务 */
-.home-hero .tryrow{justify-content:flex-start;align-items:center;margin:14px 0 0;gap:8px;font-size:14px}
-.home-hero .tryrow .try-lbl{color:var(--muted);font-size:14px}
-.home-hero .tryrow button,.home-hero .tryrow a{min-height:40px;padding:4px 12px;border:1px solid var(--line);
- border-radius:999px;background:var(--card);color:var(--fg);font-size:14px;cursor:pointer;display:inline-flex;align-items:center}
-.home-hero .tryrow button:hover,.home-hero .tryrow button:focus-visible,
-.home-hero .tryrow a:hover,.home-hero .tryrow a:focus-visible{border-color:var(--accent);color:var(--accent)}
-.home-hero .flow3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;list-style:none;
- margin:12px 0 0;padding:0;font-size:16px;line-height:1.35;color:var(--fg)}
-.home-hero .flow3 li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.home-hero .flow3 .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
- border-radius:var(--r-pill);background:var(--accent-weak);color:var(--accent);font-size:13px;font-weight:700;line-height:1}
-.home-hero .flow3 li+li::before{content:"→";color:var(--muted);margin-right:2px}
-.home-hero .home-tasks{margin:22px 0 0;padding:14px 16px;border:1px solid var(--line);
- border-radius:12px;background:var(--card)}
-.home-hero .home-tasks h2{font-size:16px;margin:0 0 8px}
-.home-hero .tasklinks{display:flex;flex-wrap:wrap;gap:8px 10px}
-.home-hero .tasklinks a,.home-hero .tasklinks button{display:inline-flex;align-items:center;min-height:44px;
- padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);
- color:var(--fg);font-size:14px;text-decoration:none;cursor:pointer}
-.home-hero .tasklinks a:hover,.home-hero .tasklinks button:hover{border-color:var(--accent);color:var(--accent)}
-.home-hero .home-bottom{margin-top:22px}
-.home-hero .home-bottom .home-coverage{margin:0 0 12px;max-width:none;padding:8px 12px;border-left:3px solid var(--warn);border-radius:8px;background:var(--warnbg)}
-.home-hero .home-bottom-links{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0;font-size:14px}
-.home-hero .home-bottom-links a{color:var(--accent);display:inline-flex;align-items:center;min-height:32px}
-.home-hero .home-rest{margin-top:clamp(28px,5vw,52px);padding-top:24px;border-top:1px solid var(--line)}
-.home-hero .home-rest .flow3{margin-bottom:0}
-/* 查询生效（html.has-q，app.js 加）后 hero 收起、落地区隐藏：结果紧贴搜索框进入首屏。
-   固定语言胶囊挪到底角，避免滚动时盖住 sticky 搜索框/#q（must_not_cover）。 */
+.home-hero .hero-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+ margin:clamp(22px,4vw,44px) 0 0;font-size:16px;line-height:1.4}
+.home-hero .hero-links a{color:var(--accent);text-decoration:none;padding:8px 0}
+.home-hero .hero-links a:hover,.home-hero .hero-links a:focus-visible{text-decoration:underline}
+.home-hero .hero-links a+a{border-left:1px solid var(--line);margin-left:18px;padding-left:18px}
+.home-hero .home-rest{margin-top:clamp(32px,6vw,64px);padding-top:24px;border-top:1px solid var(--line)}
+.home-hero .home-rest .flow3{margin-bottom:14px}
+/* 查询生效（html.has-q，app.js 加）后 hero 收起：标题/副标题/三链接让位，结果立刻进入首屏。
+   功能不丢 —— 只是把「还没查」的落地页状态收起来。 */
 html.has-q .home-hero main{padding:0 0 40px}
 html.has-q .home-hero .hero{min-height:0;align-items:stretch;justify-content:flex-start;
  text-align:left;padding:10px 0 6px}
 html.has-q .home-hero .hero-title,html.has-q .home-hero .hero-label,
-html.has-q .home-hero .hero-sub,html.has-q .home-hero .hero-try{display:none}
+html.has-q .home-hero .hero-try{display:none}
 html.has-q .home-hero .hero-search{margin:0 auto 6px}
 html.has-q .home-hero .home-rest{margin-top:8px;padding-top:0;border-top:0}
-html.has-q .home-hero .sn-right{top:auto;bottom:16px;right:12px}
-html.has-q .home-hero .tryrow,html.has-q .home-hero .flow3,
-html.has-q .home-hero .home-tasks,html.has-q .home-hero .catquick,
-html.has-q .home-hero .homeupd,html.has-q .home-hero .home-bottom{display:none!important}
-/* 页脚导航（_shell_nav_html 仍在 footer） */
 .home-hero .footnav{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line);font-size:14px}
 .home-hero .footnav .sn{flex-wrap:wrap;gap:8px 16px}
 .home-hero .footnav .sn-panel{top:auto;bottom:100%;background:var(--surface-2);border:1px solid var(--line)}
 .home-hero .footnav .sn-panel-right{right:auto;left:0}
 @media (max-width:767px){
- .home-hero .hdr-hero .wrap{height:56px;min-height:56px;flex-wrap:nowrap;gap:8px;padding:0 12px}
- .home-hero .logo-word{font-size:19px}
- .home-hero .hero{padding:16px 0 12px}
- .home-hero .hero-title{font-size:clamp(26px,7.2vw,34px);margin-bottom:14px}
- .home-hero .sn-right{top:6px;right:10px}
- .home-hero .sn-right .langdd>summary.langsum{min-height:44px;padding:0 10px;font-size:14px}
- .home-hero .t11row{margin:10px 0 0;justify-content:flex-start;gap:6px}
- html.has-q .home-hero .sn-right{top:auto;bottom:calc(64px + env(safe-area-inset-bottom));right:10px}
+ /* 390 档：三链接单独一行（每项仍是 44px 触控高），语言胶囊留在第一行右侧；
+    .wrap 必须显式 flex-wrap:wrap（通用壳在 ≤767 是 nowrap，会把 100% 行宽压扁）。 */
+ .home-hero .hdr-hero .wrap{height:auto;min-height:56px;flex-wrap:wrap;gap:6px 10px;
+  padding-top:6px;padding-bottom:6px}
+ .home-hero .h2nav{order:3;flex-basis:100%;margin-left:0;justify-content:center;gap:16px;
+  font-size:14px;padding-bottom:2px}
+ /* 双语「显示原文对照」开关由 bilingual.js 插进页头 nav；手机首页放不下第 4 项，
+    会折成两行、把首屏往下压 44px。手机上首页隐藏它（v1.2.6 首页本来也没有这个开关），
+    其它顶层页与桌面首页照旧显示。 */
+ .home-hero .h2nav .bil-toggle{display:none}
+ .home-hero .sn-right{margin-left:auto}
+ .home-hero .hero{min-height:calc(100vh - 112px);min-height:calc(100svh - 112px);
+  padding:18px 0 28px}
 }
 @media (max-width:560px){
- .home-hero .searchbar{grid-template-columns:minmax(0,1fr) auto;gap:8px;row-gap:8px}
- .home-hero .sb-field{grid-column:1 / -1}
+ .home-hero .logo-word{font-size:19px}
+ .home-hero .hero-title{margin-bottom:16px}
+ .home-hero .searchbar{flex-wrap:wrap;row-gap:10px}
+ .home-hero .sb-field{flex:1 1 100%}
  .home-hero .sb-mag{left:14px}
- .home-hero .searchbar #q{height:54px;font-size:16px;padding-left:44px}
- .home-hero .target-country{height:52px;font-size:16px}
- .home-hero .sb-go{height:52px;min-width:0;padding:0 18px;font-size:16px}
- .home-hero .tryrow{margin-top:12px;font-size:14px;row-gap:6px}
- .home-hero .tryrow .try-lbl{flex-basis:100%}
- .home-hero .flow3{font-size:16px;gap:4px 6px}
- .home-hero .home-tasks h2{font-size:16px}
+ .home-hero .searchbar #q{flex:1 1 100%;height:54px;font-size:16px;padding-left:44px}
+ .home-hero .sb-go{flex:1 1 100%;height:52px;min-width:0;justify-content:center;margin-top:0}
+ /* 次级控件（想查哪里? / 市场 chips）独立成行，绝不压搜索框与按钮 */
+ .home-hero .t11row{margin:10px 0 0;justify-content:center;gap:6px}
+ .home-hero .hero-try{font-size:15px;margin-top:14px}
 }
 @media (prefers-reduced-motion:reduce){.home-hero *{transition:none!important;animation:none!important}}
 </style>"""
 
 
 def build_index_page(entries, stats, coverage) -> None:
-    """四份落地页：/ 、/es/ 、/zh/ 、/zh-hant/（v1.2.16 RV15/RV18/RV20）。内容相同，语言由脚本按路径/参数决定。"""
+    """四份落地页：/ 、/es/ 、/zh/ 、/zh-hant/。内容相同，语言由脚本按路径/参数决定。"""
     covline = ", ".join(f"{r['country']} {r['n_products']:,}" for r in coverage)
+    # v1.1.0（NO）：两处 <select> 的选项由同一份市场清单生成（见 _market_filter_codes）。
     market_options = _market_options_html(coverage)
-    body = """<section class="hero" id="hero" aria-labelledby="h1">
+    body = f"""<section class="hero" id="hero" aria-labelledby="h1">
 <h1 id="h1" class="hero-title" data-i18n="hero.title">@@HERO_TITLE@@</h1>
-<p class="hero-sub sr-only" data-i18n="hero.sub">@@HERO_SUB@@</p>
+<p class="hero-sub" data-i18n="hero.sub">@@HERO_SUB@@</p>
 <div class="searchwrap hero-search">
-<label class="sr-only" for="q" data-i18n="home.ph">@@HERO_PH@@</label>
+<label class="hero-label" for="q" data-i18n="hero.label">@@HERO_LABEL@@</label>
 <div class="searchbar">
 <span class="sb-field">
 <span class="sb-mag" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg></span>
-<input id="q" data-ph="home.ph" placeholder="@@HERO_PH@@" autocomplete="off" aria-autocomplete="list" aria-controls="ac" enterkeyhint="search">
+<input id="q" data-ph="home.q_ph" placeholder="@@HERO_PH@@" autocomplete="off" aria-autocomplete="list" aria-controls="ac" enterkeyhint="search">
 </span>
-<select id="country" class="target-country" data-i18n-aria="home.target_label" aria-label="@@TARGET_LABEL@@">
-<option value="" data-i18n="home.all">All countries and regions</option>
-@@MARKET_OPTIONS@@
-</select>
 <span class="sb-hint" data-i18n="home.slash_hint">Press / to focus</span>
 <button type="button" id="qgo" class="sb-go" data-i18n-aria="hero.cta" aria-label="@@HERO_CTA@@"><span class="sbg-t" data-i18n="hero.cta">@@HERO_CTA@@</span><span class="sbg-ico" aria-hidden="true">→</span></button>
 <div id="ac" role="listbox" aria-label="Suggestions" data-i18n-aria="home.suggestions"></div>
 </div>
-<div class="tryrow home-examples" id="examples">
-<span class="try-lbl" data-i18n="u1.try">Try:</span>
-<button type="button" data-q="Tylenol Extra Strength">Tylenol Extra Strength</button>
-<button type="button" data-q="Paracetamol">Paracetamol</button>
-<button type="button" data-q="Tylenol Extra Strength 960 mg/30 mL">Tylenol Extra Strength 960 mg/30 mL</button>
-</div>
-<ol class="flow3">
-  <li><span class="n" aria-hidden="true">1</span><span data-i18n="flow.s1">Name</span></li>
-  <li><span class="n" aria-hidden="true">2</span><span data-i18n="flow.s2">Confirm product</span></li>
-  <li><span class="n" aria-hidden="true">3</span><span data-i18n="flow.s3">Target market</span></li>
-</ol>
+<a class="hero-try" href="?q=Tylenol&amp;country=CN" data-i18n="hero.try">@@HERO_TRY@@</a>
 <div class="t11row">
 <p class="sub search-status" id="meta" role="status" aria-live="polite" aria-atomic="true"></p>
 </div>
@@ -21113,25 +21021,37 @@ def build_index_page(entries, stats, coverage) -> None:
 </div>
 </section>
 <div class="home-rest">
+<ol class="flow3">
+  <li><span class="n" aria-hidden="true">1</span><span data-i18n="flow.s1">Name</span></li>
+  <li><span class="n" aria-hidden="true">2</span><span data-i18n="flow.s2">Confirm product</span></li>
+  <li><span class="n" aria-hidden="true">3</span><span data-i18n="flow.s3">Target market</span></li>
+</ol>
+<!-- E3（v0.11.10）：首页给一组**可点击**示例（商品名 / 中文名 / 包装上一行字），
+     点击即填入搜索框并立即搜索；文案四语，取 HOME_EXAMPLES[lang]["quick"]。 -->
+<div class="tryrow"><span class="try-lbl" data-i18n="u1.try">Try:</span>{{examples}}
+<span class="try-lbl" data-i18n="home.try_pack">By pack text:</span>{{pack_examples}}</div>
 <div id="srcnote" class="srcnote" hidden role="status" aria-live="polite"></div>
 <div id="identity"></div>
 <!-- R1（v1.2.10）：三层固定顺序 = 你查的是（#identity）→ 想查哪里（#targetbar）→ 当地记录（#out）。 -->
 <div id="targetbar" class="r1bar" hidden></div>
 <p class="sub f2hint" id="f2hint" hidden></p>
 <div id="out"></div>
+<details class="mf-details advfilter ctry-details" id="ctrydetails">
+  <summary data-i18n="t11.adv">Advanced filters</summary>
+  <div class="ctry-panel">
+  <label class="sel-label" for="country" data-i18n="home.country_label">Target market: show the names used there (optional)</label>
+  <select id="country"><option value="" data-i18n="home.all">All countries and regions</option>
+    {market_options}</select>
+  <label class="sel-label src-label" for="src" data-i18n="res.src_label">Source market (only records from):</label>
+  <select id="src"><option value="" data-i18n="res.src_all">All source markets</option>
+    {market_options}</select>
+  </div>
+</details>
 <p class="sub report-line" id="report" style="display:none">
   <span data-i18n="report.note">Wrong ingredient, wrong dose, or a drug we do not have? Tell us:</span>
   <a id="reportLink" href="{REPORT_REPO}/issues/new?labels=data-error&amp;template=data-error.yml"
      target="_blank" rel="noopener" data-i18n="report.cta">Report this result</a>
 </p>
-<section class="home-tasks" aria-labelledby="tasks-title">
-  <h2 id="tasks-title" data-i18n="home.tasks_title">Common tasks</h2>
-  <div class="tasklinks">
-    <a href="?q=Tylenol+Extra+Strength&amp;src=US&amp;country=CN" data-i18n="home.task_us_cn">US medicine → name in China</a>
-    <button type="button" data-q="Tylenol Extra Strength 960 mg/30 mL" data-i18n="home.task_pack">I only have the text on the pack</button>
-    <a href="@@PREFIX@@atc.html" data-i18n="home.task_browse">Browse by medicine category</a>
-  </div>
-</section>
 <section id="u1guide" class="u1guide" aria-labelledby="u1title" data-i18n-aria="u1.aria">
   <div class="u1head"><h2 id="u1title" data-i18n="u1.title">How to use it in 3 steps</h2>
     <button type="button" id="u1close" class="u1close" data-i18n-aria="u1.close"
@@ -21140,52 +21060,47 @@ def build_index_page(entries, stats, coverage) -> None:
     <li class="u1step"><b data-i18n="u1.step1">Type the name from the pack</b>
       <p class="sub" data-i18n="u1.step1_hint">Brand, generic name, nickname, or a line from the pack — dose included is fine.</p>
       <div class="u1try"><span data-i18n="u1.try">Try:</span>
-        @@TRY1@@</div></li>
+        {{try1}}</div></li>
     <li class="u1step"><b data-i18n="u1.step2">Check this candidate: ingredient, strength, dosage form</b>
       <p class="sub" data-i18n="u1.step2_hint">The card shows one candidate, never the answer — check its ingredient, strength and form against your pack.</p>
       <div class="u1try"><span data-i18n="u1.try">Try:</span>
-        @@TRY2@@</div></li>
+        {{try2}}</div></li>
     <li class="u1step"><b data-i18n="u1.step3">Pick the target market</b>
       <p class="sub" data-i18n="u1.step3_hint">Pick a target market to see what the same ingredient is called there; the candidate list itself does not change.</p>
       <div class="u1try"><span data-i18n="u1.try">Try:</span>
-        @@TRY3@@</div></li>
+        {{try3}}</div></li>
   </ol>
 </section>
 <section class="catquick"><h2 data-i18n="cat.quick_title">Browse by category</h2>
-<div class="catgrid">@@CAT_CHIPS@@</div></section>
-@@RECENT@@
-<div class="home-bottom">
-<p class="sub home-coverage"><span data-i18n="home.coverage">An empty result does not mean the medicine
-does not exist. Coverage:</span> @@COVLINE@@.</p>
-<p class="sub home-bottom-links"><a href="@@PREFIX@@coverage.html" data-i18n="nav.coverage">Coverage</a> ·
-<a href="#u1guide" data-i18n="hero.howto">How it works</a> ·
-<a href="@@PREFIX@@warn.html" data-i18n="nav.warn">Warnings</a> ·
-<a href="@@PREFIX@@about.html" data-i18n="hero.about">About us</a></p>
-</div>
-<details class="mf-details advfilter ctry-details" id="ctrydetails">
-  <summary data-i18n="t11.adv">Advanced filters</summary>
-  <div class="ctry-panel">
-  <label class="sel-label src-label" for="src" data-i18n="res.src_label">Source market (only records from):</label>
-  <select id="src"><option value="" data-i18n="res.src_all">All source markets</option>
-    @@MARKET_OPTIONS@@</select>
-  </div>
-</details>
+<div class="catgrid">{{cat_chips}}</div></section>
+{{recent}}
+<!-- E4（v0.11.10）：加载机制说明（分片 / core 42 MB / gzip …）已移到 /about.html 的
+     「How search loads」一节；首页只保留脚本写入的状态（正在补全 / 加载失败 + 重试）。 -->
 <p class="sub" id="loadhint" hidden></p>
-</div>"""
+<div class="notice"><span data-i18n="home.coverage">An empty result does not mean the medicine
+does not exist. Coverage:</span> {covline}.</div>
+</div>
+<script defer src="{{prefix}}assets/app.js"></script>"""
     for code, _label, path in LANGS:
         prefix = "../" if path else ""
-        page_body = (body.replace("@@PREFIX@@", prefix)
-                     .replace("@@COVLINE@@", covline)
-                     .replace("@@MARKET_OPTIONS@@", market_options)
-                     .replace("@@TRY1@@", _sample_buttons(["Tylenol Extra Strength"]))
-                     .replace("@@TRY2@@", _sample_buttons(["Tylenol Extra Strength 500 mg"]))
-                     .replace("@@TRY3@@", _sample_buttons(["Tylenol Extra Strength 500 mg"]))
-                     .replace("@@CAT_CHIPS@@", _home_cat_chips(code, prefix))
-                     .replace("@@RECENT@@", _home_recent(prefix, code)))
+        ex = HOME_EXAMPLES.get(code) or HOME_EXAMPLES["en"]
+        page_body = (body.replace("{prefix}", prefix)
+                     .replace("{try1}", _sample_buttons(["Tylenol Extra Strength"]))
+                     .replace("{try2}", _sample_buttons(["Tylenol Extra Strength 500 mg"]))
+                     .replace("{try3}", _sample_buttons(["Tylenol Extra Strength 500 mg"]))
+                     .replace("{examples}", _sample_buttons(ex["quick"], code))
+                     .replace("{pack_examples}", _sample_buttons(ex["pack"]))
+                     .replace("{cat_chips}", _home_cat_chips(code, prefix))
+                     .replace("{recent}", _home_recent(prefix, code))
+                     .replace("{APP_BOOT}", _app_boot(prefix)))
+        # H2（v1.2.7）：hero 文案**构建时按语言直出** —— HTML 里就是该语言文字，
+        # 不再依赖 JS 词典；data-i18n 保留作客户端切换时的兜底。
+        # 6 句 = 标题 / 副标题（视觉隐藏，避免与输入框标签重复）/ 输入框标签 / 占位 / 按钮 / 示例。
         _tbl = I18N.get(code) or I18N["en"]
         for _tok, _key in (("@@HERO_TITLE@@", "hero.title"), ("@@HERO_SUB@@", "hero.sub"),
-                           ("@@HERO_CTA@@", "hero.cta"), ("@@HERO_PH@@", "home.ph"),
-                           ("@@TARGET_LABEL@@", "home.target_label")):
+                           ("@@HERO_LABEL@@", "hero.label"),
+                           ("@@HERO_CTA@@", "hero.cta"), ("@@HERO_TRY@@", "hero.try"),
+                           ("@@HERO_PH@@", "home.q_ph")):
             page_body = page_body.replace(_tok, esc(_tbl.get(_key, "")))
         html = page("Medicine Brand Cross-Reference", page_body,
                     prefix=prefix, lang=code, alternates=True, meta_key="index",

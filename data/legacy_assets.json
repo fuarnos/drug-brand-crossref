@@ -119,6 +119,12 @@
                         "added":  "2026-12-17",
                         "expires":  "2027-01-16",
                         "source":  "collect"
+                    },
+                    {
+                        "name":  "boot.98c6016368.js",
+                        "added":  "2026-12-17",
+                        "expires":  "2027-01-16",
+                        "source":  "collect"
                     }
                 ]
 }
