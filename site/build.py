@@ -7243,6 +7243,20 @@ NB_I18N: dict[str, str] = {
     "whatsnew.lang_note": "Utgivelsesnotatene er maskinoversatt (AI); den kinesiske originalen i CHANGELOG.md er avgjørende.",
     "whatsnew.pending": "Bare kinesisk original — engelsk/spansk oversettelse mangler.",
     "whatsnew.title": "Nyheter",
+    # NEXT-2（v1.2.18）：逐行「命中依据」why.*（nb）。
+    "why.label": "Hvorfor det vises",
+    "why.alias": "Kallenavnet «{alias}» peker på {target}",
+    "why.synonym_alias": "Et annet navn for samme virkestoff",
+    "why.alias_ambiguous": "Dette kallenavnet kan vise til flere virkestoffer — sjekk hvert enkelt",
+    "why.ingredients.same": "Samme sett med virkestoffer",
+    "why.ingredients.single": "Samme enkeltvirkestoff",
+    "why.ingredients.extra": "Inneholder virkestoffet det ble søkt etter, pluss {names}",
+    "why.ingredients.part": "Bare noen virkestoffer er felles — ikke samme kombinasjon",
+    "why.multi_ingredients": "Inneholder {n} virkestoffer — sjekk hvert enkelt",
+    "why.ingredient_unknown": "Virkestoffet er ikke registrert for dette navnet",
+    "why.market_scope": "Målmarked {market}: lokale registreringer",
+    "why.strength_aggregate": "{strength} finnes blant registreringene for dette navnet (aggregert per navn)",
+    "why.weak_caveat": "Kontroller navnet og virkestoffet",
 }
 MS_I18N: dict[str, str] = {
     "a1.approval": "Kelulusan / NDC / DIN",
@@ -7996,6 +8010,20 @@ MS_I18N: dict[str, str] = {
     "whatsnew.lang_note": "Nota keluaran diterjemah mesin (AI); asal Cina dalam CHANGELOG.md ialah rujukan muktamad.",
     "whatsnew.pending": "Asal Cina sahaja — terjemahan Inggeris/Sepanyol belum sedia.",
     "whatsnew.title": "Apa yang baharu",
+    # NEXT-2（v1.2.18）：逐行「命中依据」why.*（ms）。
+    "why.label": "Mengapa ia muncul",
+    "why.alias": "Alias “{alias}” merujuk kepada {target}",
+    "why.synonym_alias": "Nama lain bagi bahan aktif yang sama",
+    "why.alias_ambiguous": "Alias ini mungkin merujuk kepada beberapa bahan aktif — semak satu per satu",
+    "why.ingredients.same": "Set bahan aktif yang sama",
+    "why.ingredients.single": "Bahan aktif tunggal yang sama",
+    "why.ingredients.extra": "Mengandungi bahan aktif yang dicari, tambahan {names}",
+    "why.ingredients.part": "Hanya sebahagian bahan aktif sama — bukan kombinasi yang sama",
+    "why.multi_ingredients": "Mengandungi {n} bahan aktif — semak satu per satu",
+    "why.ingredient_unknown": "Bahan aktif tidak direkodkan untuk nama ini",
+    "why.market_scope": "Pasaran sasaran {market}: rekod tempatan",
+    "why.strength_aggregate": "{strength} terdapat dalam rekod nama ini (agregat peringkat nama)",
+    "why.weak_caveat": "Semak nama dan bahan aktif",
 }
 
 
@@ -9713,6 +9741,12 @@ padding:14px 16px;margin:10px 0}
 /* L8（v0.13.1）：普通状态/属性一律纯文字 —— 无边框、无底色、13px（沿用 v0.12.1 字号口径）。
    只有 6 类差异（severe / warning / EU 文字 / picked / combo / export）值得颜色。 */
 .st-text{font-size:13px;color:var(--muted)}
+/* NEXT-2（v1.2.18）：搜索结果逐行「命中依据」—— 行内小字、不新增列、不抢主字段。
+   理由由规则自动推导（名称档位 / 俗称映射 / 目标市场成分集合关系），不是人工标注、也不是用药结论。 */
+.whyline{margin-top:2px;font-size:13px;line-height:1.35;color:var(--muted);font-weight:400;white-space:normal}
+.whyline .why-k{font-weight:600}
+.whyline .why-b{color:var(--fg)}
+.whyline .why-caveat{font-weight:600}
 .atcmembers .st-details .st-text{font-size:13px;line-height:1.25;color:var(--muted)}
 /* L9（v0.12.2）：成分页中文名 —— h1 是原文/通用名，中文名在下一行作次级（18px、不抢主标题） */
 .drug-zh{margin:2px 0 4px;font-size:18px;font-weight:600;color:var(--muted);letter-spacing:.02em}
@@ -11947,6 +11981,140 @@ function resultsHTML(T){
   }
   return html;
 }
+// ── NEXT-2（v1.2.18）：搜索结果逐行「命中依据」—— 单一纯函数 helper ───────────
+// 只解释「为何出现」：规则自动推导，不读 score、不改 collision / 警示 / 索引字段。
+//   · 直接名称命中：逐行 hit tier（exact/compact/prefix/contains/fuzzy/pinyin），
+//     不复用整页 matchLabel；弱档（fuzzy/pinyin）统一补 why.weak_caveat 核对措辞。
+//   · 俗称 / 同物异名：实际命中的 nick 行（k / cf / 映射数）；多目标 / class / 未证实 → 不确定措辞。
+//   · 目标市场派生行（R1 / F19 / 旧 countryView）：严格集合相等重算成分关系 + 目标市场范围，
+//     绝不用原名称档位。规格只做名称级字面聚合线索（同值同单位才出现，不换算、不写「一致」）。
+function whySidSet(e){
+  return ((e && e.vs && e.vs.length) ? e.vs : [e && e.v]).filter(Boolean);
+}
+function whyRel(anchorSids, rowSids){
+  // 严格集合相等（去重后）：same / single（单成分相等）/ extra（锚点是真子集）/ part（仅部分相交）；
+  // 无交集或空成分 → ''（不编造成分关联，只留目标市场范围）。
+  var A = [], B = [], seenA = {}, seenB = {};
+  (anchorSids || []).forEach(function(x){ if(x && !seenA[x]){ seenA[x] = 1; A.push(x); } });
+  (rowSids || []).forEach(function(x){ if(x && !seenB[x]){ seenB[x] = 1; B.push(x); } });
+  if(!A.length || !B.length) return {rel: '', extra: []};
+  var common = 0;
+  A.forEach(function(x){ if(seenB[x]) common++; });
+  if(!common) return {rel: '', extra: []};
+  var extra = B.filter(function(x){ return !seenA[x]; });
+  if(common === A.length && !extra.length && B.length === A.length){
+    return {rel: A.length === 1 ? 'single' : 'same', extra: []};
+  }
+  if(common === A.length && extra.length) return {rel: 'extra', extra: extra};
+  return {rel: 'part', extra: []};
+}
+var WHY_NAME_BY_ID = null;
+function whySidName(id){
+  if(!WHY_NAME_BY_ID){
+    WHY_NAME_BY_ID = {};
+    for(var i = 0; i < IDX.length; i++){
+      var e = IDX[i];
+      if(!e) continue;
+      var ids = whySidSet(e);
+      if(ids.length === 1 && !WHY_NAME_BY_ID[ids[0]]){
+        WHY_NAME_BY_ID[ids[0]] = ingredientLabel(e) || e.x || e.d || ids[0];
+      }
+    }
+  }
+  return WHY_NAME_BY_ID[id] || id;
+}
+function whyQueryStrength(q, st){
+  // 只认 splitDose 的「单一数值 + 单位」结果；比值（875/125 mg）与浓度（960 mg/30 mL）一律省略规格线索。
+  if(!st || st.length !== 2 || /\d\s*\/\s*\d/.test(String(q || ''))) return null;
+  return st;
+}
+function whyStrengthHit(st, e){
+  // 仅当查询是单一数值+单位，且该名称聚合记录 s / fs 里存在**同值同单位**字面条目时返回字面串；
+  // 复方/比值/浓度/单位不同/无法确定 → ''（不做换算、不声称「规格一致」）。
+  if(!st || st.length !== 2) return '';
+  var v = String(st[0] || ''), u = String(st[1] || '').toLowerCase();
+  if(!/^[\d.]+$/.test(v)) return '';
+  if(['mg','mcg','µg','ug','g','ml','iu'].indexOf(u) < 0) return '';
+  var num = parseFloat(v), specs = [];
+  ((e && e.s) || []).forEach(function(x){ specs.push(String(x)); });
+  ((e && e.fs) || []).forEach(function(g){
+    String(g).split('|').slice(1).join('|').split(';').forEach(function(x){ if(x) specs.push(x); });
+  });
+  for(var i = 0; i < specs.length; i++){
+    var m = specs[i].match(/^\s*([\d.]+)\s*([A-Za-zµμ]+)\s*$/);
+    if(!m) continue;
+    if(parseFloat(m[1]) === num && m[2].toLowerCase().replace('μ', 'µ') === u) return v + ' ' + u;
+  }
+  return '';
+}
+function whyNameTrace(hitTier, e){
+  return {mode: 'name', hitTier: hitTier || '', nc: (e && e.nc) ? 1 : 0, ingN: whySidSet(e).length, strength: ''};
+}
+function whyNickTrace(nicks, e){
+  var rowSids = whySidSet(e), subs = String((e && e.x) || '').split(' + ');
+  var hits = (nicks || []).filter(function(a){
+    return (a.v && (a.v === e.v || rowSids.indexOf(a.v) >= 0)) || (a.i && subs.indexOf(a.i) >= 0);
+  });
+  var targets = {};
+  (nicks || []).forEach(function(a){ if(a.v) targets[a.v] = 1; });
+  var reliable = hits.filter(function(a){ return a.v && a.k !== 'class' && a.cf === 'documented'; });
+  var ambiguous = (Object.keys(targets).length > 1) || !reliable.length;
+  return {mode: 'nick', nick: ambiguous ? null : reliable[0], ambiguous: ambiguous, hitTier: 'nickname', strength: ''};
+}
+function whyTargetTrace(anchorSids, e, marketLabel, nameMap){
+  var r = whyRel(anchorSids, whySidSet(e));
+  var extraNames = (r.extra || []).map(function(id){
+    return (nameMap && nameMap[id]) || whySidName(id);
+  });
+  return {mode: 'target', rel: r.rel, extraNames: extraNames, market: marketLabel || '', strength: ''};
+}
+function whyBits(tr, T){
+  // 纯函数：只消费 trace + T，返回 HTML 片段数组（动态值全部 esc；不读 DOM / IDX / score）。
+  if(!tr) return [];
+  var bits = [];
+  if(tr.mode === 'target'){
+    if(tr.rel === 'single') bits.push('<span class="why-b">' + esc(T('why.ingredients.single')) + '</span>');
+    else if(tr.rel === 'same') bits.push('<span class="why-b">' + esc(T('why.ingredients.same')) + '</span>');
+    else if(tr.rel === 'extra'){
+      bits.push('<span class="why-b">' + esc(T('why.ingredients.extra').replace('{names}', (tr.extraNames || []).join(' / '))) + '</span>');
+    } else if(tr.rel === 'part') bits.push('<span class="why-b">' + esc(T('why.ingredients.part')) + '</span>');
+    if(tr.market) bits.push('<span class="why-scope">' + esc(T('why.market_scope').replace('{market}', tr.market)) + '</span>');
+    return bits;
+  }
+  if(tr.mode === 'nick'){
+    if(tr.ambiguous || !tr.nick){
+      bits.push('<span class="why-caveat">' + esc(T('why.alias_ambiguous')) + '</span>');
+    } else {
+      var a = tr.nick, target = a.x || a.i || a.v || '';
+      if(a.k === 'synonym'){
+        bits.push('<span class="why-b">' + esc(T('why.synonym_alias')) + '</span>');
+        bits.push('<span class="why-b">' + esc(String(a.a || '')) + ' → ' + esc(String(target)) + '</span>');
+      } else {
+        bits.push('<span class="why-b">' + esc(T('why.alias').replace('{alias}', String(a.a || '')).replace('{target}', String(target))) + '</span>');
+      }
+      var kl = T('nick.' + (a.k || ''));
+      if(kl && kl !== 'nick.' + (a.k || '')) bits.push('<span class="why-t">' + esc(kl) + '</span>');
+    }
+    if(tr.strength) bits.push('<span class="why-agg">' + esc(T('why.strength_aggregate').replace('{strength}', tr.strength)) + '</span>');
+    return bits;
+  }
+  // 直接名称命中：逐行 hit tier；与 parse.name 组合成可读徽章（复用现有 parse.match.*，不另造词表）。
+  var key = 'parse.match.' + (tr.hitTier || '');
+  var tok = T(key);
+  if(tok && tok !== key) bits.push('<span class="why-b">' + esc(T('parse.name') + ' · ' + tok) + '</span>');
+  else bits.push('<span class="why-caveat">' + esc(T('why.weak_caveat')) + '</span>');
+  if(tr.hitTier === 'fuzzy' || tr.hitTier === 'pinyin')
+    bits.push('<span class="why-caveat">' + esc(T('why.weak_caveat')) + '</span>');
+  if(tr.nc) bits.push('<span class="why-caveat">' + esc(T('why.ingredient_unknown')) + '</span>');
+  if(tr.ingN > 1) bits.push('<span class="why-caveat">' + esc(T('why.multi_ingredients').replace('{n}', String(tr.ingN))) + '</span>');
+  if(tr.strength) bits.push('<span class="why-agg">' + esc(T('why.strength_aggregate').replace('{strength}', tr.strength)) + '</span>');
+  return bits;
+}
+function whyLineHTML(tr, T){
+  var bits = whyBits(tr, T);
+  if(!bits.length) return '';
+  return '<div class="whyline"><span class="why-k">' + esc(T('why.label')) + '</span> ' + bits.join(' ') + '</div>';
+}
 function resultsTableHTML(T){
   return `<table class="res grouped"><thead><tr>
       <th>${T('col.ing')}</th><th>${T('col.dose')}</th>
@@ -12055,14 +12223,18 @@ function f19IngKey(e){
   return String((e && e.x) || '').split(' + ').map(function(s){ return g3BaseName(s); })
     .filter(Boolean).sort().join('+');
 }
-function f19TargetTable(rows, T){
+function f19TargetTable(rows, T, anchor, target){
   // v0.19.0 rev3（F2'.1）：同成分集合 → 直接列目标市场当地药名；不出现「选这项」。
+  // NEXT-2（v1.2.18）：F19 直列是目标市场派生行 → 逐行理由只用「成分集合关系 + 目标市场范围」，
+  // 沿用锚点（查询命中的那一条）的严格成分集合，绝不用原名称档位。
   var seen = {}, body = '';
+  var asids = anchor ? whySidSet(anchor) : [];
+  var mkl = target ? mktName(target) : '';
   rows.forEach(function(e){
     var key = (e.d || e.k || '') + '|' + ((e.s || []).join(','));
     if(seen[key]) return;
     seen[key] = 1;
-    body += flatRowHTML(e, T);
+    body += flatRowHTML(e, T, whyTargetTrace(asids, e, mkl, null));
   });
   if(!body) return '';
   return '<table class="res rows"><thead><tr><th>' + esc(T('res.col_product')) + '</th><th>'
@@ -12070,7 +12242,10 @@ function f19TargetTable(rows, T){
     + esc(T('res.col_market')) + '</th><th>' + esc(T('res.actions')) + '</th></tr></thead><tbody>'
     + body + '</tbody></table>';
 }
-function flatRowHTML(e, T){
+function flatRowHTML(e, T, whyTr){
+  // NEXT-2（v1.2.18）：whyTr 为逐行 trace（直接名称命中 / 俗称 / 目标市场派生），始终由调用方传入；
+  // 缺省（旧分组路径等）不生成理由，绝不从 score 或整页档位反推。
+  const whyHTML = whyTr ? whyLineHTML(whyTr, T) : '';
   const ds = (e.s && e.s.length) ? e.s.slice().sort((a,b)=>doseNum(a)-doseNum(b)) : [];
   // L4（v0.11.10 批次 B）：已被选中（T11.pick）的那一行给浅绿底 + 左侧标记 + 「已选择」，
   // 并隐藏「选择此产品」按钮（顶部 pickbar 里有紧凑摘要 + 重新选择）。
@@ -12134,7 +12309,7 @@ function flatRowHTML(e, T){
   // R1b（v1.2.11）：390 上厂商行折叠（CSS 隐藏 .rowmk）后，厂商仍能从行 title 读到。
   const rowTitle = e.m ? `${T('r1.manufacturer')} · ${e.m}` : '';
   return `<tr class="br${isPicked ? ' picked' : ''}" data-k="${esc(e.k)}"${rowTitle ? ` title="${esc(rowTitle)}"` : ''}>
-    <td class="c-brand" data-label="${esc(T('res.col_product'))}">${r1Name}${r1Mk}${badge}${combo}${exp}${relTag}${isPicked ? ' <span class="tag picked-tag">' + esc(T('res.picked')) + '</span>' : ''}</td>
+    <td class="c-brand" data-label="${esc(T('res.col_product'))}">${r1Name}${r1Mk}${badge}${combo}${exp}${relTag}${isPicked ? ' <span class="tag picked-tag">' + esc(T('res.picked')) + '</span>' : ''}${whyHTML}</td>
     <td class="c-ing" data-label="${esc(T('col.ing'))}">${esc(ingredientLabel(e)) || '—'}</td>
     <td class="c-dose" data-label="${esc(T('res.col_spec'))}">${doseCell}</td>
     <td class="c-market" data-label="${esc(T('res.col_market'))}">${marketTags(e.c, mkMax, mkBudget) || '—'}</td>
@@ -12145,7 +12320,7 @@ function flatTableHTML(T){
   const total = disp.length;
   if(!total) return '';
   const shown = Math.min(RES_LIMIT, total);
-  const body = disp.slice(0, shown).map(x => flatRowHTML(x[2], T)).join('');
+  const body = disp.slice(0, shown).map(x => flatRowHTML(x[2], T, x.why || null)).join('');
   const count = T('res.showing').replace('{n}', String(shown)).replace('{total}', String(total));
   const more = shown < total
     ? `<button type="button" class="linkbtn" data-loadmore="1">`
@@ -12741,13 +12916,17 @@ function layerCandidates(nq){
 // 统一匹配：派生路径与旧线性扫描共用 addHit / tier / 两遍语义。
 function collectHits(nq, st, nicks, nickSids, onlyUnmapped, c){
   const hits = [], seen = new Set();
-  const addHit = (e, t) => {
+  const addHit = (e, t, why) => {
     if(seen.has(e.k)) return;
     seen.add(e.k);
     let score = 0.55*t[1] + 0.20*(c && e.c.includes(c) ? 1 : 0.5);
     score += 0.15*(st && e.s.some(x=>x.toLowerCase().startsWith(st[0]+' ')) ? 1 : 0.5);
     score += 0.05;
-    hits.push([score, t[0], e]);
+    // NEXT-2（v1.2.18）：逐行 trace 挂为数组属性 h.why（不占下标 → 长度仍为 3，
+    // 所有 [score, tier, e] 解构 / r1Anchor.entryOf / CSV Match 列兼容不变）。
+    const h = [score, t[0], e];
+    h.why = why || null;
+    hits.push(h);
   };
   let fuzzyUsed = false;
   const cand = (!LEGACY && !onlyUnmapped && nicks.length === 0
@@ -12765,7 +12944,7 @@ function collectHits(nq, st, nicks, nickSids, onlyUnmapped, c){
       const t = kind === 'pinyin' ? ['pinyin', 0.90]
         : (tier(nq, e.k) || (kind === 'contains' ? ['contains', 0.70] : null));
       if(!t || t[0] === 'fuzzy') continue;
-      addHit(e, t);
+      addHit(e, t, whyNameTrace(t[0], e));
     }
     if(hits.length === 0 && fuzzyIds.length){
       for(const id of fuzzyIds){
@@ -12774,7 +12953,7 @@ function collectHits(nq, st, nicks, nickSids, onlyUnmapped, c){
         // 模糊档内按编辑距离细排：距离越近分越高，否则同分时会被高 n 的远邻顶到前面
         const d = lev(nq, IDX[id].k);
         const before = hits.length;
-        addHit(IDX[id], ['fuzzy', Math.max(0.1, 1 - 0.12 * d)]);
+        addHit(IDX[id], ['fuzzy', Math.max(0.1, 1 - 0.12 * d)], whyNameTrace('fuzzy', IDX[id]));
         if(hits.length > before) fuzzyUsed = true;
       }
     }
@@ -12787,14 +12966,15 @@ function collectHits(nq, st, nicks, nickSids, onlyUnmapped, c){
         nicks.some(a => a.i && subs.includes(a.i));
       const t = byNick ? ['nickname', 1.0] : tier(nq, e.k);
       if(!t || t[0]==='fuzzy') continue;
-      addHit(e, t);
+      addHit(e, t, byNick ? whyNickTrace(nicks, e)
+        : (t[0] === 'nickname' ? whyNickTrace(nicks, e) : whyNameTrace(t[0], e)));
     }
     if(hits.length === 0 && nicks.length === 0){
       for(const e of IDX){
         const t = tier(nq, e.k);
         if(!t || t[0]!=='fuzzy') continue;
         const before = hits.length;
-        addHit(e, t);
+        addHit(e, t, whyNameTrace(t[0], e));
         if(hits.length > before) fuzzyUsed = true;
       }
     }
@@ -13543,7 +13723,9 @@ function r1NameOnlyHTML(e, T){
   return '<span data-brand="0" class="brand-none">' + esc(ingredientLabel(e)) + '</span>'
     + ' <span class="st-text">' + esc(T('brand.none')) + '</span>';
 }
-function r1RowHTML(e, T, extras){
+function r1RowHTML(e, T, extras, whyTr){
+  // NEXT-2（v1.2.18）：whyTr = 目标市场派生行的逐行 trace（严格集合关系 + 目标市场范围），
+  // 由 r1RecordsHTML 重算后传入；不沿用原名称档位。
   var isTrade = e.t === 1;
   var nm = isTrade ? (e.d || e.k) : (ingredientLabel(e) || e.d || e.k);
   var name = (isTrade && e.u) ? ('<a href="' + BASE + 'name/' + esc(e.u) + '">' + esc(nm) + '</a>') : esc(nm);
@@ -13566,8 +13748,9 @@ function r1RowHTML(e, T, extras){
     ? ' <span class="r1plus">' + esc(T('r1.extra_label')) + ' ' + esc(extras.join(' / ')) + '</span>' : '';
   var mk = e.m ? ('<p class="sub r1mk">' + esc(T('r1.manufacturer')) + ' · '
     + makerLinkHTML(e.m, T) + '</p>') : '';
+  var whyHTML = whyTr ? whyLineHTML(whyTr, T) : '';
   return '<li class="r1row"><div class="r1name">' + name + flags + '</div>'
-    + '<p class="sub r1ing">' + esc(sub) + extra + '</p>' + mk + '</li>';
+    + '<p class="sub r1ing">' + esc(sub) + extra + '</p>' + whyHTML + mk + '</li>';
 }
 function r1RecordsHTML(anchor, target, T){
   var aset = r1SidSet(anchor).slice().sort();
@@ -13588,9 +13771,12 @@ function r1RecordsHTML(anchor, target, T){
     var key = (e.d || e.k || '') + '|' + ((e.s || []).join(',')) + '|' + r1SetKey(e);
     if(seen[key]) continue;
     seen[key] = 1;
-    if(eids.length === aset.length) same.push(e);
-    else if(aset.every(function(x){ return eids.indexOf(x) >= 0; })) extra.push(e);
-    else part.push(e);
+    // NEXT-2（v1.2.18）：same 分组改为**严格集合相等**（whyRel 去重后逐项包含且无多余项）——
+    // 旧判定只要求 eids.length === aset.length 且有交集，同为 2 个成分但换了 1 个也会进 same。
+    var rel = whyRel(aset, eids);
+    if(rel.rel === 'same' || rel.rel === 'single') same.push(e);
+    else if(rel.rel === 'extra') extra.push(e);
+    else if(rel.rel === 'part') part.push(e);
   }
   function byCount(a, b){
     return (b.n || 0) - (a.n || 0) || String(a.d || '').localeCompare(String(b.d || ''));
@@ -13599,8 +13785,12 @@ function r1RecordsHTML(anchor, target, T){
   var LIMIT = 30;
   function group(title, note, rows, withExtra){
     if(!rows.length) return '';
+    var mkl = mktName(target);
     var body = rows.slice(0, LIMIT).map(function(e){
-      return r1RowHTML(e, T, withExtra ? r1ExtraNames(e, aset, nameById) : null);
+      var ex = withExtra ? r1ExtraNames(e, aset, nameById) : null;
+      var tr = whyTargetTrace(aset, e, mkl, nameById);
+      if(ex && ex.length) tr.extraNames = ex;
+      return r1RowHTML(e, T, ex, tr);
     }).join('');
     var more = rows.length > LIMIT
       ? '<p class="r1note">' + esc(T('atc.more').replace('{n}', String(rows.length - LIMIT))) + '</p>' : '';
@@ -13735,6 +13925,14 @@ function render(){
   const matched = collectHits(nq, st, nicks, nickSids, onlyUnmapped, c);
   let hits = matched.hits;
   const fuzzyUsed = matched.fuzzyUsed;
+  // NEXT-2（v1.2.18）：查询剂量只认「单一数值 + 单位」；比值（875/125 mg）不算单一剂量，省略规格线索。
+  // 逐行 strength 仅当该行名称级聚合记录里有同值同单位字面条目时才写入 trace（whyStrengthHit）。
+  const whySt = whyQueryStrength(q, st);
+  for(const _h of hits){
+    if(_h.why && _h.why.mode !== 'target' && !(_h.why.mode === 'nick' && _h.why.ambiguous)){
+      _h.why.strength = whyStrengthHit(whySt, _h[2]);
+    }
+  }
   // 拼音兜底：拉丁查询零命中（或只有模糊命中）且拼音表未加载 → 懒加载 pinyin.json 后重跑一次。
   if(!nicks.length && !LEGACY && SEARCH_LAYERS && /^[a-z0-9 ]{2,}$/.test(nq) && !PY_MAP
      && (!hits.length || hits.every(h=>h[1]==='fuzzy'))){
@@ -13772,7 +13970,16 @@ function render(){
       // display 的每一项必须是 [score, tier, entry] 三元组，和 shown 同构，
       // 否则下面 for(const [, , e] of display) 会解构出 undefined。
       if(inCountry.length){
-        display = inCountry.slice(0,200).map(e => [0, 'country', e]);
+        // NEXT-2（v1.2.18）：旧 countryView 也是目标市场派生行 → 逐行挂「成分关系 + 目标市场范围」trace，
+        // 锚点 = 本次查询命中里 r1Anchor 选中的那一条（或首条命中）；绝不沿用原名称档位。
+        const whyAnc = r1Anchor(shown) || (shown[0] && shown[0][2]) || null;
+        const whyAsids = whyAnc ? whySidSet(whyAnc) : [];
+        const whyMkl = mktName(c);
+        display = inCountry.slice(0,200).map(e => {
+          const h = [0, 'country', e];
+          h.why = whyTargetTrace(whyAsids, e, whyMkl, null);
+          return h;
+        });
         countryView = true;
       } else {
         display = [];
@@ -13783,12 +13990,8 @@ function render(){
     }
   }
   const T = window.T || (k=>k);
-  // 解析条：匹配方式取首条命中/别名的档位（精确 / 连写 / 前缀 / 包含 / 模糊 / 别名）
-  let matchKey = 'none';
-  if(nicks.length) matchKey = 'nickname';
-  else if(hits.length) matchKey = fuzzyUsed ? 'fuzzy' : hits[0][1];
-  let matchLabel = T('parse.match.' + matchKey);
-  if(countryView) matchLabel += ' · ' + T('parse.match.country');
+  // NEXT-2（v1.2.18）：不再计算整页 matchKey / matchLabel（原变量算完从未插入 DOM，且会把混合档位抹平）。
+  // 普通查询的命中方式改为逐行 why（flat/F19/R1/旧 countryView）；ATC/大类解析条保持原样。
   if(countryMiss){
     meta.textContent = `${T('res.none')} — ${T('res.notin')}. ${T('res.caveat')}.`;
   } else if(!hits.length && nicks.length){
@@ -14060,8 +14263,16 @@ function render(){
   var _nq = norm(parsed.name || q);
   var _exactName = (display || []).some(function(x){ return norm((x[2] || {}).d || '') === _nq; });
   F19_DIRECT = _exactName || (_setKeys.length === 1);
-  var resHTML2 = _exactName ? (_directRows.length ? f19TargetTable(_directRows, T) : resHTML)
-    : ((_setKeys.length === 1 && _directRows.length) ? f19TargetTable(_directRows, T) : resHTML);
+  // NEXT-2（v1.2.18）：F19 直列的锚点 = 与 _wantSets[0] 同成分集合的那条查询命中（优先 r1AnchorE）。
+  var _f19Anchor = r1AnchorE || ((display || [])[0] && display[0][2]) || null;
+  if(_wantSets.length === 1){
+    for(var _fi = 0; _fi < (display || []).length; _fi++){
+      var _fe = display[_fi][2] || {};
+      if(f19IngKey(_fe) === _wantSets[0]){ _f19Anchor = _fe; break; }
+    }
+  }
+  var resHTML2 = _exactName ? (_directRows.length ? f19TargetTable(_directRows, T, _f19Anchor, _tgt) : resHTML)
+    : ((_setKeys.length === 1 && _directRows.length) ? f19TargetTable(_directRows, T, _f19Anchor, _tgt) : resHTML);
   // R1（v1.2.10）：选了目标市场 → 给「{market}的相关记录」列表（同一组 / 多成分复方 / 部分相同）；
   // 列表为空（例如目标国只有名称层条目）时退回老视图，不静默丢内容。
   var r1HTML = (hasResult && c && r1AnchorE && !partial) ? r1RecordsHTML(r1AnchorE, c, T) : '';
@@ -15867,6 +16078,113 @@ PRODUCT_I18N: dict[str, dict[str, str]] = {
     "product.record": {
         "en": "Record", "es": "Registro", "zh": "记录", "zh-Hant": "紀錄",
         "fr": "Fiche", "ko": "기록", "ja": "レコード", "cs": "Záznam", "lv": "Ieraksts",
+    },
+    # NEXT-2（v1.2.18）：搜索结果逐行「命中依据」why.*（9 语在此；nb/ms 在 NB_I18N / MS_I18N）。
+    # 直接名称档位复用 parse.match.*（exact/compact/prefix/contains/fuzzy/pinyin），俗称类型复用 nick.*。
+    # 只解释「为何出现」：不说商品名/成分/规格「一致」，不换算剂量，不做用药建议 / 可互换判断。
+    "why.label": {
+        "en": "Why it appears", "es": "Por qué aparece", "zh": "命中依据",
+        "zh-Hant": "命中依據", "fr": "Pourquoi ce résultat", "ko": "표시된 이유",
+        "ja": "該当理由", "cs": "Proč se zobrazuje", "lv": "Kāpēc parādās",
+    },
+    "why.alias": {
+        "en": "Alias “{alias}” points to {target}", "es": "El alias «{alias}» apunta a {target}",
+        "zh": "俗称“{alias}”指向 {target}", "zh-Hant": "俗稱「{alias}」指向 {target}",
+        "fr": "L’alias « {alias} » renvoie à {target}", "ko": "속칭 “{alias}”은(는) {target}을(를) 가리킵니다",
+        "ja": "俗称「{alias}」は {target} を指します", "cs": "Přezdívka „{alias}“ odkazuje na {target}",
+        "lv": "Iesauka “{alias}” norāda uz {target}",
+    },
+    "why.synonym_alias": {
+        "en": "Different name for the same ingredient", "es": "Otro nombre del mismo principio activo",
+        "zh": "同一成分的另一种写法", "zh-Hant": "同一成分的另一種寫法",
+        "fr": "Autre nom du même principe actif", "ko": "같은 성분의 다른 표기",
+        "ja": "同じ成分の別表記", "cs": "Jiný název stejné účinné látky",
+        "lv": "Cits tās pašas aktīvās vielas nosaukums",
+    },
+    "why.alias_ambiguous": {
+        "en": "This alias may refer to several ingredients — check each",
+        "es": "Este alias puede referirse a varios principios activos; revísalos uno por uno",
+        "zh": "该叫法可能对应多个成分，请逐条核对", "zh-Hant": "該叫法可能對應多個成分，請逐條核對",
+        "fr": "Cet alias peut renvoyer à plusieurs principes actifs — vérifiez chacun",
+        "ko": "이 명칭은 여러 성분을 가리킬 수 있으니 하나씩 확인하세요",
+        "ja": "この呼び名は複数の成分を指す可能性があります。1件ずつ確認してください",
+        "cs": "Toto označení může odkazovat na více účinných látek — zkontrolujte každou",
+        "lv": "Šis nosaukums var norādīt uz vairākām aktīvajām vielām — pārbaudiet katru",
+    },
+    "why.ingredients.same": {
+        "en": "Same set of active ingredients", "es": "Mismo conjunto de principios activos",
+        "zh": "活性成分组合一致", "zh-Hant": "活性成分組合一致",
+        "fr": "Même ensemble de principes actifs", "ko": "활성 성분 조합이 같음",
+        "ja": "有効成分の組み合わせが一致", "cs": "Stejná sada účinných látek",
+        "lv": "Tas pats aktīvo vielu kopums",
+    },
+    "why.ingredients.single": {
+        "en": "Same single active ingredient", "es": "Mismo principio activo único",
+        "zh": "同一活性成分", "zh-Hant": "同一活性成分",
+        "fr": "Même principe actif unique", "ko": "같은 단일 활성 성분",
+        "ja": "同一の単一有効成分", "cs": "Stejná jediná účinná látka",
+        "lv": "Tā pati vienīgā aktīvā viela",
+    },
+    "why.ingredients.extra": {
+        "en": "Contains the query ingredient(s), plus {names}",
+        "es": "Contiene el principio activo de la consulta, además de {names}",
+        "zh": "含查询成分，另加 {names}", "zh-Hant": "含查詢成分，另加 {names}",
+        "fr": "Contient le principe actif recherché, plus {names}",
+        "ko": "조회 성분을 포함하고 {names}이(가) 추가됨",
+        "ja": "検索成分を含み、さらに {names} を含みます",
+        "cs": "Obsahuje hledanou účinnou látku a navíc {names}",
+        "lv": "Satur meklēto vielu, kā arī {names}",
+    },
+    "why.ingredients.part": {
+        "en": "Only some ingredients overlap — not the same combination",
+        "es": "Solo coinciden algunos principios activos; no es la misma combinación",
+        "zh": "仅部分成分相同，非同一复方", "zh-Hant": "僅部分成分相同，非同一複方",
+        "fr": "Seuls certains principes actifs sont communs — ce n’est pas la même combinaison",
+        "ko": "일부 성분만 겹침 — 같은 복합제가 아님",
+        "ja": "一部の成分のみ一致 — 同じ配合ではありません",
+        "cs": "Shoduje se jen část účinných látek — nejde o stejnou kombinaci",
+        "lv": "Kopīgas ir tikai dažas vielas — nav tas pats salikums",
+    },
+    "why.multi_ingredients": {
+        "en": "Contains {n} active ingredients — check each",
+        "es": "Contiene {n} principios activos; revisa cada uno",
+        "zh": "含 {n} 种活性成分，请逐项核对", "zh-Hant": "含 {n} 種活性成分，請逐項核對",
+        "fr": "Contient {n} principes actifs — vérifiez chacun",
+        "ko": "활성 성분 {n}종 함유 — 각각 확인하세요",
+        "ja": "有効成分を {n} 種類含みます。1つずつ確認してください",
+        "cs": "Obsahuje {n} účinných látek — zkontrolujte každou",
+        "lv": "Satur {n} aktīvās vielas — pārbaudiet katru",
+    },
+    "why.ingredient_unknown": {
+        "en": "Ingredient not recorded for this name", "es": "Principio activo no registrado para este nombre",
+        "zh": "该名称的成分未收录", "zh-Hant": "該名稱的成分未收錄",
+        "fr": "Principe actif non renseigné pour ce nom", "ko": "이 명칭의 성분이 미등록됨",
+        "ja": "この名称の成分は未収録です", "cs": "Účinná látka tohoto názvu není evidována",
+        "lv": "Šī nosaukuma aktīvā viela nav reģistrēta",
+    },
+    "why.market_scope": {
+        "en": "Target market {market}: local records", "es": "Mercado de destino {market}: registros locales",
+        "zh": "目标市场 {market}：当地登记记录", "zh-Hant": "目標市場 {market}：當地登記紀錄",
+        "fr": "Marché cible {market} : enregistrements locaux", "ko": "대상 시장 {market}: 현지 등록 기록",
+        "ja": "対象市場 {market}：現地の登録記録", "cs": "Cílový trh {market}: místní záznamy",
+        "lv": "Mērķa tirgus {market}: vietējie ieraksti",
+    },
+    "why.strength_aggregate": {
+        "en": "{strength} appears among this name’s records (name-level aggregate)",
+        "es": "{strength} figura entre los registros de este nombre (agregado por nombre)",
+        "zh": "该名称下有 {strength} 记录（名称级汇总）", "zh-Hant": "該名稱下有 {strength} 紀錄（名稱層級彙總）",
+        "fr": "{strength} figure parmi les enregistrements de ce nom (agrégat par nom)",
+        "ko": "이 명칭의 기록에 {strength}이(가) 있음(명칭 단위 집계)",
+        "ja": "この名称の記録に {strength} があります（名称レベルの集計）",
+        "cs": "{strength} se vyskytuje v záznamech tohoto názvu (agregace podle názvu)",
+        "lv": "{strength} ir šī nosaukuma ierakstos (agregāts pēc nosaukuma)",
+    },
+    "why.weak_caveat": {
+        "en": "Verify the name and ingredient", "es": "Verifica el nombre y el principio activo",
+        "zh": "请核对名称与成分", "zh-Hant": "請核對名稱與成分",
+        "fr": "Vérifiez le nom et le principe actif", "ko": "명칭과 성분을 확인하세요",
+        "ja": "名称と成分を確認してください", "cs": "Zkontrolujte název a účinnou látku",
+        "lv": "Pārbaudiet nosaukumu un aktīvo vielu",
     },
 }
 

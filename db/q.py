@@ -11,7 +11,7 @@ DB = Path(__file__).resolve().parent.parent / "data" / "drugs.db"
 
 def main() -> None:
     sql = sys.argv[1] if len(sys.argv) > 1 else "SELECT 1"
-    db = sqlite3.connect(DB)
+    db = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)
     cur = db.execute(sql)
     cols = [d[0] for d in cur.description] if cur.description else []
     if cols:

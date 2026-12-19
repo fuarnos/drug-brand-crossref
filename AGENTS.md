@@ -5,6 +5,7 @@
 这个文件是给所有在本仓库工作的 agent（主会话、子会话、teammate）的常驻规则。**动手前先读完这一页。**
 
 更长的背景：[README.md](README.md)、[docs/方案与数据模型.md](docs/方案与数据模型.md)、[DEPLOY.md](DEPLOY.md)。
+> 跨会话 / 跨工具的共享同步信息：`docs/agent-sync.md`（只读快照 + 接入协议；不是真相源，冲突以本文与队列为准）。
 
 ## 1. 三条底线（不可违背）
 

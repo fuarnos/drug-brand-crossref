@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "updated": "2026-12-20",
+  "description": "Curated, source-level public evidence for source_ids in use. 'missing' only declares source_absent or not_parsed with explicit in-repo evidence; an undeclared source x field defaults to unknown (not recorded in the current dataset, not proof that the source lacks it). 'derived' describes source-level rules only, never per-record provenance. 'public_note' is curated text safe for public display. Field keys: strength, form (form_base), release, pack, mah, approval (approval_id), status. source_code = 非批准号的来源编号（前端用通用 'Source identifier' + public_note）。",
+  "field_keys": ["strength", "form", "release", "pack", "mah", "approval", "status"],
+  "sources": {
+    "nhsa": {
+      "kind": "reimbursement",
+      "identifier_label": "approval",
+      "scope_key": "reimbursement_only",
+      "missing": {},
+      "derived": {}
+    },
+    "openfda_ndc": {
+      "kind": "marketed",
+      "identifier_label": "source_code",
+      "missing": {},
+      "derived": {},
+      "public_note": "The identifier shown is the NDC product code, not an FDA approval number."
+    },
+    "hira_kr_medprice": {
+      "kind": "reimbursement",
+      "identifier_label": "item_code",
+      "scope_key": "price_list_leaving",
+      "missing": {
+        "strength": "not_parsed",
+        "approval": "source_absent"
+      },
+      "derived": {},
+      "public_note": "The identifier shown is the HIRA item code, not a marketing approval number. Status 'unknown' means the product was not matched in the HIRA price list; it is not evidence of withdrawal or discontinuation."
+    },
+    "sukl_dlp": {
+      "kind": "registry",
+      "identifier_label": "approval",
+      "missing": {},
+      "derived": {}
+    },
+    "dmd": {
+      "kind": "dictionary",
+      "identifier_label": "source_code",
+      "missing": {},
+      "derived": {},
+      "public_note": "The identifier shown is the dm+d code, not a marketing approval number."
+    },
+    "hc_dpd": {
+      "kind": "registry",
+      "identifier_label": "approval",
+      "missing": {},
+      "derived": {}
+    },
+    "artg_export": {
+      "kind": "registry",
+      "identifier_label": "approval",
+      "missing": {
+        "status": "source_absent"
+      },
+      "derived": {}
+    },
+    "my_npra_products": {
+      "kind": "registry",
+      "identifier_label": "approval",
+      "missing": {},
+      "derived": {}
+    },
+    "cima": {
+      "kind": "registry",
+      "identifier_label": "approval",
+      "missing": {},
+      "derived": {}
+    },
+    "zva_lv_register": {
+      "kind": "registry",
+      "identifier_label": "approval",
+      "missing": {},
+      "derived": {}
+    },
+    "tfda_tw": {
+      "kind": "registry",
+      "identifier_label": "approval",
+      "missing": {
+        "strength": "not_parsed"
+      },
+      "derived": {
+        "strength": {
+          "rule_key": "name_parse",
+          "confidence": "medium"
+        }
+      },
+      "public_note": "Strength is derived by this site from the product name for single-ingredient products with medium confidence. An empty strength means no medium-confidence parse was available; the source may still record it."
+    },
+    "bdpm_fr": {
+      "kind": "registry",
+      "identifier_label": "approval",
+      "missing": {
+        "strength": "not_parsed"
+      },
+      "derived": {},
+      "public_note": "Some strength values may have been completed from the product name where the official composition had no dose and the name gave a single strength for a single-ingredient product; the per-record method is not stored."
+    },
+    "hk_dh": {
+      "kind": "registry",
+      "identifier_label": "approval",
+      "scope_key": "registration_only",
+      "missing": {
+        "strength": "source_absent",
+        "form": "source_absent",
+        "release": "source_absent",
+        "pack": "source_absent",
+        "status": "source_absent"
+      },
+      "derived": {}
+    },
+    "jp_yakka": {
+      "kind": "reimbursement",
+      "identifier_label": "jp_item_code",
+      "scope_key": "reimbursement_only",
+      "missing": {
+        "approval": "source_absent",
+        "pack": "source_absent"
+      },
+      "derived": {
+        "form": {
+          "rule_key": "name/kubun"
+        }
+      },
+      "public_note": "Dosage form is derived from the product name suffix, with the price-list category as fallback; the per-record method is not stored. The identifier shown is the NHI price-listing item code, not an approval number."
+    },
+    "cofepris_mx": {
+      "kind": "registry",
+      "identifier_label": "approval",
+      "missing": {
+        "strength": "source_absent"
+      },
+      "derived": {
+        "strength": {
+          "rule_key": "corroboration_backfill"
+        }
+      },
+      "public_note": "The COFEPRIS main register does not include a concentration column. Strength values shown are backfilled from supplementary sources; an empty strength means the backfill did not match, not that the product has no strength."
+    },
+    "dmp_fest": {
+      "kind": "other",
+      "identifier_label": "approval",
+      "missing": {
+        "approval": "source_absent"
+      },
+      "derived": {},
+      "public_note": "Contains active entries only."
+    },
+    "hsa_sg": {
+      "kind": "registry",
+      "identifier_label": "approval",
+      "scope_key": "registration_only",
+      "missing": {},
+      "derived": {}
+    },
+    "pbs": {
+      "kind": "reimbursement",
+      "identifier_label": "source_code",
+      "scope_key": "reimbursement_only",
+      "missing": {},
+      "derived": {},
+      "public_note": "The identifier shown is the PBS item code, not a marketing approval number."
+    },
+    "tga_cmi": {
+      "kind": "other",
+      "identifier_label": "source_code",
+      "missing": {},
+      "derived": {},
+      "public_note": "The identifier shown is the CMI document code, not a marketing approval number. Presence in this CMI catalogue does not prove the product is currently on sale."
+    },
+    "eu_union_register": {
+      "kind": "registry",
+      "identifier_label": "approval",
+      "scope_key": "registration_only",
+      "missing": {
+        "strength": "source_absent",
+        "form": "source_absent",
+        "release": "source_absent",
+        "pack": "source_absent"
+      },
+      "derived": {}
+    },
+    "artg_detail": {
+      "kind": "registry",
+      "identifier_label": "approval",
+      "missing": {},
+      "derived": {}
+    },
+    "artg_enrich": {
+      "kind": "registry",
+      "identifier_label": "approval",
+      "missing": {},
+      "derived": {}
+    },
+    "manual_seed": {
+      "kind": "other",
+      "identifier_label": "approval",
+      "missing": {},
+      "derived": {},
+      "public_note": "Manually curated seed records; each record keeps its own source URL."
+    }
+  }
+}
