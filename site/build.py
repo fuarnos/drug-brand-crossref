@@ -7075,6 +7075,49 @@ NB_I18N: dict[str, str] = {
     "product.same_name": "Samme navn i andre markeder",
     "product.source": "Kilde",
     "product.summary": "Én produktpost: identitetsfelt som registrert i det markedet.",
+    # NEXT-1B（v1.2.19）：数据证据（nb 显式译文，禁止回落英文）
+    "why.short": "Hvorfor",
+    "product.evidence.title": "Datagrunnlag",
+    "product.evidence.source_type": "Kildetype",
+    "product.evidence.retrieved_at": "Hentet inn",
+    "product.evidence.retrieved_latest": "Hentet inn (nyeste post)",
+    "product.evidence.official": "Oppgitt av den offisielle kilden",
+    "product.evidence.derived": "Utledet av dette nettstedet",
+    "product.evidence.not_provided": "Offisielle data oppgir ikke dette feltet",
+    "product.evidence.not_parsed": "Ikke tolket av dette nettstedet (kilden kan inneholde det)",
+    "product.evidence.unknown": "Ikke registrert i dagens datasett (ikke bevis for at kilden mangler det)",
+    "product.evidence.live_no_date": "Levende katalog — ingen enkelt datodato",
+    "product.evidence.annual_no_date": "Årlig liste — ingen enkelt samlet datodato",
+    "product.evidence.undated": "Ingen datodato registrert",
+    "product.evidence.confidence": "Konfidens: {level}",
+    "product.evidence.confidence_medium": "Konfidens: middels",
+    "product.evidence.scope": "Omfang",
+    "product.evidence.scope.default": "Kun på kildenivå; en oppføring beviser ikke at produktet selges nå.",
+    "product.evidence.derived_note": "Kun regel på kildenivå – ikke opphav for hver post.",
+    "product.evidence.rule.name_parse": "fra produktnavnet",
+    "product.evidence.rule.name_kubun": "fra produktnavnets endelse (eller prislistekategorien)",
+    "product.evidence.rule.corroboration_backfill": "etterfylt fra supplerende kilder",
+    "product.evidence.note.tw_strength": "Styrken utledes fra produktnavnet av dette nettstedet for enkeltstoffprodukter, med middels konfidens. Tom styrke betyr at ingen tolkning med middels konfidens var tilgjengelig; kilden kan likevel oppgi den.",
+    "product.evidence.note.fr_strength": "Noen styrkeverdier kan ha blitt fylt ut fra produktnavnet der den offisielle sammensetningen ikke oppga dose og navnet oppga én enkelt styrke for et enkeltstoffprodukt; metoden per post er ikke lagret.",
+    "product.evidence.note.jp_form": "Legemiddelformen utledes fra produktnavnets endelse, med prislistekategorien som fallback; metoden per post er ikke lagret.",
+    "product.evidence.note.mx_strength": "COFEPRIS-hovedregisteret har ingen konsentrasjonskolonne. Styrkene som vises er etterfylt fra supplerende kilder; tom styrke betyr at etterfyllingen ikke matchet, ikke at produktet mangler styrke.",
+    "product.evidence.mx_strength_missing": "Hovedregisteret oppgir ikke konsentrasjon; etterfylling fra supplerende kilder matchet ikke (ikke ensbetydende med at produktet mangler styrke).",
+    "product.evidence.identifier_not_approval": "Identifikatoren som vises er en kildeidentifikator, ikke et markedsføringstillatelsesnummer.",
+    "product.evidence.note.dmp_active": "Inneholder bare aktive oppføringer.",
+    "product.evidence.note.tga_cmi": "At produktet står i denne CMI-katalogen, beviser ikke at det selges nå.",
+    "product.evidence.note.manual_seed": "Manuelt kuraterte startposter; hver post beholder sin egen kilde-URL.",
+    "product.evidence.field.status": "Status",
+    "product.source_code": "Kildeidentifikator",
+    "product.jp_item_code": "NHI-prislistens varenummer",
+    "product.kind.registry": "Registreringsdatabase",
+    "product.kind.reimbursement": "Refusjonsliste",
+    "product.kind.marketed": "Katalog over markedsførte produkter",
+    "product.kind.dictionary": "Legemiddelordbok",
+    "product.kind.other": "Annet",
+    "product.kind.unconfirmed": "Kildetype ikke bekreftet",
+    "product.scope.registration_only": "Registrering eller oppføring beviser ikke at produktet selges nå.",
+    "product.scope.reimbursement_only": "Pris- eller refusjonsliste er ikke en registreringsgodkjenning eller bevis på at produktet selges nå.",
+    "product.scope.price_list_leaving": "At produktet ikke står i prislisten betyr ikke at godkjenningen er trukket eller salget stanset.",
     "release.DR": "forsinket frisetting",
     "release.ER": "forlenget frisetting",
     "release.MR": "modifisert frisetting",
@@ -7842,6 +7885,49 @@ MS_I18N: dict[str, str] = {
     "product.same_name": "Nama sama di pasaran lain",
     "product.source": "Sumber",
     "product.summary": "Satu rekod produk: medan identiti seperti didaftarkan di pasaran itu.",
+    # NEXT-1B（v1.2.19）：数据证据（ms 显式译文，禁止回落英文）
+    "why.short": "Kenapa",
+    "product.evidence.title": "Bukti data",
+    "product.evidence.source_type": "Jenis sumber",
+    "product.evidence.retrieved_at": "Diambil pada",
+    "product.evidence.retrieved_latest": "Diambil pada (rekod terkini)",
+    "product.evidence.official": "Disediakan oleh sumber rasmi",
+    "product.evidence.derived": "Dihasilkan oleh tapak ini",
+    "product.evidence.not_provided": "Data rasmi tidak menyediakan medan ini",
+    "product.evidence.not_parsed": "Belum dihuraikan oleh tapak ini (sumber mungkin menyertakannya)",
+    "product.evidence.unknown": "Tidak direkodkan dalam set data semasa (bukan bukti sumber tiada)",
+    "product.evidence.live_no_date": "Katalog langsung — tiada satu tarikh rujukan",
+    "product.evidence.annual_no_date": "Senarai tahunan — tiada satu tarikh rujukan disatukan",
+    "product.evidence.undated": "Tiada tarikh rujukan direkodkan",
+    "product.evidence.confidence": "Keyakinan: {level}",
+    "product.evidence.confidence_medium": "Keyakinan: sederhana",
+    "product.evidence.scope": "Skop",
+    "product.evidence.scope.default": "Bukti pada peringkat sumber sahaja; penyenaraian tidak membuktikan produk dijual sekarang.",
+    "product.evidence.derived_note": "Peraturan peringkat sumber sahaja — bukan provenance setiap rekod.",
+    "product.evidence.rule.name_parse": "daripada nama produk",
+    "product.evidence.rule.name_kubun": "daripada akhiran nama produk (atau kategori senarai harga)",
+    "product.evidence.rule.corroboration_backfill": "diisi semula daripada sumber tambahan",
+    "product.evidence.note.tw_strength": "Kekuatan diterbitkan daripada nama produk oleh tapak ini untuk produk satu bahan dengan keyakinan sederhana. Kekuatan kosong bermaksud tiada penghuraian keyakinan sederhana tersedia; sumber mungkin masih merekodkannya.",
+    "product.evidence.note.fr_strength": "Sesetengah nilai kekuatan mungkin telah dilengkapkan daripada nama produk apabila komposisi rasmi tiada dos dan nama memberikan satu kekuatan untuk produk satu bahan; kaedah setiap rekod tidak disimpan.",
+    "product.evidence.note.jp_form": "Bentuk dos diterbitkan daripada akhiran nama produk, dengan kategori senarai harga sebagai sandaran; kaedah setiap rekod tidak disimpan.",
+    "product.evidence.note.mx_strength": "Daftar utama COFEPRIS tiada lajur kepekatan. Nilai kekuatan yang dipaparkan diisi semula daripada sumber tambahan; kekuatan kosong bermaksud pengisian semula tidak sepadan, bukan produk tiada kekuatan.",
+    "product.evidence.mx_strength_missing": "Daftar utama tidak merekodkan kepekatan; pengisian semula daripada sumber tambahan tidak sepadan (bukan bermaksud produk tiada kekuatan).",
+    "product.evidence.identifier_not_approval": "Pengenal yang dipaparkan ialah pengenal sumber, bukan nombor kelulusan pemasaran.",
+    "product.evidence.note.dmp_active": "Mengandungi entri aktif sahaja.",
+    "product.evidence.note.tga_cmi": "Kemasukan dalam katalog CMI ini tidak membuktikan produk dijual sekarang.",
+    "product.evidence.note.manual_seed": "Rekod benih yang disusun secara manual; setiap rekod menyimpan URL sumbernya sendiri.",
+    "product.evidence.field.status": "Status",
+    "product.source_code": "Penanda sumber",
+    "product.jp_item_code": "Kod item senarai harga NHI",
+    "product.kind.registry": "Pangkalan data pendaftaran",
+    "product.kind.reimbursement": "Senarai pembayaran balik",
+    "product.kind.marketed": "Katalog produk dipasarkan",
+    "product.kind.dictionary": "Kamus ubat",
+    "product.kind.other": "Lain",
+    "product.kind.unconfirmed": "Jenis sumber belum disahkan",
+    "product.scope.registration_only": "Pendaftaran atau penyenaraian tidak membuktikan jualan semasa.",
+    "product.scope.reimbursement_only": "Senarai harga atau pembayaran balik bukan kelulusan pendaftaran atau bukti jualan semasa.",
+    "product.scope.price_list_leaving": "Tiada dalam senarai harga tidak bermaksud kelulusan ditarik atau jualan dihentikan.",
     "release.DR": "pelepasan tertunda",
     "release.ER": "pelepasan lanjutan",
     "release.MR": "pelepasan diubah suai",
@@ -9747,6 +9833,19 @@ padding:14px 16px;margin:10px 0}
 .whyline .why-k{font-weight:600}
 .whyline .why-b{color:var(--fg)}
 .whyline .why-caveat{font-weight:600}
+/* NEXT-2b（v1.2.19）：逐行「命中依据」默认收起为品牌名列内的行内披露（整句仍由 whyLineHTML 生成，
+   规则/措辞一条不删；点开「依据/Why」读全句，展开时解除所在单元格的 nowrap/ellipsis 裁切）。
+   默认只多一个 13px 行内控件，不新增整行高度 → results 首屏条目回到 v1.2.17 基线 5% 内。 */
+.why-d{display:inline-block;vertical-align:baseline;margin:0 6px 0 0;font-weight:400;font-size:13px;line-height:1.1}
+.why-d>summary{display:inline-block;cursor:pointer;list-style:none;font-size:13px;font-weight:600;
+ color:var(--accent);white-space:nowrap;line-height:1.2}
+.why-d>summary::-webkit-details-marker{display:none}
+.why-d>summary:after{content:"▾";margin-left:2px;font-size:13px;color:var(--muted)}
+.why-d[open]>summary:after{content:"▴"}
+.why-d[open]{display:block;margin:0 0 2px}
+.why-d[open]>.whyline{margin-top:2px}
+tr.br.whyopen td.c-brand{white-space:normal;overflow:visible;text-overflow:clip}
+.r1row.whyopen .r1name{white-space:normal}
 .atcmembers .st-details .st-text{font-size:13px;line-height:1.25;color:var(--muted)}
 /* L9（v0.12.2）：成分页中文名 —— h1 是原文/通用名，中文名在下一行作次级（18px、不抢主标题） */
 .drug-zh{margin:2px 0 4px;font-size:18px;font-weight:600;color:var(--muted);letter-spacing:.02em}
@@ -9872,6 +9971,30 @@ padding:14px 16px;margin:10px 0}
 .pdisc a:hover{text-decoration:underline}
 .pdisc .pd-mk{font-weight:600}
 @media (max-width:600px){.pdl{grid-template-columns:1fr;gap:2px}.pdl dt{margin-top:8px}}
+/* v1.2.19（NEXT-1B）：产品页（static / 长尾）与成分页「数据证据」区。只呈现来源级事实：
+   机构 + 原始链接 / 类型 / 数据截止（live·annual·unknown） / 产品级抓取日 / 许可 / 范围；
+   空值走 not_provided / not_parsed / unknown，不把「当前收录未记载」写成官方未提供。
+   .evidence 不是 .notice：不计入 chrome；不放首屏上方，不改首页任何样式。 */
+.evidence{max-width:860px;margin:12px 0 10px;padding:9px 12px;border:1px solid var(--line);
+ border-radius:12px;background:#fff;font-size:14px;line-height:1.45}
+.evidence h2{font-size:16px;margin:0 0 4px}
+.evidence h3{font-size:15px;margin:0 0 3px;overflow-wrap:anywhere}
+.evdl{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:3px 12px;margin:4px 0 6px;
+ font-size:14px;line-height:1.45}
+.evdl dt{color:var(--muted)}
+.evdl dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.ev-tag{display:inline-block;margin-left:4px;padding:0 6px;border:1px solid var(--line);
+ border-radius:999px;font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap}
+.ev-miss{color:var(--muted)}
+.evrules{margin:4px 0}
+.evrules ul{margin:2px 0 4px;padding-left:18px;font-size:14px}
+.evrh{font-size:14px;font-weight:600;margin:2px 0}
+.evnote{margin:2px 0;font-size:13px;line-height:1.4}
+.evsrc{padding:7px 0;border-top:1px solid var(--line-soft)}
+.evsrc:first-of-type{border-top:0}
+.evline{margin:1px 0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.evline .ev-k{color:var(--muted)}
+@media (max-width:600px){.evdl{grid-template-columns:1fr;gap:0}.evdl dt{margin-top:4px}}
 .p-recs{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
 .p-recs li a{display:inline-block;padding:2px 8px;border:1px solid var(--line);border-radius:999px;
  color:inherit;text-decoration:none}
@@ -12115,6 +12238,13 @@ function whyLineHTML(tr, T){
   if(!bits.length) return '';
   return '<div class="whyline"><span class="why-k">' + esc(T('why.label')) + '</span> ' + bits.join(' ') + '</div>';
 }
+function whyDisclosureHTML(tr, T){
+  // NEXT-2b（v1.2.19）：默认收起成品牌名一行的行内披露控件（why.short），点开读 whyLineHTML 整句；
+  // 只包一层 <details>，whyBits / whyLineHTML 的规则与措辞一条未改；无 trace 不编理由。
+  var line = whyLineHTML(tr, T);
+  if(!line) return '';
+  return '<details class="why-d"><summary class="why-sum">' + esc(T('why.short')) + '</summary>' + line + '</details>';
+}
 function resultsTableHTML(T){
   return `<table class="res grouped"><thead><tr>
       <th>${T('col.ing')}</th><th>${T('col.dose')}</th>
@@ -12245,7 +12375,8 @@ function f19TargetTable(rows, T, anchor, target){
 function flatRowHTML(e, T, whyTr){
   // NEXT-2（v1.2.18）：whyTr 为逐行 trace（直接名称命中 / 俗称 / 目标市场派生），始终由调用方传入；
   // 缺省（旧分组路径等）不生成理由，绝不从 score 或整页档位反推。
-  const whyHTML = whyTr ? whyLineHTML(whyTr, T) : '';
+  // NEXT-2b（v1.2.19）：默认收起的行内披露 —— 不占整行高度，点开仍读完整「命中依据」。
+  const whyHTML = whyTr ? whyDisclosureHTML(whyTr, T) : '';
   const ds = (e.s && e.s.length) ? e.s.slice().sort((a,b)=>doseNum(a)-doseNum(b)) : [];
   // L4（v0.11.10 批次 B）：已被选中（T11.pick）的那一行给浅绿底 + 左侧标记 + 「已选择」，
   // 并隐藏「选择此产品」按钮（顶部 pickbar 里有紧凑摘要 + 重新选择）。
@@ -12309,7 +12440,7 @@ function flatRowHTML(e, T, whyTr){
   // R1b（v1.2.11）：390 上厂商行折叠（CSS 隐藏 .rowmk）后，厂商仍能从行 title 读到。
   const rowTitle = e.m ? `${T('r1.manufacturer')} · ${e.m}` : '';
   return `<tr class="br${isPicked ? ' picked' : ''}" data-k="${esc(e.k)}"${rowTitle ? ` title="${esc(rowTitle)}"` : ''}>
-    <td class="c-brand" data-label="${esc(T('res.col_product'))}">${r1Name}${r1Mk}${badge}${combo}${exp}${relTag}${isPicked ? ' <span class="tag picked-tag">' + esc(T('res.picked')) + '</span>' : ''}${whyHTML}</td>
+    <td class="c-brand" data-label="${esc(T('res.col_product'))}">${whyHTML}${r1Name}${r1Mk}${badge}${combo}${exp}${relTag}${isPicked ? ' <span class="tag picked-tag">' + esc(T('res.picked')) + '</span>' : ''}</td>
     <td class="c-ing" data-label="${esc(T('col.ing'))}">${esc(ingredientLabel(e)) || '—'}</td>
     <td class="c-dose" data-label="${esc(T('res.col_spec'))}">${doseCell}</td>
     <td class="c-market" data-label="${esc(T('res.col_market'))}">${marketTags(e.c, mkMax, mkBudget) || '—'}</td>
@@ -13748,9 +13879,9 @@ function r1RowHTML(e, T, extras, whyTr){
     ? ' <span class="r1plus">' + esc(T('r1.extra_label')) + ' ' + esc(extras.join(' / ')) + '</span>' : '';
   var mk = e.m ? ('<p class="sub r1mk">' + esc(T('r1.manufacturer')) + ' · '
     + makerLinkHTML(e.m, T) + '</p>') : '';
-  var whyHTML = whyTr ? whyLineHTML(whyTr, T) : '';
-  return '<li class="r1row"><div class="r1name">' + name + flags + '</div>'
-    + '<p class="sub r1ing">' + esc(sub) + extra + '</p>' + whyHTML + mk + '</li>';
+  var whyHTML = whyTr ? whyDisclosureHTML(whyTr, T) : '';
+  return '<li class="r1row"><div class="r1name">' + whyHTML + name + flags + '</div>'
+    + '<p class="sub r1ing">' + esc(sub) + extra + '</p>' + mk + '</li>';
 }
 function r1RecordsHTML(anchor, target, T){
   var aset = r1SidSet(anchor).slice().sort();
@@ -14839,6 +14970,14 @@ out.addEventListener('click', ev => {
     render();
   }
 });
+// NEXT-2b（v1.2.19）：逐行「命中依据」<details> 展开/收起时给所在行打 whyopen，
+// 解除 c-brand 的 nowrap/ellipsis 裁切，让整句理由可读（toggle 不冒泡，用捕获阶段）。
+document.addEventListener('toggle', ev => {
+  const d = ev.target;
+  if(!d || !d.classList || !d.classList.contains('why-d')) return;
+  const host = d.closest ? d.closest('tr.br, li.r1row') : null;
+  if(host) host.classList.toggle('whyopen', !!d.open);
+}, true);
 // 点击事件：结果里的品牌/成分链接、报告入口、更新日志（只记事件，不记用户）。
 document.addEventListener('click', ev => {
   // v0.9.7 task-12：身份卡「复制标准名」（卡片在 #out 之外，用文档级委托）
@@ -16185,6 +16324,369 @@ PRODUCT_I18N: dict[str, dict[str, str]] = {
         "fr": "Vérifiez le nom et le principe actif", "ko": "명칭과 성분을 확인하세요",
         "ja": "名称と成分を確認してください", "cs": "Zkontrolujte název a účinnou látku",
         "lv": "Pārbaudiet nosaukumu un aktīvo vielu",
+    },
+    # NEXT-2b（v1.2.19）：逐行「命中依据」默认收起的行内披露控件短标签（整句仍用 why.label）。
+    "why.short": {
+        "en": "Why", "es": "Por qué", "zh": "依据", "zh-Hant": "依據",
+        "fr": "Pourquoi", "ko": "이유", "ja": "理由", "cs": "Proč", "lv": "Kāpēc",
+    },
+    # NEXT-1B（v1.2.19）：产品页 / 长尾 / 成分页「数据证据」区。
+    # 来源级声明（kind / missing / derived）来自 data/source_evidence.json；这里只做 9 语文案。
+    # 不展示 source.notes / product.note 原文本；不声称逐产品字段 provenance。
+    "product.evidence.title": {
+        "en": "Data evidence", "es": "Evidencia de los datos", "zh": "数据证据",
+        "zh-Hant": "資料證據", "fr": "Preuves relatives aux données", "ko": "데이터 근거",
+        "ja": "データの根拠", "cs": "Doklady k datům", "lv": "Datu izcelsme",
+    },
+    "product.evidence.source_type": {
+        "en": "Source type", "es": "Tipo de fuente", "zh": "数据源类型",
+        "zh-Hant": "資料來源類型", "fr": "Type de source", "ko": "출처 유형",
+        "ja": "出典の種類", "cs": "Typ zdroje", "lv": "Avota veids",
+    },
+    "product.evidence.retrieved_at": {
+        "en": "Retrieved on", "es": "Descargado el", "zh": "抓取日期",
+        "zh-Hant": "抓取日期", "fr": "Récupéré le", "ko": "수집일",
+        "ja": "取得日", "cs": "Staženo", "lv": "Iegūts",
+    },
+    "product.evidence.retrieved_latest": {
+        "en": "Retrieved on (latest record)", "es": "Descargado el (registro más reciente)",
+        "zh": "抓取日期（最新记录）", "zh-Hant": "抓取日期（最新紀錄）",
+        "fr": "Récupéré le (fiche la plus récente)", "ko": "수집일(최신 기록)",
+        "ja": "取得日（最新のレコード）", "cs": "Staženo (nejnovější záznam)",
+        "lv": "Iegūts (jaunākais ieraksts)",
+    },
+    "product.evidence.official": {
+        "en": "Provided by the official source", "es": "Proporcionado por la fuente oficial",
+        "zh": "官方数据提供", "zh-Hant": "官方資料提供", "fr": "Fourni par la source officielle",
+        "ko": "공식 출처 제공", "ja": "公式データが提供", "cs": "Poskytuje oficiální zdroj",
+        "lv": "Nodrošina oficiālais avots",
+    },
+    "product.evidence.derived": {
+        "en": "Derived by this site", "es": "Derivado por este sitio", "zh": "本站解析/派生",
+        "zh-Hant": "本站解析／衍生", "fr": "Dérivé par ce site", "ko": "이 사이트에서 파생",
+        "ja": "当サイトによる派生", "cs": "Odvozeno tímto webem", "lv": "Atvasināts šajā vietnē",
+    },
+    "product.evidence.not_provided": {
+        "en": "Official data does not provide this field",
+        "es": "Los datos oficiales no proporcionan este campo",
+        "zh": "官方数据没有提供此字段", "zh-Hant": "官方資料沒有提供此欄位",
+        "fr": "Les données officielles ne fournissent pas ce champ",
+        "ko": "공식 데이터에서 제공하지 않는 항목", "ja": "公式データにこの項目はありません",
+        "cs": "Oficiální data tento údaj neposkytují", "lv": "Oficiālie dati šo lauku nesniedz",
+    },
+    "product.evidence.not_parsed": {
+        "en": "Not parsed by this site (the source may contain it)",
+        "es": "Este sitio aún no lo ha analizado (la fuente puede contenerlo)",
+        "zh": "本站尚未解析（来源可能提供此字段）", "zh-Hant": "本站尚未解析（來源可能提供此欄位）",
+        "fr": "Non analysé par ce site (la source peut le contenir)",
+        "ko": "이 사이트에서 아직 분석하지 않음(출처에 있을 수 있음)",
+        "ja": "当サイトでは未解析（出典にはある可能性があります）",
+        "cs": "Tento web jej zatím nezpracoval (zdroj jej může obsahovat)",
+        "lv": "Šī vietne vēl nav apstrādājusi (avots to var saturēt)",
+    },
+    "product.evidence.unknown": {
+        "en": "Not recorded in the current dataset (not proof that the source lacks it)",
+        "es": "No consta en los datos actuales (no prueba de que la fuente no lo tenga)",
+        "zh": "当前收录未记载（不等于官方未提供）", "zh-Hant": "目前收錄未記載（不等於官方未提供）",
+        "fr": "Non renseigné dans les données actuelles (ne prouve pas que la source ne le contient pas)",
+        "ko": "현재 수록 데이터에 미기록(출처에 없다는 증거 아님)",
+        "ja": "現在の収録データには未記載（出典にない証拠ではありません）",
+        "cs": "V aktuálních datech neuvedeno (není důkazem, že zdroj jej nemá)",
+        "lv": "Pašreizējos datos nav norādīts (nav pierādījums, ka avotā tā nav)",
+    },
+    "product.evidence.live_no_date": {
+        "en": "Live catalogue — no single as-of date",
+        "es": "Catálogo en vivo: sin una única fecha de corte", "zh": "实时目录，无单一数据截止日",
+        "zh-Hant": "即時目錄，無單一資料截止日", "fr": "Catalogue en direct — pas de date d’arrêté unique",
+        "ko": "실시간 카탈로그 — 단일 기준일 없음", "ja": "ライブカタログ — 単一の基準日なし",
+        "cs": "Živý katalog – žádné jediné datum platnosti", "lv": "Tiešsaistes katalogs — nav viena datuma",
+    },
+    "product.evidence.annual_no_date": {
+        "en": "Annual list — no single consolidated as-of date",
+        "es": "Lista anual: sin una única fecha de corte consolidada", "zh": "年度清单，无单一汇总截止日",
+        "zh-Hant": "年度清單，無單一彙總截止日",
+        "fr": "Liste annuelle — pas de date d’arrêté consolidée unique",
+        "ko": "연간 목록 — 단일 통합 기준일 없음", "ja": "年次リスト — 単一の集約基準日なし",
+        "cs": "Roční seznam – žádné jediné souhrnné datum", "lv": "Gada saraksts — nav viena apkopotā datuma",
+    },
+    "product.evidence.undated": {
+        "en": "No as-of date recorded", "es": "No consta fecha de corte",
+        "zh": "未记录数据截止日", "zh-Hant": "未記錄資料截止日",
+        "fr": "Aucune date d’arrêté enregistrée", "ko": "기준일 미기록", "ja": "基準日の記録なし",
+        "cs": "Datum platnosti není uvedeno", "lv": "Nav norādīts datums",
+    },
+    "product.evidence.confidence": {
+        "en": "Confidence: {level}", "es": "Confianza: {level}", "zh": "置信度：{level}",
+        "zh-Hant": "信賴度：{level}", "fr": "Confiance : {level}", "ko": "신뢰도: {level}",
+        "ja": "信頼度：{level}", "cs": "Spolehlivost: {level}", "lv": "Ticamība: {level}",
+    },
+    "product.evidence.confidence_medium": {
+        "en": "Confidence: medium", "es": "Confianza: media", "zh": "置信度：中",
+        "zh-Hant": "信賴度：中", "fr": "Confiance : moyenne", "ko": "신뢰도: 중간",
+        "ja": "信頼度：中", "cs": "Spolehlivost: střední", "lv": "Ticamība: vidēja",
+    },
+    "product.evidence.scope": {
+        "en": "Scope", "es": "Alcance", "zh": "范围说明", "zh-Hant": "範圍說明",
+        "fr": "Portée", "ko": "적용 범위", "ja": "範囲", "cs": "Rozsah", "lv": "Darbības joma",
+    },
+    "product.evidence.scope.default": {
+        "en": "Source-level evidence only; an entry does not prove the product is currently on sale.",
+        "es": "Solo evidencia del nivel de la fuente; una entrada no demuestra que el producto esté actualmente a la venta.",
+        "zh": "仅为来源级证据；收录不代表当前在售。", "zh-Hant": "僅為來源層級證據；收錄不代表目前販售。",
+        "fr": "Preuves au niveau de la source uniquement ; une entrée ne prouve pas que le produit est actuellement en vente.",
+        "ko": "출처 수준의 근거일 뿐이며, 수록이 현재 판매를 뜻하지는 않습니다.",
+        "ja": "出典レベルの根拠のみ。収載は現在販売中であることを示しません。",
+        "cs": "Pouze důkazy na úrovni zdroje; záznam neprokazuje, že se produkt právě prodává.",
+        "lv": "Tikai avota līmeņa pierādījumi; ieraksts nepierāda, ka produkts šobrīd tiek pārdots.",
+    },
+    "product.evidence.derived_note": {
+        "en": "Source-level rule only — not per-record provenance.",
+        "es": "Solo regla del nivel de la fuente; no procedencia registro por registro.",
+        "zh": "仅来源级规则，不是逐条字段溯源。", "zh-Hant": "僅來源層級規則，不是逐條欄位溯源。",
+        "fr": "Règle au niveau de la source uniquement — pas de provenance enregistrement par enregistrement.",
+        "ko": "출처 수준 규칙일 뿐, 개별 레코드의 출처 증명이 아닙니다.",
+        "ja": "出典レベルの規則のみで、レコードごとの出典証明ではありません。",
+        "cs": "Pouze pravidlo na úrovni zdroje – nejde o původ jednotlivých záznamů.",
+        "lv": "Tikai avota līmeņa noteikums — nevis katra ieraksta izcelsme.",
+    },
+    "product.evidence.rule.name_parse": {
+        "en": "from the product name", "es": "a partir del nombre del producto",
+        "zh": "由品名解析", "zh-Hant": "由品名解析", "fr": "à partir du nom du produit",
+        "ko": "제품명에서 분석", "ja": "製品名から解析", "cs": "z názvu produktu",
+        "lv": "no produkta nosaukuma",
+    },
+    "product.evidence.rule.name_kubun": {
+        "en": "from the product name suffix (or price-list category)",
+        "es": "a partir del sufijo del nombre (o de la categoría de la lista de precios)",
+        "zh": "由品名尾缀（或区分）推导", "zh-Hant": "由品名尾碼（或區分）推導",
+        "fr": "à partir du suffixe du nom (ou de la catégorie de la liste des prix)",
+        "ko": "제품명 접미사(또는 약가표 구분)에서 도출", "ja": "製品名の接尾辞（または薬価区分）から導出",
+        "cs": "z koncovky názvu produktu (nebo kategorie v ceníku)",
+        "lv": "no produkta nosaukuma galotnes (vai cenu saraksta kategorijas)",
+    },
+    "product.evidence.rule.corroboration_backfill": {
+        "en": "backfilled from supplementary sources", "es": "rellenado desde fuentes complementarias",
+        "zh": "由补充来源回填", "zh-Hant": "由補充來源回填",
+        "fr": "complété à partir de sources complémentaires", "ko": "보완 출처에서 역충",
+        "ja": "補足資料から補完", "cs": "doplněno z doplňkových zdrojů",
+        "lv": "aizpildīts no papildu avotiem",
+    },
+    "product.evidence.note.tw_strength": {
+        "en": ("Strength is derived by this site from the product name for single-ingredient products "
+               "with medium confidence. An empty strength means no medium-confidence parse was "
+               "available; the source may still record it."),
+        "es": ("La concentración se deriva del nombre del producto en este sitio para productos de un "
+               "solo ingrediente con confianza media. Si está vacía, no hubo un análisis de confianza "
+               "media; la fuente puede registrarla igualmente."),
+        "zh": ("本站对单成分产品的规格由品名解析，置信度有限（中）。规格为空表示没有中等置信度的解析结果，"
+               "来源可能仍载有该字段。"),
+        "zh-Hant": ("本站對單成分產品的規格由品名解析，信賴度有限（中）。規格為空表示沒有中等信賴度的解析結果，"
+                    "來源可能仍載有該欄位。"),
+        "fr": ("La concentration est dérivée du nom du produit par ce site pour les produits à un seul "
+               "principe actif, avec une confiance moyenne. Une concentration vide signifie qu’aucune "
+               "analyse de confiance moyenne n’était disponible ; la source peut tout de même l’indiquer."),
+        "ko": ("이 사이트는 단일 성분 제품의 함량을 제품명에서 중간 신뢰도로 분석합니다. 함량이 비어 있으면 "
+               "중간 신뢰도의 분석 결과가 없다는 뜻이며, 출처에는 기록되어 있을 수 있습니다."),
+        "ja": ("当サイトは単一成分製品の含量を製品名から中程度の信頼度で解析しています。空欄は中程度の"
+               "信頼度の解析結果がないことを示し、出典には記載がある可能性があります。"),
+        "cs": ("Sílu u jednosložkových produktů odvozuje tento web z názvu produktu se střední "
+               "spolehlivostí. Prázdná síla znamená, že nebylo k dispozici středně spolehlivé "
+               "zpracování; zdroj ji může uvádět."),
+        "lv": ("Šī vietne vienas sastāvdaļas produktiem stiprumu atvasina no produkta nosaukuma ar "
+               "vidēju ticamību. Tukšs stiprums nozīmē, ka vidējas ticamības analīze nebija pieejama; "
+               "avots to var joprojām norādīt."),
+    },
+    "product.evidence.note.fr_strength": {
+        "en": ("Some strength values may have been completed from the product name where the official "
+               "composition had no dose and the name gave a single strength for a single-ingredient "
+               "product; the per-record method is not stored."),
+        "es": ("Algunos valores de concentración pueden haberse completado desde el nombre del producto "
+               "cuando la composición oficial no indicaba dosis y el nombre daba una única concentración "
+               "para un producto de un solo ingrediente; no se guarda el método por registro."),
+        "zh": "部分规格可能在官方成分表未载剂量、且单成分产品的品名只给出唯一规格时由品名补足；未保存逐条方法。",
+        "zh-Hant": "部分規格可能在官方成分表未載劑量、且單成分產品的品名只給出唯一規格時由品名補足；未保存逐條方法。",
+        "fr": ("Certaines valeurs de concentration peuvent avoir été complétées à partir du nom du "
+               "produit lorsque la composition officielle ne donnait pas de dose et que le nom ne "
+               "donnait qu’une seule concentration pour un produit à un seul principe actif ; la "
+               "méthode par enregistrement n’est pas conservée."),
+        "ko": ("공식 성분표에 함량이 없고 단일 성분 제품의 제품명이 유일한 함량을 제시한 경우, 일부 함량은 "
+               "제품명에서 보완되었을 수 있습니다. 기록별 방법은 저장되지 않습니다."),
+        "ja": ("公式の成分表に含量がなく、単一成分製品の製品名が唯一の含量を示す場合、一部の含量は製品名から"
+               "補完された可能性があります。記録ごとの方法は保存されていません。"),
+        "cs": ("Některé hodnoty síly mohly být doplněny z názvu produktu, pokud oficiální složení "
+               "neuvádělo dávku a název u jednosložkového produktu udával jedinou sílu; metoda pro "
+               "každý záznam se neukládá."),
+        "lv": ("Dažas stipruma vērtības var būt aizpildītas no produkta nosaukuma, ja oficiālajā "
+               "sastāvā nebija devas un vienas sastāvdaļas produkta nosaukums norādīja vienīgo "
+               "stiprumu; katra ieraksta metode netiek saglabāta."),
+    },
+    "product.evidence.note.jp_form": {
+        "en": ("Dosage form is derived from the product name suffix, with the price-list category as "
+               "fallback; the per-record method is not stored."),
+        "es": ("La forma farmacéutica se deriva del sufijo del nombre del producto, con la categoría de "
+               "la lista de precios como respaldo; no se guarda el método por registro."),
+        "zh": "剂型由品名尾缀推导（以区分兜底）；未保存逐条方法。",
+        "zh-Hant": "劑型由品名尾碼推導（以區分兜底）；未保存逐條方法。",
+        "fr": ("La forme posologique est dérivée du suffixe du nom du produit, avec la catégorie de la "
+               "liste des prix en repli ; la méthode par enregistrement n’est pas conservée."),
+        "ko": "제형은 제품명 접미사에서 도출하며 약가표 구분을 보조로 사용합니다. 기록별 방법은 저장되지 않습니다.",
+        "ja": "剤形は製品名の接尾辞から導出し、薬価区分を予備として用います。記録ごとの方法は保存されていません。",
+        "cs": ("Léková forma je odvozena z koncovky názvu produktu, s kategorií v ceníku jako záložním "
+               "údajem; metoda pro každý záznam se neukládá."),
+        "lv": ("Zāļu forma ir atvasināta no produkta nosaukuma galotnes, izmantojot cenu saraksta "
+               "kategoriju kā rezerves variantu; katra ieraksta metode netiek saglabāta."),
+    },
+    "product.evidence.note.mx_strength": {
+        "en": ("The COFEPRIS main register does not include a concentration column. Strength values "
+               "shown are backfilled from supplementary sources; an empty strength means the backfill "
+               "did not match, not that the product has no strength."),
+        "es": ("El registro principal de COFEPRIS no incluye una columna de concentración. Las "
+               "concentraciones mostradas se rellenan desde fuentes complementarias; una concentración "
+               "vacía significa que el relleno no encontró coincidencia, no que el producto carezca de "
+               "concentración."),
+        "zh": "COFEPRIS 主清单不载浓度列；页面所示规格由补充来源回填，规格为空表示回填未命中，并非产品没有规格。",
+        "zh-Hant": "COFEPRIS 主清單不載濃度欄；頁面所示規格由補充來源回填，規格為空表示回填未命中，並非產品沒有規格。",
+        "fr": ("Le registre principal de COFEPRIS ne comporte pas de colonne de concentration. Les "
+               "concentrations affichées sont complétées à partir de sources supplémentaires ; une "
+               "concentration vide signifie que le complément n’a pas trouvé de correspondance, et "
+               "non que le produit n’a pas de concentration."),
+        "ko": ("COFEPRIS 기본 등록부에는 농도 열이 없습니다. 표시된 함량은 보완 출처에서 역충한 값이며, "
+               "함량이 비어 있다는 것은 역충이 일치하지 않았다는 뜻이지 제품에 함량이 없다는 뜻이 아닙니다."),
+        "ja": ("COFEPRIS の基本登録簿には濃度の列がありません。表示される含量は補足資料から補完したもので、"
+               "空欄は補完が一致しなかったことを示し、製品に含量がないわけではありません。"),
+        "cs": ("Hlavní registr COFEPRIS neobsahuje sloupec s koncentrací. Zobrazené síly jsou doplněny "
+               "z doplňkových zdrojů; prázdná síla znamená, že doplnění nenašlo shodu, nikoli že "
+               "produkt sílu nemá."),
+        "lv": ("COFEPRIS galvenajā reģistrā nav koncentrācijas slejas. Rādītie stiprumi ir aizpildīti "
+               "no papildu avotiem; tukšs stiprums nozīmē, ka papildu avotu atbilstība netika atrasta, "
+               "nevis ka produktam nav stipruma."),
+    },
+    "product.evidence.mx_strength_missing": {
+        "en": "Main register does not record concentration; backfill from supplementary sources did not match.",
+        "es": ("El registro principal no recoge la concentración; el relleno desde fuentes "
+               "complementarias no encontró coincidencia."),
+        "zh": "主清单不载浓度、补充来源回填未命中（不等于产品没有规格）。",
+        "zh-Hant": "主清單不載濃度、補充來源回填未命中（不等於產品沒有規格）。",
+        "fr": ("Le registre principal n’indique pas la concentration ; le complément depuis des "
+               "sources supplémentaires n’a pas trouvé de correspondance."),
+        "ko": "기본 등록부에 농도가 없고 보완 출처 역충이 일치하지 않았습니다(제품에 함량이 없다는 뜻은 아닙니다).",
+        "ja": "基本登録簿に濃度の記載がなく、補足資料からの補完も一致しませんでした（製品に含量がないわけではありません）。",
+        "cs": "Hlavní registr neuvádí koncentraci; doplnění z doplňkových zdrojů nenašlo shodu.",
+        "lv": "Galvenajā reģistrā nav norādīta koncentrācija; papildu avotu aizpildījums neatbilst.",
+    },
+    "product.evidence.identifier_not_approval": {
+        "en": "The identifier shown is a source identifier, not a marketing approval number.",
+        "es": "El identificador mostrado es un identificador de la fuente, no un número de autorización de comercialización.",
+        "zh": "此处编号为该来源的编号，不是上市批准号。",
+        "zh-Hant": "此處編號為該來源的編號，不是上市核准號。",
+        "fr": "L’identifiant affiché est un identifiant de la source, pas un numéro d’autorisation de mise sur le marché.",
+        "ko": "표시된 식별자는 출처 식별자이며 시판 승인 번호가 아닙니다.",
+        "ja": "表示される識別子は出典の識別子であり、市販承認番号ではありません。",
+        "cs": "Zobrazený identifikátor je identifikátor zdroje, nikoli číslo registračního schválení.",
+        "lv": "Rādītais identifikators ir avota identifikators, nevis tirdzniecības atļaujas numurs.",
+    },
+    "product.evidence.note.dmp_active": {
+        "en": "Contains active entries only.", "es": "Contiene solo entradas activas.",
+        "zh": "仅包含在售（活动）条目。", "zh-Hant": "僅包含在售（活動）條目。",
+        "fr": "Contient uniquement les entrées actives.", "ko": "활성 항목만 포함합니다.",
+        "ja": "有効な項目のみ収録しています。", "cs": "Obsahuje pouze aktivní záznamy.",
+        "lv": "Satur tikai aktīvos ierakstus.",
+    },
+    "product.evidence.note.tga_cmi": {
+        "en": "Presence in this CMI catalogue does not prove the product is currently on sale.",
+        "es": "La presencia en este catálogo CMI no demuestra que el producto esté actualmente a la venta.",
+        "zh": "列入本 CMI 目录不代表该产品当前在售。", "zh-Hant": "列入本 CMI 目錄不代表該產品目前在售。",
+        "fr": "La présence dans ce catalogue CMI ne prouve pas que le produit est actuellement en vente.",
+        "ko": "이 CMI 목록에 있다는 사실이 해당 제품의 현재 판매를 증명하지는 않습니다.",
+        "ja": "この CMI カタログに収録されていることは、現在販売中であることを示しません。",
+        "cs": "Přítomnost v tomto katalogu CMI neprokazuje, že se produkt právě prodává.",
+        "lv": "Iekļaušana šajā CMI katalogā nepierāda, ka produkts šobrīd tiek pārdots.",
+    },
+    "product.evidence.note.manual_seed": {
+        "en": "Manually curated seed records; each record keeps its own source URL.",
+        "es": "Registros semilla curados manualmente; cada registro conserva su propia URL de origen.",
+        "zh": "人工核对的种子记录；每条记录保留各自的来源链接。",
+        "zh-Hant": "人工核對的種子紀錄；每條紀錄保留各自的來源連結。",
+        "fr": "Fiches de base sélectionnées manuellement ; chaque fiche conserve sa propre URL source.",
+        "ko": "수동으로 검토한 시드 기록이며, 각 기록은 자체 출처 URL을 유지합니다.",
+        "ja": "手動で確認したシードレコードで、各レコードは固有の出典 URL を保持します。",
+        "cs": "Ručně ověřené výchozí záznamy; každý záznam si ponechává vlastní zdrojovou URL.",
+        "lv": "Manuāli pārbaudīti sākotnējie ieraksti; katrs ieraksts saglabā savu avota URL.",
+    },
+    "product.evidence.field.status": {
+        "en": "Status", "es": "Estado", "zh": "状态", "zh-Hant": "狀態",
+        "fr": "Statut", "ko": "상태", "ja": "状態", "cs": "Stav", "lv": "Statuss",
+    },
+    "product.source_code": {
+        "en": "Source identifier", "es": "Identificador de la fuente", "zh": "来源编号",
+        "zh-Hant": "來源編號", "fr": "Identifiant de la source", "ko": "출처 식별자",
+        "ja": "出典の識別子", "cs": "Identifikátor zdroje", "lv": "Avota identifikators",
+    },
+    "product.jp_item_code": {
+        "en": "NHI price-listing item code", "es": "Código de ítem de la lista de precios de la NHI",
+        "zh": "医保收载品目代码", "zh-Hant": "醫保收載品目代碼",
+        "fr": "Code d’article de la liste des prix de la NHI", "ko": "NHI 약가 수재 품목 코드",
+        "ja": "保険薬価収載品目コード", "cs": "Kód položky v cenovém seznamu NHI",
+        "lv": "NHI cenu saraksta vienības kods",
+    },
+    "product.kind.registry": {
+        "en": "Registration database", "es": "Base de datos de registro", "zh": "注册库",
+        "zh-Hant": "註冊資料庫", "fr": "Base de données d’enregistrement", "ko": "등록 데이터베이스",
+        "ja": "登録データベース", "cs": "Registrální databáze", "lv": "Reģistrācijas datubāze",
+    },
+    "product.kind.reimbursement": {
+        "en": "Reimbursement list", "es": "Lista de reembolso", "zh": "医保目录",
+        "zh-Hant": "醫保目錄", "fr": "Liste de remboursement", "ko": "급여 목록",
+        "ja": "保険収載リスト", "cs": "Seznam úhrad", "lv": "Atlīdzināšanas saraksts",
+    },
+    "product.kind.marketed": {
+        "en": "Marketed-product catalogue", "es": "Catálogo de productos comercializados",
+        "zh": "在售产品目录", "zh-Hant": "在售產品目錄", "fr": "Catalogue de produits commercialisés",
+        "ko": "유통 제품 카탈로그", "ja": "市販製品カタログ", "cs": "Katalog uváděných produktů",
+        "lv": "Tirgū esošo produktu katalogs",
+    },
+    "product.kind.dictionary": {
+        "en": "Medicines dictionary", "es": "Diccionario de medicamentos", "zh": "药品字典",
+        "zh-Hant": "藥品字典", "fr": "Dictionnaire des médicaments", "ko": "의약품 사전",
+        "ja": "医薬品辞書", "cs": "Slovník léčiv", "lv": "Zāļu vārdnīca",
+    },
+    "product.kind.other": {
+        "en": "Other", "es": "Otro", "zh": "其他", "zh-Hant": "其他", "fr": "Autre",
+        "ko": "기타", "ja": "その他", "cs": "Jiné", "lv": "Citi",
+    },
+    "product.kind.unconfirmed": {
+        "en": "Source type unconfirmed", "es": "Tipo de fuente sin confirmar", "zh": "来源类型待确认",
+        "zh-Hant": "來源類型待確認", "fr": "Type de source non confirmé", "ko": "출처 유형 미확인",
+        "ja": "出典の種類は未確認", "cs": "Typ zdroje nepotvrzen", "lv": "Avota veids nav apstiprināts",
+    },
+    "product.scope.registration_only": {
+        "en": "Registration/listing does not prove current sale.",
+        "es": "El registro o la inclusión en la lista no demuestran la venta actual.",
+        "zh": "登记/收载不等于当前在售。", "zh-Hant": "登記／收載不等於目前販售。",
+        "fr": "L’enregistrement ou l’inscription ne prouve pas la vente actuelle.",
+        "ko": "등록·수재가 현재 판매를 뜻하지는 않습니다.", "ja": "登録・収載は現在販売中であることを示しません。",
+        "cs": "Registrace nebo zařazení neprokazuje aktuální prodej.",
+        "lv": "Reģistrācija vai iekļaušana sarakstā nepierāda pašreizēju pārdošanu.",
+    },
+    "product.scope.reimbursement_only": {
+        "en": "Price/reimbursement listing is not a registration approval or proof of current sale.",
+        "es": "La lista de precios o reembolso no es una autorización de registro ni prueba de venta actual.",
+        "zh": "医保/价格目录不等于注册批文或当前在售。", "zh-Hant": "醫保／價格目錄不等於註冊核准或目前販售。",
+        "fr": "Une liste de prix ou de remboursement n’est pas une autorisation d’enregistrement ni une preuve de vente actuelle.",
+        "ko": "가격·급여 목록은 등록 승인이 아니며 현재 판매의 증거도 아닙니다.",
+        "ja": "価格・保険収載リストは登録承認ではなく、現在販売中の証明でもありません。",
+        "cs": "Ceník nebo seznam úhrad není registrační schválení ani důkaz aktuálního prodeje.",
+        "lv": "Cenu vai atlīdzināšanas saraksts nav reģistrācijas atļauja un nepierāda pašreizēju pārdošanu.",
+    },
+    "product.scope.price_list_leaving": {
+        "en": "Absence from the price list does not mean approval withdrawal or discontinuation.",
+        "es": "No figurar en la lista de precios no significa retirada de la autorización ni discontinuación.",
+        "zh": "不在药价表内不等于撤销批文或停售。", "zh-Hant": "不在藥價表內不等於撤銷核准或停售。",
+        "fr": "L’absence de la liste des prix ne signifie pas un retrait d’autorisation ni un arrêt de commercialisation.",
+        "ko": "약가표에 없다고 허가 취소나 판매 중단을 뜻하지는 않습니다.",
+        "ja": "薬価表にないことは承認取消しや販売中止を意味しません。",
+        "cs": "Neuvedení v ceníku neznamená odnětí schválení ani ukončení prodeje.",
+        "lv": "Neiekļaušana cenu sarakstā nenozīmē atļaujas atsaukšanu vai tirdzniecības pārtraukšanu.",
     },
 }
 
@@ -17827,16 +18329,17 @@ def build_drug_pages(db: sqlite3.Connection, entries=None, also=None,
                 and not any("\u4e00" <= ch <= "\u9fff" for ch in txt):
             cn_latin.setdefault(kid, txt)
     products: dict[str, list] = {}
-    # T13 / D7：块头要能写「来源 / 数据截止」——先把 source 表读成两张小表（一次查询）
-    src_name = {r[0]: (r[1] or r[0]) for r in db.execute(
-        "SELECT source_id, name FROM source")}
-    src_asof = {r[0]: ((r[1] or "").strip() or (r[2] or "").strip())
-                for r in db.execute("SELECT source_id, data_as_of, data_as_of_note FROM source")}
+    # T13 / D7：块头要能写「来源 / 数据截止」——source 元数据一次读齐；
+    # v1.2.19（NEXT-1B）：同一份 dict 也喂成分页底部证据区（kind / 许可 / missing / derived）。
+    sources = _load_source_meta(db)
+    src_name = {sid: s["name"] for sid, s in sources.items()}
+    src_asof = {sid: ((s.get("as_of") or "").strip() or (s.get("as_of_note") or "").strip())
+                for sid, s in sources.items()}
     for row in db.execute(
         """SELECT v.substance_id, COALESCE(p.country, p.region) AS mk, p.form_base, p.dosage_form, p.release,
                   p.status, pc.strength_value, pc.strength_unit,
                   pc.per_volume_value, pc.per_volume_unit, p.product_id, s.inn_zh, pc.ord,
-                  p.mah, p.source_id
+                  p.mah, p.source_id, p.retrieved_at
            FROM product p
            JOIN product_component pc ON pc.product_id = p.product_id
            JOIN variant v ON v.variant_id = pc.variant_id
@@ -17938,6 +18441,8 @@ def build_drug_pages(db: sqlite3.Connection, entries=None, also=None,
         # T13 / D7：每国「来源库 + 是否含状态未知记录」，用于块头一句实话
         mk_sources: dict[str, set[str]] = {}
         mk_unknown: set[str] = set()
+        # NEXT-1B：本成分在每个来源下已收录产品的最新抓取日（证据区「产品级 retrieved_at」）
+        src_retrieved: dict[str, str] = {}
         # T10：每个分组键对应的「完整成分 + 各自含量」与 per_volume 类别（渲染用，一次算完）
         spec_comps: dict[tuple, list[tuple[str, str]]] = {}
         spec_kind: dict[tuple, str] = {}
@@ -17951,7 +18456,7 @@ def build_drug_pages(db: sqlite3.Connection, entries=None, also=None,
         _pids_seen: dict[str, set[str]] = {}
         status_cell: dict[tuple, set[str]] = {}
         for (country, fb, df, rel, status, sv, su, pv, pu, pid, zh_sub, ord_, mah,
-             src_id) in rows:
+             src_id, retr) in rows:
             # v0.9.0 task-9 / v0.9.1 task-28：HK 无 status、AU 导出无状态列，
             # 这些 unknown 记录不整批跳过；其他市场仍按原规则隐藏。
             if status != "active" and not (
@@ -17985,6 +18490,9 @@ def build_drug_pages(db: sqlite3.Connection, entries=None, also=None,
             # T13 / D7：按国家收「来源库 / 是否含状态未知记录」，块头用
             if src_id:
                 mk_sources.setdefault(country, set()).add(src_id)
+                _rd = (retr or "")[:10]
+                if _rd and _rd > src_retrieved.get(src_id, ""):
+                    src_retrieved[src_id] = _rd
             if status in ("unknown", "", None):
                 mk_unknown.add(country)
             # task-16：记录数按产品去重（同一产品多成分行只算一次）+ 每格状态集合
@@ -18468,6 +18976,9 @@ def build_drug_pages(db: sqlite3.Connection, entries=None, also=None,
         # 有中文名时这一行就是它，页面上不再出现「无中文名」这类徽标（drug 页本来也没有）。
         zh_line = (f'<p class="drug-zh" data-inn-zh hidden style="display:none">{esc(_inn_zh)}</p>\n'
                    if _inn_zh else "")
+        # NEXT-1B（v1.2.19）：成分页证据区放在市场清单之后（可见、移动端不隐藏，且不动首屏条目）。
+        _used_srcs = sorted({_s for _ss in mk_sources.values() for _s in _ss})
+        drug_evidence = _drug_evidence_html(sources, _used_srcs, src_retrieved)
         body = f"""{head}{zh_line}<p class="sub drug-name-src"><span data-sub-src="{esc(sid)}"></span></p>
 {identity}
 <div class="drug-sticky" role="group">
@@ -18476,6 +18987,7 @@ def build_drug_pages(db: sqlite3.Connection, entries=None, also=None,
   <a class="ds-filter" href="#forms" data-i18n="drug.forms_short">Forms</a>{lf_html}
 </div>
 <div id="list" class="listview">{list_html}</div>{_prod_block}{nobasis_note}{compare_link}{table_block}
+{drug_evidence}
 {syn_line}{nick_block}
 {conf_line}
 <div class="notice" data-i18n="drug.notice">The same ingredient can carry completely different
@@ -19214,14 +19726,287 @@ def select_static_product_ids(db: sqlite3.Connection) -> list[str]:
     return out
 
 
+SOURCE_EVIDENCE_FILE = ROOT / "data" / "source_evidence.json"
+EVIDENCE_KINDS = ("registry", "reimbursement", "marketed", "dictionary", "other", "unconfirmed")
+EVIDENCE_SCOPE_KEYS = ("registration_only", "reimbursement_only", "price_list_leaving")
+EVIDENCE_ID_LABEL_KEYS = {"approval": "product.approval", "item_code": "product.item_code",
+                          "jp_item_code": "product.jp_item_code", "source_code": "product.source_code"}
+EVIDENCE_FIELD_LABEL_KEYS = {"strength": "col.dose", "form": "name.form", "release": "name.release",
+                             "pack": "product.pack", "mah": "col.mah", "approval": "product.approval",
+                             "status": "product.evidence.field.status"}
+EVIDENCE_RULE_KEYS = {"name_parse": "product.evidence.rule.name_parse",
+                      "name/kubun": "product.evidence.rule.name_kubun",
+                      "corroboration_backfill": "product.evidence.rule.corroboration_backfill"}
+# 源级派生规则 → 公开说明句（11 语）；不是逐条字段 provenance。
+EVIDENCE_RULE_NOTE_KEYS = {"name_parse": "product.evidence.note.tw_strength",
+                           "name/kubun": "product.evidence.note.jp_form",
+                           "corroboration_backfill": "product.evidence.note.mx_strength"}
+# 只有这些源有额外的策展公开说明（对应 source_evidence.json 的 public_note，按 11 语本地化）。
+EVIDENCE_NOTE_BY_SOURCE = {"bdpm_fr": "product.evidence.note.fr_strength",
+                           "dmp_fest": "product.evidence.note.dmp_active",
+                           "tga_cmi": "product.evidence.note.tga_cmi",
+                           "manual_seed": "product.evidence.note.manual_seed"}
+EVIDENCE_CONF_KEYS = {"medium": "product.evidence.confidence_medium"}
+# 长尾 JS 的英文兜底（boot.js 在 load 后才注入 i18n 包；注入后 __i18nApply / apply 会换成当前语言）。
+EVIDENCE_JS_KEYS = tuple(dict.fromkeys(list(EVIDENCE_ID_LABEL_KEYS.values())
+    + list(EVIDENCE_RULE_KEYS.values()) + list(EVIDENCE_RULE_NOTE_KEYS.values())
+    + list(EVIDENCE_NOTE_BY_SOURCE.values()) + list(EVIDENCE_CONF_KEYS.values())
+    + ["why.short", "product.source", "product.licence", "product.asof", "product.kr_status_note",
+       "product.evidence.title", "product.evidence.source_type", "product.evidence.scope",
+       "product.evidence.retrieved_at", "product.evidence.retrieved_latest",
+       "product.evidence.derived", "product.evidence.derived_note", "product.evidence.confidence",
+       "product.evidence.official", "product.evidence.not_provided", "product.evidence.not_parsed",
+       "product.evidence.unknown", "product.evidence.live_no_date", "product.evidence.annual_no_date",
+       "product.evidence.undated", "product.evidence.mx_strength_missing",
+       "product.evidence.identifier_not_approval", "product.evidence.field.status",
+       "col.dose", "name.form", "name.release", "product.pack", "col.mah", "product.approval",
+       "product.item_code"]
+    + ["product.kind." + k for k in EVIDENCE_KINDS]
+    + ["product.scope." + k for k in EVIDENCE_SCOPE_KEYS] + ["product.evidence.scope.default"]))
+
+
 def _load_source_meta(db: sqlite3.Connection) -> dict[str, dict]:
-    """source 表 → 产品页署名/许可（只读；与 About 许可块同一批事实）。"""
+    """source 表 + data/source_evidence.json（schema 1）→ 证据元数据（只读）。
+
+    - 旧 5 键（name / url / license / license_url / as_of）原样保留；
+    - 追加 as_of_note / kind / identifier_label / scope_key / missing / derived / curated；
+    - missing 只认策展的 source_absent / not_parsed，其余默认 unknown；
+      derived 只是「源级规则」，绝不冒充逐条字段 provenance。
+    """
+    ev = _load_json_file(SOURCE_EVIDENCE_FILE)
+    ev_sources = ev.get("sources") if isinstance(ev.get("sources"), dict) else {}
     out: dict[str, dict] = {}
-    for r in db.execute("SELECT source_id, name, url, license, license_url, data_as_of "
-                        "FROM source"):
-        out[r[0]] = {"name": r[1] or r[0], "url": r[2] or "", "license": r[3] or "",
-                     "license_url": r[4] or "", "as_of": (r[5] or "")[:10]}
+    for r in db.execute("SELECT source_id, name, url, license, license_url, data_as_of, "
+                        "data_as_of_note FROM source"):
+        sid = r[0]
+        e = ev_sources.get(sid) if isinstance(ev_sources.get(sid), dict) else {}
+        kind = str(e.get("kind") or "unconfirmed")
+        if kind not in EVIDENCE_KINDS:
+            kind = "unconfirmed"
+        id_label = str(e.get("identifier_label") or "approval")
+        if id_label not in EVIDENCE_ID_LABEL_KEYS:
+            id_label = "approval"
+        scope_key = str(e.get("scope_key") or "")
+        if scope_key not in EVIDENCE_SCOPE_KEYS:
+            scope_key = ""
+        raw_missing = e.get("missing") if isinstance(e.get("missing"), dict) else {}
+        missing = {str(k): str(v) for k, v in raw_missing.items()
+                   if isinstance(v, str) and v in ("source_absent", "not_parsed")}
+        raw_derived = e.get("derived") if isinstance(e.get("derived"), dict) else {}
+        derived: dict[str, dict] = {}
+        for f, v in raw_derived.items():
+            if isinstance(v, dict) and v.get("rule_key"):
+                derived[str(f)] = {"rule_key": str(v.get("rule_key") or ""),
+                                   "confidence": str(v.get("confidence") or "")}
+        out[sid] = {"id": sid, "name": r[1] or sid, "url": r[2] or "", "license": r[3] or "",
+                    "license_url": r[4] or "", "as_of": (r[5] or "")[:10],
+                    "as_of_note": (r[6] or "").strip(), "kind": kind,
+                    "identifier_label": id_label, "scope_key": scope_key,
+                    "missing": missing, "derived": derived, "curated": bool(e)}
+    print(f"  source evidence: {sum(1 for s in out.values() if s['curated'])}/{len(out)} "
+          f"source rows curated (schema {ev.get('schema', '?')})", flush=True)
     return out
+
+
+def _evidence_missing_key(src: dict, field: str) -> str:
+    """源×字段空值 → 11 语短句 key（绝不把未知说成官方未提供）。
+
+    - source_absent → 官方数据没有提供此字段（仅策展合同明文时）；
+    - not_parsed   → 本站尚未解析（来源可能提供）；
+    - MX 强度：主清单 source_absent + corroboration_backfill → 带「主清单不载浓度、回填未命中」限定；
+    - 其余 → 当前收录未记载（不等于官方未提供）。
+    """
+    code = (src.get("missing") or {}).get(field) or ""
+    rule = ((src.get("derived") or {}).get(field) or {}).get("rule_key") or ""
+    if field == "strength" and code == "source_absent" and rule == "corroboration_backfill":
+        return "product.evidence.mx_strength_missing"
+    if code == "source_absent":
+        return "product.evidence.not_provided"
+    if code == "not_parsed":
+        return "product.evidence.not_parsed"
+    return "product.evidence.unknown"
+
+
+def _ev_span(key: str) -> str:
+    """产品页专属 key 的 i18n 短句（en 兜底 + data-i18n 供客户端切换）；属性必须走 _pa()。"""
+    return f'<span {_pa(key)}>{esc(I18N["en"].get(key, key))}</span>'
+
+
+def _ev_derived_badge(src: dict, field: str) -> str:
+    """dt 旁的「本站解析/派生」小徽标（源级规则，按源×字段声明，不声称逐条）。"""
+    if field not in (src.get("derived") or {}):
+        return ""
+    return (f' <span class="ev-tag" {_pa("product.evidence.derived")}>'
+            f'{esc(I18N["en"].get("product.evidence.derived", "Derived by this site"))}</span>')
+
+
+def _evidence_as_of_html(src: dict) -> str:
+    asof = src.get("as_of") or ""
+    if asof:
+        return f'<time datetime="{esc(asof)}">{esc(asof)}</time>'
+    note = (src.get("as_of_note") or "").strip().lower()
+    if note == "live" or note.startswith("live "):
+        return _ev_span("product.evidence.live_no_date")
+    if note == "annual" or note.startswith("annual "):
+        return _ev_span("product.evidence.annual_no_date")
+    return _ev_span("product.evidence.undated")
+
+
+def _evidence_scope_html(src: dict) -> str:
+    scope = src.get("scope_key") or ""
+    if scope in EVIDENCE_SCOPE_KEYS:
+        return _ev_span("product.scope." + scope)
+    return _ev_span("product.evidence.scope.default")
+
+
+def _evidence_licence_html(src: dict) -> str:
+    lic = src.get("license") or ""
+    lic_url = src.get("license_url") or ""
+    if lic and lic_url:
+        return (f'<a href="{esc(lic_url)}" target="_blank" rel="noopener">'
+                f'{esc(lic)}</a>')
+    if lic:
+        return esc(lic)
+    return _ev_span("product.evidence.unknown")
+
+
+def _evidence_note_keys(src: dict, *, include_kr_note: bool = False) -> list[str]:
+    """公开说明句 key（策展 public_note / 派生规则说明 / 编号不是批准号 / KR 状态口径）。"""
+    out: list[str] = []
+
+    def add(k: str) -> None:
+        if k and k not in out:
+            out.append(k)
+
+    add(EVIDENCE_NOTE_BY_SOURCE.get(src.get("id") or "", ""))
+    for _f, rule in sorted((src.get("derived") or {}).items()):
+        add(EVIDENCE_RULE_NOTE_KEYS.get(((rule or {}).get("rule_key") or ""), ""))
+    if (src.get("identifier_label") or "approval") != "approval":
+        add("product.evidence.identifier_not_approval")
+    if include_kr_note and (src.get("id") or "") == "hira_kr_medprice":
+        add("product.kr_status_note")
+    return out
+
+
+def _evidence_derived_html(src: dict) -> str:
+    """源级派生规则清单（字段 → 规则 → 置信度）+ 「仅来源级规则，不是逐条溯源」。"""
+    derived = src.get("derived") or {}
+    items: list[str] = []
+    for field in sorted(derived):
+        rule = derived.get(field) or {}
+        rk = str(rule.get("rule_key") or "")
+        if not rk:
+            continue
+        fkey = EVIDENCE_FIELD_LABEL_KEYS.get(field) or "product.evidence.field.status"
+        if field == "approval":
+            fkey = EVIDENCE_ID_LABEL_KEYS.get(src.get("identifier_label") or "approval",
+                                               "product.approval")
+        rk_key = EVIDENCE_RULE_KEYS.get(rk)
+        rule_html = _ev_span(rk_key) if rk_key else f'<code>{esc(rk)}</code>'
+        conf = str(rule.get("confidence") or "")
+        conf_html = ""
+        if conf:
+            ck = EVIDENCE_CONF_KEYS.get(conf)
+            if ck:
+                conf_html = " · " + _ev_span(ck)
+            else:
+                conf_html = " · " + esc(str(I18N["en"].get("product.evidence.confidence",
+                                                           "Confidence: {level}")).replace("{level}", conf))
+        items.append(f'<li>{_ev_span(fkey)} — {_ev_span("product.evidence.derived")}: '
+                     f'{rule_html}{conf_html}</li>')
+    if not items:
+        return ""
+    return ('<div class="evrules"><p class="evrh">' + _ev_span("product.evidence.derived")
+            + '</p><ul>' + "".join(items) + '</ul><p class="evnote sub">'
+            + _ev_span("product.evidence.derived_note") + '</p></div>')
+
+
+def _evidence_notes_html(src: dict, *, include_kr_note: bool = False) -> str:
+    return "".join(f'<p class="evnote sub">{_ev_span(k)}</p>'
+                   for k in _evidence_note_keys(src, include_kr_note=include_kr_note))
+
+
+def _evidence_source_html(src: dict) -> str:
+    """来源机构 + 数据集（链接=产品级 source_url 优先，由调用方传入的 url 决定）。"""
+    name = src.get("name") or src.get("id") or ""
+    url = src.get("url") or ""
+    if url:
+        return (f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(name)}</a>'
+                if name else f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(url)}</a>')
+    return esc(name) or _ev_span("product.evidence.unknown")
+
+
+def _evidence_section_html(src: dict, retrieved: str, *, source_url: str = "",
+                           include_kr_note: bool = False) -> str:
+    """产品页证据卡（static 与长尾同构）：Source / Source type / Data as of / Retrieved on /
+    Licence / Scope 六行 + 派生规则 + 策展说明。空值走明确缺失/未知，不留空。"""
+    T = I18N["en"]
+    show_src = dict(src or {})
+    if source_url:
+        show_src["url"] = source_url
+    kind = show_src.get("kind") or "unconfirmed"
+    if kind not in EVIDENCE_KINDS:
+        kind = "unconfirmed"
+    ret = (retrieved or "")[:10]
+    ret_html = (f'<time datetime="{esc(ret)}">{esc(ret)}</time>' if ret
+                else _ev_span("product.evidence.unknown"))
+    return (
+        '<section class="evidence" id="evidence" aria-labelledby="evidence-h">'
+        f'<h2 id="evidence-h" {_pa("product.evidence.title")}>{esc(T["product.evidence.title"])}</h2>'
+        '<dl class="evdl">'
+        f'<dt {_pa("product.source")}>{esc(T["product.source"])}</dt>'
+        f'<dd>{_evidence_source_html(show_src)}</dd>'
+        f'<dt {_pa("product.evidence.source_type")}>{esc(T["product.evidence.source_type"])}</dt>'
+        f'<dd>{_ev_span("product.kind." + kind)}</dd>'
+        f'<dt {_pa("product.asof")}>{esc(T["product.asof"])}</dt>'
+        f'<dd>{_evidence_as_of_html(show_src)}</dd>'
+        f'<dt {_pa("product.evidence.retrieved_at")}>{esc(T["product.evidence.retrieved_at"])}</dt>'
+        f'<dd>{ret_html}</dd>'
+        f'<dt {_pa("product.licence")}>{esc(T["product.licence"])}</dt>'
+        f'<dd>{_evidence_licence_html(show_src)}</dd>'
+        f'<dt {_pa("product.evidence.scope")}>{esc(T["product.evidence.scope"])}</dt>'
+        f'<dd>{_evidence_scope_html(show_src)}</dd>'
+        '</dl>'
+        + _evidence_derived_html(show_src)
+        + _evidence_notes_html(show_src, include_kr_note=include_kr_note)
+        + '</section>'
+    )
+
+
+def _drug_evidence_html(sources: dict, used: list[str], retrieved: dict[str, str]) -> str:
+    """成分页证据区（放在市场块之后，不动首屏条目）：每来源一卡，产品级 retrieved_at 取该成分
+    在该来源全部已收录产品中的最新值；许可 / 类型 / 日期 / 范围与产品页同一份元数据。"""
+    if not used:
+        return ""
+    T = I18N["en"]
+    out = ['<section class="evidence" id="evidence" aria-labelledby="evidence-h">'
+           f'<h2 id="evidence-h" {_pa("product.evidence.title")}>{esc(T["product.evidence.title"])}</h2>']
+    for sid in used:
+        src = sources.get(sid) or {"id": sid, "name": sid}
+        kind = src.get("kind") or "unconfirmed"
+        if kind not in EVIDENCE_KINDS:
+            kind = "unconfirmed"
+        ret = (retrieved.get(sid) or "")[:10]
+        ret_html = (f'<time datetime="{esc(ret)}">{esc(ret)}</time>' if ret
+                    else _ev_span("product.evidence.unknown"))
+        out.append(
+            '<article class="evsrc">'
+            f'<h3>{_evidence_source_html(src)}</h3>'
+            f'<p class="evline"><span class="ev-k" {_pa("product.evidence.source_type")}>'
+            f'{esc(T["product.evidence.source_type"])}</span>: {_ev_span("product.kind." + kind)}</p>'
+            f'<p class="evline"><span class="ev-k" {_pa("product.asof")}>{esc(T["product.asof"])}</span>: '
+            f'{_evidence_as_of_html(src)}</p>'
+            f'<p class="evline"><span class="ev-k" {_pa("product.evidence.retrieved_latest")}>'
+            f'{esc(T["product.evidence.retrieved_latest"])}</span>: {ret_html}</p>'
+            f'<p class="evline"><span class="ev-k" {_pa("product.licence")}>{esc(T["product.licence"])}</span>: '
+            f'{_evidence_licence_html(src)}</p>'
+            f'<p class="evline"><span class="ev-k" {_pa("product.evidence.scope")}>'
+            f'{esc(T["product.evidence.scope"])}</span>: {_evidence_scope_html(src)}</p>'
+            + _evidence_derived_html(src)
+            + _evidence_notes_html(src, include_kr_note=True)
+            + '</article>')
+    out.append('</section>')
+    return "".join(out)
 
 
 def _load_product_details(db: sqlite3.Connection, pids: list[str]) -> dict[str, dict]:
@@ -19231,12 +20016,14 @@ def _load_product_details(db: sqlite3.Connection, pids: list[str]) -> dict[str, 
         q = ",".join("?" * len(batch))
         for r in db.execute(
                 f"""SELECT product_id, COALESCE(country, region) AS c, dosage_form, form_base,
-                           release, pack, mah, approval_id, status, source_id, source_url
+                           release, pack, mah, approval_id, status, source_id, source_url,
+                           retrieved_at
                       FROM product WHERE product_id IN ({q})""", batch):
             out[r[0]] = {"pid": r[0], "c": r[1] or "", "form": r[2] or "", "fb": r[3] or "",
                          "rel": r[4] or "none", "pack": r[5] or "", "mah": r[6] or "",
                          "approval": r[7] or "", "status": r[8] or "unknown",
                          "src": r[9] or "", "src_url": r[10] or "",
+                         "retrieved_at": r[11] or "",
                          "key_id": "", "name": "", "inn": "", "sid": "", "strength": ""}
         for r in db.execute(
                 f"""SELECT pc.product_id, v.substance_id, s.inn_en, pc.strength_value,
@@ -19350,13 +20137,14 @@ def _product_neighbour_list(rows: list[tuple[str, str, str]], empty_key: str) ->
 
 
 def _product_page_body(d: dict, neighbours: dict, sources: dict) -> str:
-    """产品页正文：只放身份字段 + 来源署名 + 身份对应列表（红线：不给建议/不换算）。"""
+    """产品页正文：身份字段（空值走 missing/derived/unknown 口径）+ 数据证据区 + 身份对应列表。
+
+    NEXT-1B（v1.2.19）：证据区紧跟身份 dl（product.notice 之前），不折叠；Data as of / Source /
+    Licence 从身份 dl 移入证据区；来源级派生只加 dt 小徽标，不编造逐条字段 provenance。
+    红线不变：不给建议 / 不换算 / 不判断可互换。
+    """
     T = I18N["en"]
-    src = sources.get(d["src"], {})
-    src_name = src.get("name") or d["src"]
-    lic = src.get("license") or ""
-    lic_url = src.get("license_url") or ""
-    asof = src.get("as_of") or ""
+    src = sources.get(d["src"]) or {"id": d["src"], "name": d["src"]}
     # 无商品名的产品（GB/CN 等来源不少）：h1 用 INN 兜底并明确标「无商品名」，不造名字。
     h1_text = d["name"] or d["inn"] or d["pid"]
     name_missing = "" if d["name"] else (
@@ -19368,42 +20156,56 @@ def _product_page_body(d: dict, neighbours: dict, sources: dict) -> str:
     rel_html = ""
     if d["rel"] and d["rel"] not in RELEASE_UNKNOWN:
         rel_html = _label_html("release", d["rel"], d["rel"])
-    mah_html = "—"
+    mah_html = ""
     if d["mah"]:
         info = MAKERS.get(norm_maker(d["mah"]))
         mah_html = (f'<a class="maker-link" href="../maker/{esc(info["slug"])}.html">'
                     f'{esc(d["mah"])}</a>' if info and info["has"] else esc(d["mah"]))
-    lic_html = esc(lic)
-    if lic_url:
-        lic_html = f'<a href="{esc(lic_url)}" target="_blank" rel="noopener">{esc(lic)}</a>'
-    src_html = esc(src_name)
-    if d["src_url"] or src.get("url"):
-        src_html = (f'<a href="{esc(d["src_url"] or src.get("url"))}" target="_blank" '
-                    f'rel="noopener">{esc(src_name)}</a>')
-    approval = esc(d["approval"]) if d["approval"] else (
-        f'<span class="st-text" {_pa("product.no_approval")}>'
-        f'{esc(_product_i18n_label("product.no_approval"))}</span>')
+    # 身份字段空值：只有策展合同明文的源×字段才写「官方未提供」/「本站尚未解析」，其余写「当前收录未记载」。
+    inn_html = (f'<a href="../drug/{esc(d["sid"])}.html">{esc(d["inn"])}</a>'
+                if d["inn"] else _ev_span("product.evidence.unknown"))
+    strength_html = ((_label_unit_html(d["strength"]) + _ev_derived_badge(src, "strength"))
+                     if d["strength"] else _ev_span(_evidence_missing_key(src, "strength")))
+    form_html = ((form + _ev_derived_badge(src, "form"))
+                 if form else _ev_span(_evidence_missing_key(src, "form")))
+    release_html = (rel_html + _ev_derived_badge(src, "release")
+                    if rel_html else _ev_span(_evidence_missing_key(src, "release")))
+    pack_html = (esc(d["pack"]) + _ev_derived_badge(src, "pack")
+                 if d["pack"] else _ev_span(_evidence_missing_key(src, "pack")))
+    mah_dd = (mah_html + _ev_derived_badge(src, "mah")
+              if mah_html else _ev_span(_evidence_missing_key(src, "mah")))
+    # 编号标签按来源合同的 identifier_label：JP 医保收载品目代码 / KR item_code /
+    # 非批准号的源编号（source_code，如 NDC / dm+d / PBS）；兜底沿用 KR 的旧标签。
+    id_label = src.get("identifier_label") or ("item_code" if d["c"] == "KR" else "approval")
+    approval_key = EVIDENCE_ID_LABEL_KEYS.get(id_label, "product.approval")
+    if d["approval"]:
+        approval = esc(d["approval"]) + _ev_derived_badge(src, "approval")
+    else:
+        approval = _ev_span(_evidence_missing_key(src, "approval")
+                            if id_label == "approval" else "product.evidence.unknown")
+    status = d["status"] or "unknown"
+    status_html = (_ev_span(_evidence_missing_key(src, "status")) if status == "unknown"
+                   else _status_span_html(status, T))
     identity = (f'<p class="drug-identity">{_product_market_html(d["c"])} · '
-                f'{_status_span_html(d["status"], T)}</p>')
-    # v1.2.0（KR）：HIRA 没有 허가번호；DB 里的 approval_id 是 품목기준코드（品目码）→ 标签按市场改写。
-    approval_key = "product.item_code" if d["c"] == "KR" else "product.approval"
+                f'{status_html}</p>')
     kr_note = ""
     if d["c"] == "KR":
         kr_note = (f'<p class="sub kr-status-note" {_pa("product.kr_status_note")}>'
                    f'{esc(_product_i18n_label("product.kr_status_note"))}</p>')
+    evidence_html = _evidence_section_html(src, d.get("retrieved_at") or "",
+                                           source_url=d.get("src_url") or "")
     return f"""{head}{name_missing}{identity}{kr_note}
 <div class="pcard">
 <dl class="pdl">
-<dt {_pa("product.inn")}>{esc(_product_i18n_label("product.inn"))}</dt><dd><a href="../drug/{esc(d["sid"])}.html">{esc(d["inn"] or "—")}</a></dd>
-<dt data-i18n="col.dose">Strength</dt><dd>{_label_unit_html(d["strength"]) if d["strength"] else "—"}</dd>
-<dt data-i18n="name.form">Dosage form</dt><dd>{form or "—"}</dd>
-<dt data-i18n="name.release">Release</dt><dd>{rel_html or "—"}</dd>
-<dt {_pa("product.pack")}>{esc(_product_i18n_label("product.pack"))}</dt><dd>{esc(d["pack"]) or "—"}</dd>
-<dt data-i18n="col.mah">MAH</dt><dd>{mah_html}</dd>
-<dt {_pa(approval_key)}>{esc(_product_i18n_label(approval_key))}</dt><dd>{approval}</dd>
-<dt {_pa("product.asof")}>{esc(_product_i18n_label("product.asof"))}</dt><dd>{esc(asof) or "—"}</dd>
-<dt {_pa("product.source")}>{esc(_product_i18n_label("product.source"))}</dt><dd>{src_html} · <span {_pa("product.licence")}>{esc(_product_i18n_label("product.licence"))}</span>: {lic_html or "—"}</dd>
+<dt {_pa("product.inn")}>{esc(_product_i18n_label("product.inn"))}</dt><dd>{inn_html}</dd>
+<dt><span data-i18n="col.dose">Strength</span>{_ev_derived_badge(src, "strength")}</dt><dd>{strength_html}</dd>
+<dt><span data-i18n="name.form">Dosage form</span>{_ev_derived_badge(src, "form")}</dt><dd>{form_html}</dd>
+<dt><span data-i18n="name.release">Release</span>{_ev_derived_badge(src, "release")}</dt><dd>{release_html}</dd>
+<dt>{_ev_span("product.pack")}{_ev_derived_badge(src, "pack")}</dt><dd>{pack_html}</dd>
+<dt><span data-i18n="col.mah">MAH</span>{_ev_derived_badge(src, "mah")}</dt><dd>{mah_dd}</dd>
+<dt><span {_pa(approval_key)}>{esc(_product_i18n_label(approval_key))}</span>{_ev_derived_badge(src, "approval")}</dt><dd>{approval}</dd>
 </dl>
+{evidence_html}
 <p class="notice" {_pa("product.notice")}>{esc(T["product.notice"])}</p>
 <h2 {_pa("product.same_name")}>{esc(T["product.same_name"])}</h2>
 {_product_neighbour_list(neighbours.get("same_name") or [], "product.no_neighbours")}
@@ -19435,7 +20237,7 @@ def build_product_pages(db: sqlite3.Connection, entries, static_ids: list[str]) 
         title = (f'{d["name"] or d["inn"] or pid} — {d["inn"] or "product"} · {d["c"]}'
                  if (d["name"] or d["inn"]) else f'{pid} · {d["c"]}')
         html = _assert_no_internal_tokens(
-            page(title, _product_page_body(d, neighbours.get(pid) or {}, sources),
+            page(title, _product_page_body(d, neighbours.get(pid) or {}, sources), "../",
                  canonical_rel=f'product/{pid}.html', slim=True),
             f"product/{pid}")
         (OUT / "product" / f"{pid}.html").write_text(html, encoding="utf-8")
@@ -19452,23 +20254,40 @@ def _product_longtail_page() -> str:
     - 只渲染身份字段与「不可互换」警示，不给建议、不做换算。
     """
     T = I18N["en"]
+    _ev_en = {k: T.get(k, "") for k in EVIDENCE_JS_KEYS if k in T}
+    for _k, _v in T.items():
+        if _k.startswith(("form.", "release.", "drug.status.")):
+            _ev_en[_k] = _v
+    _lt_js = _PRODUCT_LONGTAIL_JS.replace(
+        "__EVIDENCE_EN__", json.dumps(_ev_en, ensure_ascii=False))
     body = f"""<div class="pcard" id="pcard">
 <p class="sub" id="pv-loading" {_pa("product.loading")}>{esc(T["product.loading"])}</p>
 <div id="pv-body" hidden>
 <h1 id="pv-name"></h1>
 <p class="drug-identity"><span id="pv-market"></span> · <span id="pv-status"></span></p>
+<p class="sub" id="pv-kr-note" hidden {_pa("product.kr_status_note")}>{esc(T["product.kr_status_note"])}</p>
 <dl class="pdl">
 <dt {_pa("product.inn")}>{esc(T["product.inn"])}</dt><dd id="pv-inn"></dd>
-<dt data-i18n="col.dose">{esc(T["col.dose"])}</dt><dd id="pv-strength"></dd>
-<dt data-i18n="name.form">{esc(T["name.form"])}</dt><dd id="pv-form"></dd>
-<dt data-i18n="name.release">{esc(T["name.release"])}</dt><dd id="pv-release" hidden></dd>
-<dt {_pa("product.pack")}>{esc(T["product.pack"])}</dt><dd id="pv-pack"></dd>
-<dt data-i18n="col.mah">{esc(T["col.mah"])}</dt><dd id="pv-mah"></dd>
-<dt id="pv-approval-k" {_pa("product.approval")}>{esc(T["product.approval"])}</dt><dd id="pv-approval"></dd>
-<dt {_pa("product.asof")}>{esc(T["product.asof"])}</dt><dd id="pv-asof"></dd>
-<dt {_pa("product.source")}>{esc(T["product.source"])}</dt><dd id="pv-source"></dd>
+<dt><span data-i18n="col.dose">{esc(T["col.dose"])}</span> <span class="ev-tag" id="pv-dv-strength" hidden {_pa("product.evidence.derived")}>{esc(T["product.evidence.derived"])}</span></dt><dd id="pv-strength"></dd>
+<dt><span data-i18n="name.form">{esc(T["name.form"])}</span> <span class="ev-tag" id="pv-dv-form" hidden {_pa("product.evidence.derived")}>{esc(T["product.evidence.derived"])}</span></dt><dd id="pv-form"></dd>
+<dt><span data-i18n="name.release">{esc(T["name.release"])}</span> <span class="ev-tag" id="pv-dv-release" hidden {_pa("product.evidence.derived")}>{esc(T["product.evidence.derived"])}</span></dt><dd id="pv-release"></dd>
+<dt><span {_pa("product.pack")}>{esc(T["product.pack"])}</span> <span class="ev-tag" id="pv-dv-pack" hidden {_pa("product.evidence.derived")}>{esc(T["product.evidence.derived"])}</span></dt><dd id="pv-pack"></dd>
+<dt><span data-i18n="col.mah">{esc(T["col.mah"])}</span> <span class="ev-tag" id="pv-dv-mah" hidden {_pa("product.evidence.derived")}>{esc(T["product.evidence.derived"])}</span></dt><dd id="pv-mah"></dd>
+<dt><span id="pv-approval-k" {_pa("product.approval")}>{esc(T["product.approval"])}</span> <span class="ev-tag" id="pv-dv-approval" hidden {_pa("product.evidence.derived")}>{esc(T["product.evidence.derived"])}</span></dt><dd id="pv-approval"></dd>
 </dl>
-<p class="sub" id="pv-kr-note" hidden {_pa("product.kr_status_note")}>{esc(T["product.kr_status_note"])}</p>
+<section class="evidence" id="evidence" aria-labelledby="evidence-h">
+<h2 id="evidence-h" {_pa("product.evidence.title")}>{esc(T["product.evidence.title"])}</h2>
+<dl class="evdl">
+<dt {_pa("product.source")}>{esc(T["product.source"])}</dt><dd id="pv-ev-source"></dd>
+<dt {_pa("product.evidence.source_type")}>{esc(T["product.evidence.source_type"])}</dt><dd id="pv-ev-kind"></dd>
+<dt {_pa("product.asof")}>{esc(T["product.asof"])}</dt><dd id="pv-ev-asof"></dd>
+<dt {_pa("product.evidence.retrieved_at")}>{esc(T["product.evidence.retrieved_at"])}</dt><dd id="pv-ev-retrieved"></dd>
+<dt {_pa("product.licence")}>{esc(T["product.licence"])}</dt><dd id="pv-ev-licence"></dd>
+<dt {_pa("product.evidence.scope")}>{esc(T["product.evidence.scope"])}</dt><dd id="pv-ev-scope"></dd>
+</dl>
+<div id="pv-ev-rules"></div>
+<div id="pv-ev-notes"></div>
+</section>
 <p class="notice" {_pa("product.notice")}>{esc(T["product.notice"])}</p>
 <p class="sub"><a id="pv-name-link"><span {_pa("product.back_name")}>{esc(T["product.back_name"])}</span></a> · <a id="pv-drug-link"><span {_pa("product.back_drug")}>{esc(T["product.back_drug"])}</span></a></p>
 </div>
@@ -19480,7 +20299,7 @@ def _product_longtail_page() -> str:
 </div>
 <noscript><p class="notice"><span {_pa("product.need_js")}>{esc(T["product.need_js"])}</span>
 <a href="index.html" data-i18n="nav.back_search">← Back to search</a></p></noscript>
-<script>{_PRODUCT_LONGTAIL_JS}</script>"""
+<script>{_lt_js}</script>"""
     html = page("Product record", body, "", noindex=True, slim=True)
     # 长尾页是「一个文件对应所有 pid」→ 不进 sitemap；canonical 由 JS 按 pid 指回名字页。
     NOINDEX_RELS.add("product.html")
@@ -19496,53 +20315,167 @@ _PRODUCT_LONGTAIL_JS = r"""
     return h%B;
   }
   function pad(n){return ("00"+n).slice(-3);}
-  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
-  function txt(id,s){var el=document.getElementById(id);if(el)el.textContent=(s==null||s==="")?"—":s;}
-  function ok(id,s){var el=document.getElementById(id);if(el){el.textContent=s||"";el.hidden=!s;}}
+  // NEXT-1B（v1.2.19）：长尾产品页证据卡 + 身份字段空值 → missing / unknown（与静态页同一份元数据）。
+  // 样式/文案不写死：所有文字走 T()（语言包未到时用 EN 兜底，写完 data-i18n 后调 __i18nApply）。
+  var EN=__EVIDENCE_EN__;
+  function el(id){return document.getElementById(id);}
+  function T(k,fb){
+    var v=(typeof window.T==="function")?window.T(k):"";
+    if(v===k)v="";
+    return v||EN[k]||fb||"";
+  }
+  function setI18n(e,k){if(!e)return;e.setAttribute("data-i18n",k);e.textContent=T(k);}
+  function hasKey(k){return Object.prototype.hasOwnProperty.call(EN,k);}
+  function missKey(src,field){
+    var code=((src&&src.missing)||{})[field]||"";
+    var rule=((((src&&src.derived)||{})[field]||{}).rule_key)||"";
+    if(field==="strength"&&code==="source_absent"&&rule==="corroboration_backfill")
+      return "product.evidence.mx_strength_missing";
+    if(code==="source_absent")return "product.evidence.not_provided";
+    if(code==="not_parsed")return "product.evidence.not_parsed";
+    return "product.evidence.unknown";
+  }
+  function putText(id,val,src,f){
+    var e=el(id);if(!e)return;
+    if(val){e.removeAttribute("data-i18n");e.textContent=val;}
+    else setI18n(e,missKey(src,f));
+  }
+  function putCode(id,code,src,f,prefix){
+    var e=el(id);if(!e)return;
+    if(code){var k=prefix+code;
+      if(hasKey(k))setI18n(e,k);else{e.removeAttribute("data-i18n");e.textContent=code;}}
+    else setI18n(e,missKey(src,f));
+  }
+  var ID_KEY={approval:"product.approval",item_code:"product.item_code",
+    jp_item_code:"product.jp_item_code",source_code:"product.source_code"};
+  var FIELD_KEY={strength:"col.dose",form:"name.form",release:"name.release",pack:"product.pack",
+    mah:"col.mah",approval:"product.approval",status:"product.evidence.field.status"};
+  var RULE_KEY={name_parse:"product.evidence.rule.name_parse",
+    "name/kubun":"product.evidence.rule.name_kubun",
+    corroboration_backfill:"product.evidence.rule.corroboration_backfill"};
+  var RULE_NOTE={name_parse:"product.evidence.note.tw_strength",
+    "name/kubun":"product.evidence.note.jp_form",
+    corroboration_backfill:"product.evidence.note.mx_strength"};
+  var SRC_NOTE={bdpm_fr:"product.evidence.note.fr_strength",
+    dmp_fest:"product.evidence.note.dmp_active",tga_cmi:"product.evidence.note.tga_cmi",
+    manual_seed:"product.evidence.note.manual_seed"};
+  function addNote(keys,k){if(k&&keys.indexOf(k)<0)keys.push(k);}
+  function derivedBlock(src){
+    var box=el("pv-ev-rules");box.textContent="";
+    var d=src.derived||{},flds=Object.keys(d).sort();
+    if(!flds.length)return;
+    var h=document.createElement("p");h.className="evrh";
+    setI18n(h,"product.evidence.derived");box.appendChild(h);
+    var ul=document.createElement("ul");
+    flds.forEach(function(f){
+      var rule=d[f]||{},rk=rule.rule_key||"",li=document.createElement("li");
+      var fk=FIELD_KEY[f]||"product.evidence.field.status";
+      if(f==="approval")fk=ID_KEY[src.identifier_label]||"product.approval";
+      var fs=document.createElement("span");setI18n(fs,fk);li.appendChild(fs);
+      li.appendChild(document.createTextNode(" — "));
+      var ds=document.createElement("span");setI18n(ds,"product.evidence.derived");li.appendChild(ds);
+      li.appendChild(document.createTextNode(": "));
+      var rs=document.createElement("span");
+      if(RULE_KEY[rk])setI18n(rs,RULE_KEY[rk]);else rs.textContent=rk;
+      li.appendChild(rs);
+      if(rule.confidence){
+        li.appendChild(document.createTextNode(" · "));
+        var cs=document.createElement("span"),ck="product.evidence.confidence_"+rule.confidence;
+        if(hasKey(ck))setI18n(cs,ck);
+        else cs.textContent=T("product.evidence.confidence").replace("{level}",rule.confidence);
+        li.appendChild(cs);
+      }
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    var dn=document.createElement("p");dn.className="evnote sub";
+    setI18n(dn,"product.evidence.derived_note");box.appendChild(dn);
+  }
+  function notesBlock(src,sid,includeKr){
+    var box=el("pv-ev-notes");box.textContent="";
+    var keys=[];
+    addNote(keys,SRC_NOTE[sid]||"");
+    var d=src.derived||{};
+    Object.keys(d).sort().forEach(function(f){addNote(keys,RULE_NOTE[(d[f]||{}).rule_key||""]);});
+    if((src.identifier_label||"approval")!=="approval")addNote(keys,"product.evidence.identifier_not_approval");
+    if(includeKr&&sid==="hira_kr_medprice")addNote(keys,"product.kr_status_note");
+    keys.forEach(function(k){var p=document.createElement("p");p.className="evnote sub";
+      setI18n(p,k);box.appendChild(p);});
+  }
+  function evidenceFor(rec,src,sid){
+    var box=el("evidence");if(!box)return;box.hidden=false;
+    var kind=src.kind||"unconfirmed";
+    if(["registry","reimbursement","marketed","dictionary","other","unconfirmed"].indexOf(kind)<0)kind="unconfirmed";
+    setI18n(el("pv-ev-kind"),"product.kind."+kind);
+    var se=el("pv-ev-source");se.textContent="";
+    var sname=src.name||sid||"",surl=rec.source_url||src.url||"";
+    if(sname){
+      if(surl){var a=document.createElement("a");a.href=surl;a.target="_blank";a.rel="noopener";
+        a.textContent=sname;se.appendChild(a);}
+      else se.textContent=sname;
+    }else setI18n(se,"product.evidence.unknown");
+    var ae=el("pv-ev-asof");
+    if(src.as_of)ae.textContent=String(src.as_of).slice(0,10);
+    else{var n=String(src.as_of_note||"").trim().toLowerCase();
+      setI18n(ae,(n==="live"||n.indexOf("live ")===0)?"product.evidence.live_no_date":
+        ((n==="annual"||n.indexOf("annual ")===0)?"product.evidence.annual_no_date":"product.evidence.undated"));}
+    var rv=String(rec.retrieved_at||"").slice(0,10),re=el("pv-ev-retrieved");
+    if(rv){re.removeAttribute("data-i18n");re.textContent=rv;}else setI18n(re,"product.evidence.unknown");
+    var le=el("pv-ev-licence");le.textContent="";
+    if(src.license){
+      if(src.license_url){var la=document.createElement("a");la.href=src.license_url;la.target="_blank";
+        la.rel="noopener";la.textContent=src.license;le.appendChild(la);}
+      else le.textContent=src.license;
+    }else setI18n(le,"product.evidence.unknown");
+    var sk=src.scope_key||"";
+    setI18n(el("pv-ev-scope"),["registration_only","reimbursement_only","price_list_leaving"].indexOf(sk)>=0?
+      ("product.scope."+sk):"product.evidence.scope.default");
+    derivedBlock(src);
+    notesBlock(src,sid,false);
+  }
   var pid="";
   try{pid=new URLSearchParams(location.search).get("pid")||"";}catch(e){}
-  if(!pid){document.getElementById("pv-loading").hidden=true;
-    document.getElementById("pv-missing").hidden=false;return;}
+  if(!pid){el("pv-loading").hidden=true;el("pv-missing").hidden=false;return;}
   var b=pad(bucket(pid));
   Promise.all([
     fetch("data/product/b-"+b+".json").then(function(r){return r.json();}),
     fetch("data/product/sources.json").then(function(r){return r.json();}).catch(function(){return {};})
   ]).then(function(res){
-    var rec=(res[0]||{})[pid], src=(res[1]||{})[rec&&rec.source]||{};
-    document.getElementById("pv-loading").hidden=true;
-    if(!rec){document.getElementById("pv-missing").hidden=false;return;}
-    document.getElementById("pv-body").hidden=false;
+    var rec=(res[0]||{})[pid],sid=(rec&&rec.source)||"",src=(res[1]||{})[sid]||{};
+    src.id=sid;
+    el("pv-loading").hidden=true;
+    if(!rec){el("pv-missing").hidden=false;return;}
+    el("pv-body").hidden=false;
     document.title=(rec.name||pid)+" — "+(rec.inn||"product")+" · "+(rec.c||"");
-    txt("pv-name",rec.name);txt("pv-market",rec.c);txt("pv-status",rec.status);
-    txt("pv-inn",rec.inn);txt("pv-strength",rec.strength);
-    txt("pv-form",rec.form);txt("pv-release",rec.release);
-    txt("pv-pack",rec.pack);txt("pv-mah",rec.mah);txt("pv-approval",rec.approval_id);
-    txt("pv-asof",rec.data_as_of||src.as_of);
-    var sEl=document.getElementById("pv-source");
-    sEl.textContent="";
-    if(src.name){var a=document.createElement("a");a.href=src.url||"#";a.target="_blank";
-      a.rel="noopener";a.textContent=src.name;sEl.appendChild(a);}
-    if(src.license){sEl.appendChild(document.createTextNode(" · "));
-      var L=document.createElement(src.license_url?"a":"span");
-      if(src.license_url){L.href=src.license_url;L.target="_blank";L.rel="noopener";}
-      L.textContent=src.license;sEl.appendChild(L);}
-    if(rec.name_slug){var nl=document.getElementById("pv-name-link");
-      nl.href="name/"+encodeURIComponent(rec.name_slug);}
-    if(rec.drug_slug){var dl=document.getElementById("pv-drug-link");
-      dl.href="drug/"+encodeURIComponent(rec.drug_slug)+".html";}
-    if(rec.c==="KR"){
-      var ak=document.getElementById("pv-approval-k");
-      if(ak){ak.setAttribute("data-i18n","product.item_code");
-        ak.textContent=(window.T&&window.T("product.item_code"))||ak.textContent;}
-      var kn=document.getElementById("pv-kr-note"); if(kn)kn.hidden=false;
-    }
+    putText("pv-name",rec.name,src,"name");
+    putText("pv-market",rec.c,src,"market");
+    putText("pv-inn",rec.inn,src,"inn");
+    putText("pv-strength",rec.strength,src,"strength");
+    putCode("pv-form",(rec.form&&rec.form!=="unknown")?rec.form:"",src,"form","form.");
+    putCode("pv-release",(rec.release&&rec.release!=="none")?rec.release:"",src,"release","release.");
+    putText("pv-pack",rec.pack,src,"pack");
+    putText("pv-mah",rec.mah,src,"mah");
+    var st=rec.status||"unknown";
+    if(st==="unknown")setI18n(el("pv-status"),missKey(src,"status"));
+    else putCode("pv-status",st,src,"status","drug.status.");
+    var idLabel=src.identifier_label||(rec.c==="KR"?"item_code":"approval");
+    var idKey=ID_KEY[idLabel]||"product.approval";
+    setI18n(el("pv-approval-k"),idKey);
+    if(rec.approval_id){var ap=el("pv-approval");ap.removeAttribute("data-i18n");ap.textContent=rec.approval_id;}
+    else setI18n(el("pv-approval"),idLabel==="approval"?missKey(src,"approval"):"product.evidence.unknown");
+    ["strength","form","release","pack","mah","approval"].forEach(function(f){
+      var be=el("pv-dv-"+f);if(be)be.hidden=!((src.derived||{})[f]);
+    });
+    if(rec.c==="KR"){var kn=el("pv-kr-note");if(kn)kn.hidden=false;}
+    evidenceFor(rec,src,sid);
+    if(rec.name_slug){var nl=el("pv-name-link");nl.href="name/"+encodeURIComponent(rec.name_slug);}
+    if(rec.drug_slug){var dl=el("pv-drug-link");dl.href="drug/"+encodeURIComponent(rec.drug_slug)+".html";}
     if(rec.name_slug){var c=document.createElement("link");c.rel="canonical";
       c.href="https://drugcrossref.com/name/"+encodeURIComponent(rec.name_slug);
       document.head.appendChild(c);}
+    if(typeof window.__i18nApply==="function")window.__i18nApply();
   }).catch(function(){
-    document.getElementById("pv-loading").hidden=true;
-    document.getElementById("pv-missing").hidden=false;});
+    el("pv-loading").hidden=true;el("pv-missing").hidden=false;});
 })();
 """
 
@@ -19552,7 +20485,10 @@ def write_product_buckets(db: sqlite3.Connection, entries) -> dict:
 
     桶内字段（Lead 定）：name / inn / strength / form / pack / mah / approval_id /
     status / data_as_of / source / name_slug / drug_slug（另带 c=市场、release=释放机制，
-    页面渲染要用）。按 product_id 的 FNV-1a % 512 稳定分桶；单页只拉 1 个桶。
+    页面渲染要用）；v1.2.19（NEXT-1B）每条加 retrieved_at（产品级抓取日）与 source_url
+    （产品级原始链接），sources.json 每项追加 kind / as_of_note / identifier_label /
+    scope_key / missing / derived（旧 5 键保持不动）。按 product_id 的 FNV-1a % 512
+    稳定分桶；单页只拉 1 个桶。
     """
     import gzip
 
@@ -19562,13 +20498,15 @@ def write_product_buckets(db: sqlite3.Connection, entries) -> dict:
     src_asof = {sid: s["as_of"] for sid, s in sources.items()}
     for r in db.execute(
             """SELECT product_id, COALESCE(country, region), form_base, dosage_form,
-                      release, pack, mah, approval_id, status, source_id
+                      release, pack, mah, approval_id, status, source_id, retrieved_at,
+                      source_url
                  FROM product"""):
-        pid, c, fb, df, rel, pack, mah, ap, st, src = r
+        pid, c, fb, df, rel, pack, mah, ap, st, src, retr, surl = r
         buckets[product_bucket(pid)][pid] = {
             "c": c or "", "form": (fb or df or "").strip(), "release": rel or "none",
             "pack": pack or "", "mah": mah or "", "approval_id": ap or "",
             "status": st or "unknown", "data_as_of": src_asof.get(src, ""), "source": src or "",
+            "retrieved_at": (retr or "")[:10], "source_url": surl or "",
             "name": "", "inn": "", "strength": "", "name_slug": "", "drug_slug": "",
         }
     for pid, key_id, raw in db.execute(
@@ -19601,7 +20539,9 @@ def write_product_buckets(db: sqlite3.Connection, entries) -> dict:
         (out_dir / f"b-{i:03d}.json").write_bytes(payload)
         sizes.append(len(gzip.compress(payload, 6)))
     (out_dir / "sources.json").write_text(
-        json.dumps(sources, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        json.dumps({sid: {k: v for k, v in s.items() if k != "id"}
+                    for sid, s in sources.items()},
+                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "product.html").write_text(_product_longtail_page(), encoding="utf-8")
     sizes.sort()
     stats = {"count": len(buckets), "entries": sum(len(b) for b in buckets),
@@ -25295,6 +26235,9 @@ def main() -> None:
     ev.preventDefault();
     window.setLang(a.getAttribute('data-lang'));
   });
+  // v1.2.19（NEXT-1B）：长尾产品页 fetch 后才写 data-i18n 的节点（证据卡/缺值说明），
+  // 写完后调一次这里重跑 apply()，语言包后到时 apply 自己也会再跑。
+  window.__i18nApply = apply;
   if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', apply); }
   else { apply(); }
   window.addEventListener('load', apply);
