@@ -2,26 +2,27 @@
 
 > **只读快照，不是真相源。** 供 DSH 其他会话、工位及其他 AI 工具共用。
 > 待办 → [docs/谷段需求队列.md](谷段需求队列.md)；规则 → [AGENTS.md](../AGENTS.md)；版本 → [CHANGELOG.md](../CHANGELOG.md) 第一节；数字 → 现查 `data/drugs.db`。
-> 冲突以真相源为准，快照会过期。快照时点：**2026-12-22 03:35（北京，谷段开工）**。维护：谷段交付会话收尾。
+> 冲突以真相源为准，快照会过期。快照时点：**2026-12-22 06:15（北京，收尾）**。维护：谷段交付会话收尾。
 
 ## 1. 当前状态快照
 
 | 项 | 值 | 来源 / 现查 |
 |---|---|---|
-| 线上版本 | **v1.2.18** — 2026-12-20 | [`CHANGELOG.md`](../CHANGELOG.md) 第一节 `## v1.2.18 — 2026-12-20` |
-| 数据 · 截至 2026-12-20（北京） | `product` **736,189**；`product_name` **950,207**；市场 **18**（`COALESCE(country,'EU')` 口径） | 只读 `db/q.py` 现查，与 [docs/现状.md](现状.md) §2 一致；命令见下 |
+| 线上版本 | **v1.2.19** — 2026-12-22（数据证据卡 + 搜索命中依据可点开 / 首屏恢复 + 静态产品页资源修复；tag `v1.2.19` → `8d9bb5737de` / Release `491932935`） | [`CHANGELOG.md`](../CHANGELOG.md) 第一节 `## v1.2.19 — 2026-12-22`；`reports/2026-12-22-v1219-release.md` |
+| 数据 · 截至 2026-12-22（北京） | `product` **736,189**；`product_name` **950,207**；市场 **18**（`COALESCE(country,region)` 口径） | 只读 `db/q.py` 现查，与 [docs/现状.md](现状.md) §2 一致；命令见下 |
 | ⛔ 首页冻结 | 保持 **v1.2.14 版式**；未经用户下一次明确要求，不得改首页实现、模板、CSS、JS、文案或首页 i18n | 用户 2026-12-17 定；[AGENTS.md](../AGENTS.md) §12、[队列顶部冻结 banner](谷段需求队列.md) |
 | 每日 00:30 自动开工 | **运行中（active）**：2026-12-22 00:30 北京自动开出本谷段会话；下次 **2026-12-23 00:30（北京）**（`schedule-1ef25825-b30a-4c13-8280-2d773b37bd07`） | 开工 `schedule_list` 现查：`status=active`、`scheduledAtLocal=2026-12-23T00:30:00+08:00` |
-| 构建 / 写库 / 发布 | **仅在途认领，尚未开始构建**：frontend 改 `site/build.py`（NEXT-1B→NEXT-2b），release 只读就绪/基线，等 Lead 验收后构建发布；无 DB 写入 | 开工 `ci --fast` 10 PASS / 0 FAIL / 5 SKIP（71.1s）；`product` 736,189；v1.2.18 线上快照沿用 12-20 收尾，待 release 复核 |
-| 下一个入口 | 先看 [docs/谷段需求队列.md](谷段需求队列.md) 顶部；状态摘要看 [docs/现状.md](现状.md) | 待办唯一真相源；不复制待办 |
-| 需要用户拍板 | 无新增；既有待批 / 待定只看 [队列顶部](谷段需求队列.md) | 队列顶部 |
+| 构建 / 写库 / 发布 | **无在跑**；v1.2.19 已上线（2026-12-22 06:10 北京）：`verify_live` **61/0/0**、CI **15/0/0**、A/A′ 0、首屏 24 扫描 0 退化；本次 PUT **162,712**、12 月累计 **484,995 = 48.50%**；无 DB 写入 | `reports/2026-12-22-v1219-release.md`；Lead 独立 `verify_live --expect-version v1.2.19` 通过（exit 0 / 0 failures / 0 warnings） |
+| 自有代码许可 | **MITNC-1.0（MIT + NO CLAUDE）**，SPDX `LicenseRef-MITNC-1.0`；仅覆盖自有代码，数据按来源逐个许可；非 OSI 开源 | [LICENSE](../LICENSE)；<https://github.com/the-shop/mitnc> |
+| 下一个入口 | 先看 [docs/谷段需求队列.md](谷段需求队列.md) 顶部；状态摘要看 [docs/现状.md](现状.md)；下一步建议 = ANTI-1 性能/索引 → ANTI-6/7 统计与防漂移（按 PLAIN-1 人话路线） | 待办唯一真相源；不复制待办 |
+| 需要用户拍板 | **ANTI-2** collision 公开口径；**LEGACY-1** 两条到期旧哈希最终删除；上海医保局 **2026-12-24**；其余待批 / 待定只看 [队列顶部](谷段需求队列.md) | 队列顶部 |
 
 数据现查（`$py` 见 [AGENTS.md](../AGENTS.md) §2；均为只读 `db/q.py`）：
 
 ```powershell
 & $py db/q.py "SELECT COUNT(*) AS products FROM product"
 & $py db/q.py "SELECT COUNT(*) AS product_names FROM product_name"
-& $py db/q.py "SELECT COUNT(*) AS markets FROM (SELECT COALESCE(country,'EU') AS market FROM product GROUP BY COALESCE(country,'EU'))"
+& $py db/q.py "SELECT COUNT(*) AS markets FROM (SELECT COALESCE(country,region) AS market FROM product GROUP BY COALESCE(country,region))"
 ```
 
 ## 2. 谁在写：认领表 + 资源锁
@@ -30,10 +31,7 @@
 
 | 任务 | 会话 / 工位 | 写作用域 | 开始（北京） | 状态 |
 |---|---|---|---|---|
-| NEXT-1B + NEXT-2b（v1.2.19） | frontend | `site/build.py` + 必要夹具 / `reports/2026-12-22-*`，仅 `SITE_OUT=.tmp/...` 自验 | 2026-12-22 03:35 | 认领（实现中） |
-| v1.2.19 发布就绪 / 后续构建发布 | release | `deploy/`、`CHANGELOG.md`、`site/dist`、R2（验收后才动） | 2026-12-22 03:35 | 认领（先只读基线） |
-| NEXT-6 身份模型只读审计 | backend | `reports/2026-12-22-*`（只读；不写 DB / 实现） | 2026-12-22 03:35 | 认领 |
-| 到期跟进 + NEXT-9 只读矩阵 | data-scout | `reports/2026-12-22-*`、`docs/跟进提醒.md`（只读核对） | 2026-12-22 03:35 | 认领 |
+| 当前无在跑（2026-12-22 06:15 已收尾；今日工位交付完成，见 §6） | — | — | — | — |
 
 **硬规则**（摘自 [AGENTS.md](../AGENTS.md) §7 / §12 与 [docs/工作组与流程.md](工作组与流程.md) §三）：
 
@@ -55,7 +53,7 @@
 | 状态 | [docs/现状.md](现状.md)；[docs/每日开工卡.md](每日开工卡.md) §1 |
 | 版本（唯一来源） | [CHANGELOG.md](../CHANGELOG.md) 第一节 |
 | 流程 / 工位 | [docs/工作组与流程.md](工作组与流程.md) |
-| 交接 | `docs/交接-YYYYMMDD.md`（模式占位；当前最新：[docs/交接-20261217.md](交接-20261217.md)） |
+| 交接 | `docs/交接-YYYYMMDD.md`（模式占位；当前最新：[docs/交接-20261222.md](交接-20261222.md)） |
 | 证据 | [reports/](../reports/) |
 | 决策 | [docs/决策.md](决策.md) |
 | 手机指令 | [mobile/inbox.py](../mobile/inbox.py)（`inbox/commands.jsonl` 为运行时文件，首次有留言才生成，见 [inbox/README.md](../inbox/README.md)） |
@@ -91,6 +89,7 @@
 
 | 最近变更（倒序，最多 10 条） |
 |---|
+| 2026-12-22 — v1.2.19 上线（NEXT-1B 数据证据卡 + NEXT-2b 首屏恢复 + 静态产品页资源路径修复）· 全量 CI 15/0/0 · verify 61/0/0 · 162,712 PUT / 12 月 48.50% · NEXT-6 审计 + NEXT-9 矩阵 + NL 到期复核 · PLAIN-1 人话公告/路线 · LIC-1 MITNC-1.0 · 到期旧哈希保留 LEGACY-1 |
 | 2026-12-20 — v1.2.18 上线（NEXT-2 v1 逐行命中依据；首屏 results items 退化接受 → NEXT-2b）· NEXT-1 审计 + NEXT-1A `data/source_evidence.json` · TOOL-1 `db/q.py` 只读 · 每日 00:30 任务恢复 |
 | 2026-12-20 — 每日 00:30 谷段自动开工按用户指示恢复（active，下次 12-21 00:30 北京）；§1 状态行更新 |
 | 2026-12-20 — SYNC-1 建立本页 |
