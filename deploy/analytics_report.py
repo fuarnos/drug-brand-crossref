@@ -14,7 +14,10 @@
   - token 从 .env 的 GOATCOUNTER_TOKEN 读取（只读；不会打印/落盘明文，报告里打码）；
   - site code 从 .env 的 GOATCOUNTER_CODE 读取；
   - 只调 GoatCounter API v0 的 stats/* 端点（标准库 urllib，带限速 sleep）；
+  - 路径口径：站点单域在 https://drugcrossref.com/ 根路径；同时归一历史 /drug-brand-crossref
+    前缀和旧域名路径，兼容迁移前后数据；/stats/hits 每页最多 100 条，按 exclude_paths 翻页取全；
   - 搜索事件：search-<term>（有/无结果都发，用于 Top 搜索词）；search0-<term>（仅零结果，v0.8.2 埋点）；
+    事件路径带 ?lang=…&q_len=…，聚合前先归一前缀并去掉查询串，再按搜索词合并计数；
     周报 --search-weekly 汇总 Top 搜索词、零结果词聚类、语言/国家维度，输出 search-weekly-*.json + 简报；
   - 俄罗斯流量判定：用 /stats/hits（每路径计数）+ /stats/{page}?include_paths=<path_id>
     做“国家 × 路径 × 浏览器/系统/尺寸/来源”的交叉切片，给出机器人/爬虫/VPN/真实用户判断；
@@ -39,7 +42,13 @@ ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = ROOT / ".env"
 METRICS_DIR = ROOT / "reports" / "metrics"
 REPORTS_DIR = ROOT / "reports"
-SITE_PATH_PREFIX = "/drug-brand-crossref"  # 站点挂在 GitHub Pages 项目子路径
+SITE_URL = "https://drugcrossref.com/"
+SITE_HOSTS = frozenset({"drugcrossref.com", "www.drugcrossref.com"})
+LEGACY_SITE_HOSTS = frozenset({"fuarnos.github.io"})
+SITE_PATH_PREFIX = ""  # 主域挂根；保留元数据字段，不能再直接用于 startswith 过滤
+LEGACY_SITE_PATH_PREFIX = "/drug-brand-crossref"
+HITS_PAGE_SIZE = 100  # GoatCounter /stats/hits 单页上限
+MAX_HITS_PAGES = 500
 
 SLEEP = 0.30  # API 限速 4 req/s，留余量
 USER_AGENT = "drug-brand-crossref-analytics/0.1"
@@ -108,12 +117,106 @@ class GoatCounter:
         return self.get(f"/stats/{page}", params).get("stats", [])
 
     def hits(self, start: str, end: str) -> list[dict]:
-        params = {"start": start, "end": end, "limit": 500, "daily": "true"}
-        return self.get("/stats/hits", params).get("hits", [])
+        """取全量命中路径：单页上限 100，more=true 时用 exclude_paths 翻页。"""
+        out: list[dict] = []
+        excluded_ids: list[str] = []
+        seen: set[str] = set()
+        for _ in range(MAX_HITS_PAGES):
+            params: dict[str, object] = {
+                "start": start,
+                "end": end,
+                "limit": HITS_PAGE_SIZE,
+                "group": "day",
+            }
+            if excluded_ids:
+                # API 的数组参数按 CSV 解析；urlencode(doseq=True) 重复 key 不会翻页。
+                params["exclude_paths"] = ",".join(excluded_ids)
+            data = self.get("/stats/hits", params)
+            batch = data.get("hits") or []
+            new_hits: list[dict] = []
+            for hit in batch:
+                key = str(hit.get("path_id"))
+                if key not in seen:
+                    seen.add(key)
+                    new_hits.append(hit)
+            out.extend(new_hits)
+            excluded_ids.extend(str(hit.get("path_id")) for hit in new_hits)
+            if not data.get("more"):
+                return out
+            if not new_hits:
+                raise RuntimeError("/stats/hits 分页异常：more=true 但没有新的 path_id")
+        raise RuntimeError(f"/stats/hits 分页超过 {MAX_HITS_PAGES} 页，拒绝返回不完整结果")
 
 
 def parse_day(value: str) -> date:
     return datetime.strptime(value, "%Y-%m-%d").date()
+
+
+# ------------------------------------------------------------ 路径 / 搜索词归一
+
+def _strip_legacy_path_prefix(path: str) -> str:
+    """只在路径边界剥离旧项目子路径，避免误伤 /drug-brand-crossrefish 等路径。"""
+    prefix = LEGACY_SITE_PATH_PREFIX
+    bare = prefix.lstrip("/")
+    if path in (prefix, bare):
+        return "/"
+    for candidate in (prefix + "/", bare + "/"):
+        if path.startswith(candidate):
+            return "/" + path[len(candidate):]
+    return path
+
+
+def normalize_path(path: str) -> str:
+    """归一为主域根路径（保留查询串）；兼容旧 GitHub Pages 前缀、旧域名与主域绝对 URL。"""
+    raw = str(path or "").strip()
+    if not raw:
+        return "/"
+    parsed = urllib.parse.urlsplit(raw)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme in ("http", "https") or parsed.netloc:
+        if host not in SITE_HOSTS and host not in LEGACY_SITE_HOSTS:
+            return raw
+        path_part = parsed.path or "/"
+    else:
+        path_part = parsed.path
+    path_part = _strip_legacy_path_prefix(path_part)
+    out = path_part
+    if parsed.query:
+        out += "?" + parsed.query
+    if parsed.fragment:
+        out += "#" + parsed.fragment
+    return out or "/"
+
+
+def is_site_route(path: str) -> bool:
+    """是否主域/旧站正常站内路由；扫描器常见裸相对路径不算正常路由。"""
+    raw = str(path or "").strip()
+    if not raw:
+        return False
+    parsed = urllib.parse.urlsplit(raw)
+    if parsed.scheme in ("http", "https") or parsed.netloc:
+        host = (parsed.hostname or "").lower()
+        return host in SITE_HOSTS or host in LEGACY_SITE_HOSTS
+    normalized = normalize_path(raw)
+    return normalized.startswith("/") and not normalized.startswith("//")
+
+
+def _event_path(path: str) -> str:
+    """取事件名本体：去旧前缀、域名、?lang/q_len 查询串及开头的 /。"""
+    return urllib.parse.urlsplit(normalize_path(path)).path.lstrip("/")
+
+
+def _classify_search_event(path: str) -> tuple[str, str] | None:
+    """返回 (search|zero, 归一化搜索词)；非搜索事件返回 None。"""
+    event_path = _event_path(path)
+    if event_path.startswith("search0-"):
+        kind, raw_term = "zero", event_path[len("search0-"):]
+    elif event_path.startswith("search-"):
+        kind, raw_term = "search", event_path[len("search-"):]
+    else:
+        return None
+    term = urllib.parse.unquote(raw_term).strip()[:64]
+    return kind, term
 
 
 # ---------------------------------------------------------------- 数据聚合
@@ -137,7 +240,7 @@ def aggregate(client: GoatCounter, start: str, end: str) -> dict:
                 day_counts[stat["day"]] = count
         paths.append({
             "path_id": hit["path_id"],
-            "path": hit["path"],
+            "path": normalize_path(hit.get("path", "")),
             "event": bool(hit.get("event")),
             "title": hit.get("title", ""),
             "count": hit.get("count", 0),
@@ -147,8 +250,16 @@ def aggregate(client: GoatCounter, start: str, end: str) -> dict:
 
     events = [p for p in paths if p["event"]]
     pages = [p for p in paths if not p["event"]]
-    search_events = [p for p in events if p["path"].startswith("search-")]
-    zero_result = [p for p in events if p["path"].startswith("search0-")]
+    search_events = []
+    zero_result = []
+    for event in events:
+        classified = _classify_search_event(event["path"])
+        if not classified:
+            continue
+        if classified[0] == "zero":
+            zero_result.append(event)
+        else:
+            search_events.append(event)
 
     dims = {name: client.stats(name, start, end) for name in PAGE_NAMES}
 
@@ -172,7 +283,10 @@ def aggregate(client: GoatCounter, start: str, end: str) -> dict:
 # ------------------------------------------------------- 搜索词 / 零结果周报
 
 def _search_term(path: str, prefix: str) -> str:
-    term = path[len(prefix):] if path.startswith(prefix) else path
+    """取搜索词：先归一站点前缀并去掉 ?lang/q_len 查询串，再 URL 解码。"""
+    event_path = _event_path(path)
+    clean_prefix = prefix.lstrip("/")
+    term = event_path[len(clean_prefix):] if event_path.startswith(clean_prefix) else event_path
     return urllib.parse.unquote(term).strip()[:64]
 
 
@@ -221,15 +335,19 @@ def cluster_terms(rows: list[dict], threshold: float = 0.62) -> list[dict]:
 
 def summarize_search_events(events: list[dict], languages: list[dict],
                             countries: list[dict]) -> dict:
-    search: list[dict] = []
-    zero: list[dict] = []
+    """汇总搜索词：root/旧前缀、?lang/q_len 变体都按同一搜索词累加。"""
+    search_counts: dict[str, int] = {}
+    zero_counts: dict[str, int] = {}
     for p in events:
-        path = (p.get("path") or "")
+        classified = _classify_search_event(p.get("path") or "")
+        if not classified:
+            continue
+        kind, term = classified
         count = int(p.get("count") or 0)
-        if path.startswith("search0-"):
-            zero.append({"term": _search_term(path, "search0-"), "count": count})
-        elif path.startswith("search-"):
-            search.append({"term": _search_term(path, "search-"), "count": count})
+        target = zero_counts if kind == "zero" else search_counts
+        target[term] = target.get(term, 0) + count
+    search = [{"term": term, "count": count} for term, count in search_counts.items()]
+    zero = [{"term": term, "count": count} for term, count in zero_counts.items()]
     search.sort(key=lambda r: (-r["count"], r["term"]))
     zero.sort(key=lambda r: (-r["count"], r["term"]))
     total_search = sum(r["count"] for r in search)
@@ -261,10 +379,14 @@ def search_weekly(client: GoatCounter, date_label: str, start: str, end: str) ->
             "date": date_label,
             "range": {"start": start, "end": end},
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "site_url": SITE_URL,
             "site_path_prefix": SITE_PATH_PREFIX,
+            "legacy_site_path_prefix": LEGACY_SITE_PATH_PREFIX,
         },
         "search": search,
         "notes": [
+            "主域根路径与历史 /drug-brand-crossref 前缀（及旧域名绝对 URL）统一归一；"
+            "search-* / search0-* 去掉 ?lang=…&q_len=… 后按搜索词合并计数。",
             "search-<term> 事件在有/无结果时都会发送；search0-<term> 仅零结果（v0.8.2 埋点）。",
             "零结果率 = search0 次数 / search 次数（近似值；两者独立去重）。",
             "语言维度为浏览器/系统语言（GoatCounter languages），不是站点 UI 语言；"
@@ -276,24 +398,77 @@ def search_weekly(client: GoatCounter, date_label: str, start: str, end: str) ->
 
 
 def self_test() -> int:
-    """内置 fixture 自检（无网络/无 token）：Top 词、零结果聚类、语言/国家透传。"""
+    """内置 fixture 自检（无网络/无 token）：路径口径、聚合、分页分类与聚类。"""
     events = [
-        {"path": "search-amlodipine", "count": 5},
-        {"path": "search-zzzqqq", "count": 3},
-        {"path": "search0-zzzqqq", "count": 3},
-        {"path": "search0-zzzqqqx", "count": 1},
-        {"path": "search0-amlodipin", "count": 1},
+        {"path": "search-amlodipine?lang=en&q_len=10", "count": 2},
+        {"path": "/search-amlodipine?lang=zh&q_len=10", "count": 1},
+        {"path": "/drug-brand-crossref/search-amlodipine?lang=zh&q_len=10", "count": 2},
+        {"path": "search-zzzqqq?lang=en&q_len=6", "count": 2},
+        {"path": "https://drugcrossref.com/search0-zzzqqq?lang=en&q_len=6", "count": 2},
+        {"path": "/drug-brand-crossref/search0-amlodipin?lang=en&q_len=9", "count": 1},
+        {"path": "/drug-brand-crossref/search0-zzzqqqx?lang=en&q_len=7", "count": 1},
         {"path": "click-result", "count": 2},
     ]
     langs = [{"id": "en", "count": 7}, {"id": "zh", "count": 2}]
     countries = [{"id": "US", "count": 6}]
     got = summarize_search_events(events, langs, countries)
+
+    class _FixtureClient:
+        def get(self, page: str, params: dict | None = None, retries: int = 3) -> dict:
+            if page == "/stats/total":
+                return {"total": 9, "total_events": 3,
+                        "stats": [{"day": "2026-12-22", "daily": 9}]}
+            return {}
+
+        def hits(self, start: str, end: str) -> list[dict]:
+            return [
+                {"path_id": 1, "path": "/drug-brand-crossref/zh/", "event": False,
+                 "title": "", "count": 4, "stats": [{"day": "2026-12-22", "daily": 4}]},
+                {"path_id": 2, "path": "https://drugcrossref.com/", "event": False,
+                 "title": "", "count": 2, "stats": [{"day": "2026-12-22", "daily": 2}]},
+                {"path_id": 3, "path": "search-amlodipine?lang=en&q_len=10", "event": True,
+                 "title": "", "count": 2, "stats": []},
+                {"path_id": 4, "path": "/drug-brand-crossref/search0-tyenol?lang=en&q_len=6",
+                 "event": True, "title": "", "count": 1, "stats": []},
+                {"path_id": 5, "path": "export-csv", "event": True,
+                 "title": "", "count": 1, "stats": []},
+            ]
+
+        def stats(self, page: str, start: str, end: str, **extra) -> list[dict]:
+            return []
+
+    agg = aggregate(_FixtureClient(), "2026-12-22T00:00:00Z", "2026-12-23T00:00:00Z")
+    agg_search = summarize_search_events(agg["events"], [], [])
+    all_terms = [r["term"] for r in got["top_queries"] + got["top_zero"]]
     checks = [
-        ("top 搜索词", got["top_queries"][0]["term"] == "amlodipine"),
-        ("零结果 Top", got["top_zero"][0]["term"] == "zzzqqq"),
-        ("search 次数", got["counts"]["search"] == 8),
-        ("zero 次数", got["counts"]["zero"] == 5),
-        ("零结果率", abs(got["counts"]["zero_rate"] - 0.625) < 0.001),
+        ("主域根 /zh/ 保留", normalize_path("/zh/") == "/zh/"),
+        ("历史前缀 /zh/ 归并", normalize_path("/drug-brand-crossref/zh/") == "/zh/"),
+        ("历史根路径归一", normalize_path("/drug-brand-crossref") == "/"),
+        ("主域绝对 URL 归一", normalize_path("https://drugcrossref.com/zh/?q=x") == "/zh/?q=x"),
+        ("旧域名绝对 URL 归一",
+         normalize_path("https://fuarnos.github.io/drug-brand-crossref/zh/") == "/zh/"),
+        ("前缀边界不误伤", normalize_path("/drug-brand-crossrefish/x") == "/drug-brand-crossrefish/x"),
+        ("根路径算正常站内路由", is_site_route("/zh/")),
+        ("历史前缀算正常站内路由", is_site_route("/drug-brand-crossref/zh/")),
+        ("扫描裸路径不算正常路由", not is_site_route("wp-admin.php")),
+        ("聚合归集主域/历史 search-*",
+         len(agg["search_events"]) == 1 and len(agg["zero_result_events"]) == 1),
+        ("聚合路径已归一",
+         any(p["path"] == "/zh/" for p in agg["paths"])
+         and any(p["path"] == "/" for p in agg["paths"])),
+        ("聚合 search0 计数", agg_search["counts"] == {
+            "search": 2, "zero": 1, "zero_rate": 0.5,
+            "distinct_queries": 1, "distinct_zero": 1}),
+        ("事件查询串已剥离", all("?" not in t and "lang=" not in t for t in all_terms)),
+        ("top 搜索词合并", got["top_queries"][0]["term"] == "amlodipine"
+         and got["top_queries"][0]["count"] == 5),
+        ("零结果 Top 合并", got["top_zero"][0]["term"] == "zzzqqq"
+         and got["top_zero"][0]["count"] == 2),
+        ("search 次数", got["counts"]["search"] == 7),
+        ("zero 次数", got["counts"]["zero"] == 4),
+        ("不同查询/零结果词数", got["counts"]["distinct_queries"] == 2
+         and got["counts"]["distinct_zero"] == 3),
+        ("零结果率", abs(got["counts"]["zero_rate"] - 4 / 7) < 0.001),
         ("聚类合并 zzzqqq 变体", any(len(g["terms"]) >= 2 for g in got["zero_clusters"])),
         ("语言透传", got["by_language"] == langs),
         ("国家透传", got["by_country"] == countries),
@@ -308,9 +483,14 @@ def self_test() -> int:
 def render_search_md(doc: dict) -> str:
     s = doc["search"]
     c = s["counts"]
-    lines = [f"# 搜索词 / 零结果周报 — {doc['_meta']['date']}", "",
-             f"> GoatCounter API v0 · 区间 `{doc['_meta']['range']['start']}` → "
-             f"`{doc['_meta']['range']['end']}` · 生成于 {doc['_meta']['generated_at']}", "",
+    meta = doc["_meta"]
+    site_url = meta.get("site_url", SITE_URL)
+    legacy_prefix = meta.get("legacy_site_path_prefix", LEGACY_SITE_PATH_PREFIX)
+    lines = [f"# 搜索词 / 零结果周报 — {meta['date']}", "",
+             f"> GoatCounter API v0 · 区间 `{meta['range']['start']}` → "
+             f"`{meta['range']['end']}` · 生成于 {meta['generated_at']}", "",
+             f"> 站点口径：`{site_url}` 根路径；历史 `{legacy_prefix}` 前缀已归一。"
+             "搜索词已去掉 `?lang` / `q_len` 参数并按词合并计数。", "",
              "## 结论（先看这里）", "",
              f"- 搜索事件 **{c['search']}** 次 / 不同查询 **{c['distinct_queries']}** 个；"
              f"零结果 **{c['zero']}** 次 / **{c['distinct_zero']}** 个不同词；"
@@ -392,9 +572,11 @@ def analyze_russia(agg: dict, cross: list[dict], dims: dict) -> dict:
     linux_paths = [row for row in cross if row.get("systems", {}).get("Linux")]
     candidate = linux_paths[0] if linux_paths else None
 
-    # 可疑路径特征（扫描器常见）：随机串、dot 文件、常见后台路径、超长 hex
-    scanner = re.compile(r"(\.env|\.git|wp-|phpmyadmin|\.php$|admin|cgi-bin|/\.|%[0-9a-f]{2}|[a-f0-9]{16,})", re.I)
-    suspicious_paths = [p["path"] for p in agg["paths"] if scanner.search(p["path"])]
+    # 可疑路径特征（扫描器常见）：随机串、dot 文件、常见后台路径、超长 hex。
+    # 先解码再查，避免正常中文 URL 的 %XX 编码被误判为扫描器；解码后仍能命中 %2eenv 等伪装。
+    scanner = re.compile(r"(\.env|\.git|wp-|phpmyadmin|\.php$|admin|cgi-bin|/\.|\.\./|[a-f0-9]{16,})", re.I)
+    suspicious_paths = [p["path"] for p in agg["paths"]
+                        if scanner.search(urllib.parse.unquote(p["path"]))]
 
     evidence = {
         "ru_hits": ru_total,
@@ -421,7 +603,7 @@ def analyze_russia(agg: dict, cross: list[dict], dims: dict) -> dict:
             "refs": candidate.get("refs", []),
             "is_event": candidate.get("event", False),
         }
-        normal_route = candidate["path"].startswith(SITE_PATH_PREFIX) or candidate["path"].startswith("/")
+        normal_route = is_site_route(candidate["path"])
         if ru_total <= 3 and normal_route and not suspicious_paths:
             conclusion = ("单次/低频访问、路径是正常站点路由（非扫描路径）、"
                           "Linux + Chrome + 小视口（tablet 档，常见无头浏览器 800×600）且无后续浏览——"
@@ -444,7 +626,7 @@ def analyze_russia(agg: dict, cross: list[dict], dims: dict) -> dict:
         "limitations": [
             "GoatCounter API 不提供 UA/IP/ASN；CSV export 需 export 权限（本 token 403），无法做原始 hit 级交叉表",
             "国家/浏览器/系统等维度按 GoatCounter 统计口径（含事件、按访问者计），与 PV 不完全等价",
-            "站点挂在 GitHub Pages，无服务端日志；如需 100% 确证需 Cloudflare/服务端访问日志或 GoatCounter 后台查看 UA",
+            f"站点现单域挂在 {SITE_URL}，无服务端日志；如需 100% 确证需 Cloudflare/服务端访问日志或 GoatCounter 后台查看 UA",
         ],
         "advice": [
             "按机器人/噪音流量忽略即可，不需要封禁（本站无登录/写接口，无风险面）",
@@ -469,7 +651,9 @@ def build_report(date_label: str, start: str, end: str, site_code: str, token: s
             "date": date_label,
             "range": {"start": start, "end": end},
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "site_url": SITE_URL,
             "site_path_prefix": SITE_PATH_PREFIX,
+            "legacy_site_path_prefix": LEGACY_SITE_PATH_PREFIX,
         },
         "totals": agg["totals"],
         "top_pages": agg["pages"][:30],

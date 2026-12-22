@@ -1,0 +1,324 @@
+{
+ "_meta": {
+  "schema": 1,
+  "source": "GoatCounter API v0 (stats/hits + stats/*)",
+  "date": "2026-12-23",
+  "range": {
+   "start": "2026-12-17T00:00:00Z",
+   "end": "2026-12-24T00:00:00Z"
+  },
+  "generated_at": "2026-12-22T16:38:09+00:00",
+  "site_url": "https://drugcrossref.com/",
+  "site_path_prefix": "",
+  "legacy_site_path_prefix": "/drug-brand-crossref"
+ },
+ "search": {
+  "counts": {
+   "search": 8,
+   "zero": 1,
+   "zero_rate": 0.125,
+   "distinct_queries": 8,
+   "distinct_zero": 1
+  },
+  "top_queries": [
+   {
+    "term": "dapagliflozin",
+    "count": 1
+   },
+   {
+    "term": "imatinib",
+    "count": 1
+   },
+   {
+    "term": "phenergan poland",
+    "count": 1
+   },
+   {
+    "term": "tadalafil",
+    "count": 1
+   },
+   {
+    "term": "tyenol",
+    "count": 1
+   },
+   {
+    "term": "tylenol",
+    "count": 1
+   },
+   {
+    "term": "vc",
+    "count": 1
+   },
+   {
+    "term": "维生素c",
+    "count": 1
+   }
+  ],
+  "top_zero": [
+   {
+    "term": "phenergan poland",
+    "count": 1
+   }
+  ],
+  "zero_clusters": [
+   {
+    "terms": [
+     "phenergan poland"
+    ],
+    "count": 1
+   }
+  ],
+  "by_language": [
+   {
+    "id": "eng",
+    "name": "English",
+    "count": 137
+   },
+   {
+    "id": "zho",
+    "name": "Chinese",
+    "count": 34
+   },
+   {
+    "id": "(unknown)",
+    "name": "(unknown)",
+    "count": 2
+   },
+   {
+    "id": "deu",
+    "name": "German",
+    "count": 2
+   },
+   {
+    "id": "jpn",
+    "name": "Japanese",
+    "count": 1
+   },
+   {
+    "id": "rus",
+    "name": "Russian",
+    "count": 1
+   },
+   {
+    "id": "vie",
+    "name": "Vietnamese",
+    "count": 1
+   }
+  ],
+  "by_country": [
+   {
+    "id": "US",
+    "name": "United States",
+    "count": 69
+   },
+   {
+    "id": "BR",
+    "name": "Brazil",
+    "count": 17
+   },
+   {
+    "id": "GB",
+    "name": "United Kingdom",
+    "count": 9
+   },
+   {
+    "id": "BD",
+    "name": "Bangladesh",
+    "count": 6
+   },
+   {
+    "id": "IN",
+    "name": "India",
+    "count": 6
+   },
+   {
+    "id": "MX",
+    "name": "Mexico",
+    "count": 5
+   },
+   {
+    "id": "RU",
+    "name": "Russia",
+    "count": 4
+   },
+   {
+    "id": "AR",
+    "name": "Argentina",
+    "count": 3
+   },
+   {
+    "id": "CL",
+    "name": "Chile",
+    "count": 3
+   },
+   {
+    "id": "CN",
+    "name": "China",
+    "count": 3
+   },
+   {
+    "id": "CO",
+    "name": "Colombia",
+    "count": 3
+   },
+   {
+    "id": "FR",
+    "name": "France",
+    "count": 3
+   },
+   {
+    "id": "MA",
+    "name": "Morocco",
+    "count": 3
+   },
+   {
+    "id": "PE",
+    "name": "Peru",
+    "count": 3
+   },
+   {
+    "id": "UA",
+    "name": "Ukraine",
+    "count": 3
+   },
+   {
+    "id": "VN",
+    "name": "Vietnam",
+    "count": 3
+   },
+   {
+    "id": "ZA",
+    "name": "South Africa",
+    "count": 3
+   },
+   {
+    "id": "BO",
+    "name": "Bolivia",
+    "count": 2
+   },
+   {
+    "id": "CA",
+    "name": "Canada",
+    "count": 2
+   },
+   {
+    "id": "DE",
+    "name": "Germany",
+    "count": 2
+   },
+   {
+    "id": "ES",
+    "name": "Spain",
+    "count": 2
+   },
+   {
+    "id": "ET",
+    "name": "Ethiopia",
+    "count": 2
+   },
+   {
+    "id": "GT",
+    "name": "Guatemala",
+    "count": 2
+   },
+   {
+    "id": "PK",
+    "name": "Pakistan",
+    "count": 2
+   },
+   {
+    "id": "SA",
+    "name": "Saudi Arabia",
+    "count": 2
+   },
+   {
+    "id": "AL",
+    "name": "Albania",
+    "count": 1
+   },
+   {
+    "id": "AU",
+    "name": "Australia",
+    "count": 1
+   },
+   {
+    "id": "BT",
+    "name": "Bhutan",
+    "count": 1
+   },
+   {
+    "id": "BY",
+    "name": "Belarus",
+    "count": 1
+   },
+   {
+    "id": "EC",
+    "name": "Ecuador",
+    "count": 1
+   },
+   {
+    "id": "ID",
+    "name": "Indonesia",
+    "count": 1
+   },
+   {
+    "id": "IL",
+    "name": "Israel",
+    "count": 1
+   },
+   {
+    "id": "JP",
+    "name": "Japan",
+    "count": 1
+   },
+   {
+    "id": "MZ",
+    "name": "Mozambique",
+    "count": 1
+   },
+   {
+    "id": "NG",
+    "name": "Nigeria",
+    "count": 1
+   },
+   {
+    "id": "PH",
+    "name": "Philippines",
+    "count": 1
+   },
+   {
+    "id": "PT",
+    "name": "Portugal",
+    "count": 1
+   },
+   {
+    "id": "TH",
+    "name": "Thailand",
+    "count": 1
+   },
+   {
+    "id": "TZ",
+    "name": "Tanzania",
+    "count": 1
+   },
+   {
+    "id": "VE",
+    "name": "Venezuela",
+    "count": 1
+   },
+   {
+    "id": "ZW",
+    "name": "Zimbabwe",
+    "count": 1
+   }
+  ]
+ },
+ "notes": [
+  "主域根路径与历史 /drug-brand-crossref 前缀（及旧域名绝对 URL）统一归一；search-* / search0-* 去掉 ?lang=…&q_len=… 后按搜索词合并计数。",
+  "search-<term> 事件在有/无结果时都会发送；search0-<term> 仅零结果（v0.8.2 埋点）。",
+  "零结果率 = search0 次数 / search 次数（近似值；两者独立去重）。",
+  "语言维度为浏览器/系统语言（GoatCounter languages），不是站点 UI 语言；事件本身不带页面路径，无法把零结果词精确归到 /es//zh//zh-hant/ 页面。",
+  "国家维度沿用 GoatCounter locations（含事件、按访问者计）。",
+  "无 UA/IP/账号；只统计归一化查询文本，事件路径 ≤64 字符。"
+ ]
+}

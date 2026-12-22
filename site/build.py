@@ -11589,6 +11589,11 @@ let LANE_BUSY = false;
 let SEARCH_LAYERS = null, PY_MAP = null, PY_P = null;
 // P2 分片（task-36）：manifest + 已加载分片池；分片先出结果，核心随后后台加载补全。
 let MANIFEST = null, MANIFEST_P = null, SHARD_CACHE = new Map();
+// ANTI-1B：detail-other 子片 manifest + 按 substance_id 分桶的跨国映射（懒加载，不再预取 core）。
+let DET_MANIFEST = null, DET_MANIFEST_P = null;
+let XMAP_MAN = null, XMAP_MAN_P = null, XMAP_FAMILY = null, XMAP_FAMILY_P = null;
+const XMAP_BUCKETS = new Map(), XMAP_BUCKET_P = new Map();
+let XMAP_STATE = {sig: '', ready: false, pending: '', rows: [], err: ''};
 let POOL_READY = false, POOL_FILES = new Set(), SUPPORT_P = null, SHARD_P = null;
 // P0 索引懒加载：页面加载时只下 app.js/css/i18n（约 16 KB），
 // 全量索引（34.8 MB，gzip 约 6 MB）等用户真的要用搜索时再下。
@@ -11857,15 +11862,134 @@ function rowReportURL(e){
     + '&title=' + encodeURIComponent(Tr('report.issue_title') + (q || e.d || ''))
     + '&body=' + encodeURIComponent(body);
 }
+// ── ANTI-1B：detail-other 分片选择 + 跨国映射桶纯函数（JS 夹具直接抽取本块）──
+function pyStrCmp(a, b){
+  // Python str 比较 = Unicode 码点字典序；JS 默认 UTF-16 会把 astral 字符排在 U+FFFF 前，
+  // 这里按 Array.from 的码点逐位比较，保证 manifest 的 first/last 边界与 Python 一致。
+  const A = Array.from(String(a == null ? '' : a));
+  const B = Array.from(String(b == null ? '' : b));
+  const n = Math.min(A.length, B.length);
+  for(let i = 0; i < n; i++){
+    const ca = A[i].codePointAt(0), cb = B[i].codePointAt(0);
+    if(ca !== cb) return ca < cb ? -1 : 1;
+  }
+  return A.length === B.length ? 0 : (A.length < B.length ? -1 : 1);
+}
+function pickOtherDetailShard(dm, key){
+  // detail-manifest.json v1：other 分片按 Python 字符串序连续切分；二分选唯一相交子片。
+  const arr = (dm && dm.v === 1 && dm.buckets && dm.buckets.other) || null;
+  if(!arr || !arr.length) return null;
+  const k = String(key == null ? '' : key);
+  let lo = 0, hi = arr.length - 1;
+  while(lo <= hi){
+    const mid = (lo + hi) >> 1, s = arr[mid];
+    if(!s || typeof s.first !== 'string' || typeof s.last !== 'string') return null;
+    if(pyStrCmp(k, s.first) < 0) hi = mid - 1;
+    else if(pyStrCmp(k, s.last) > 0) lo = mid + 1;
+    else return s;
+  }
+  return null;
+}
+function xmapHash(s){
+  // FNV-1a 32-bit over UTF-8 字节（build.py::_xmap_hash 同一算法；substance_id 全为 ASCII）。
+  let h = 2166136261 >>> 0;
+  const str = String(s == null ? '' : s);
+  let bytes;
+  if(typeof TextEncoder !== 'undefined'){
+    bytes = new TextEncoder().encode(str);
+  } else {
+    bytes = [];
+    for(let i = 0; i < str.length; i++){
+      const c = str.charCodeAt(i);
+      if(c < 0x80) bytes.push(c);
+      else if(c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+  }
+  for(let i = 0; i < bytes.length; i++){
+    h ^= bytes[i];
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h >>> 0;
+}
+function xmapBucketOf(sid, nb){
+  const n = (nb > 0) ? nb : 64;
+  return sid ? (xmapHash(sid) % n) : 0;
+}
+function decodeXmapBucket(obj){
+  // build.py::_encode_xmap_bucket 的对称解码；输出条目字段与 core 条目同构（渲染函数复用）。
+  if(!obj || !Array.isArray(obj.k) || typeof obj.n !== 'number') throw new Error('bad xmap bucket');
+  const n = obj.n, kcol = obj.k, dcol = obj.d || [], dpcol = obj.dp || [], C = obj.cols || {};
+  const out = new Array(n);
+  for(let i = 0; i < n; i++){
+    const k = kcol[i];
+    let d = dcol[i];
+    if(!d) d = dpcol[i] ? applyCase(k, dpcol[i]) : k;
+    out[i] = {k: k, d: d};
+  }
+  for(const f in C){
+    const col = C[f];
+    if(!col) continue;
+    if(Array.isArray(col)){
+      for(let i = 0; i < n; i++) out[i][f] = col[i];
+    } else if(col.d && col.i){
+      const dict = col.d, idx = col.i;
+      for(let i = 0; i < n; i++) out[i][f] = dict[idx[i]];
+    }
+  }
+  // u 与 core v2 同规则：slugFile(k) 推导 + 稀疏例外 ux / uxv。
+  for(let i = 0; i < n; i++) out[i].u = slugFile(kcol[i]);
+  const ux = obj.ux || [];
+  for(let j = 0; j < ux.length; j++) out[ux[j]].u = '';
+  const uxv = obj.uxv;
+  if(uxv && uxv.i) for(let j = 0; j < uxv.i.length; j++) out[uxv.i[j]].u = uxv.d[j];
+  return out;
+}
+// ── ANTI-1B 纯函数 end ────────────────────────────────────────────────
 function detBucketOf(e){ return (e && e.db) ? e.db : 'other'; }
-function loadDetailBucket(bucket){
-  // 懒加载：只在用户点「详情」时拉一个桶（v0.11.0 实测最大 detail-a.json ~5.7 MB raw / ~1.2 MB gzip），并缓存。
-  if(DET_CACHE.has(bucket)) return Promise.resolve(DET_CACHE.get(bucket));
-  return fetchManifest().catch(()=>null).then(m => {
+function loadDetailManifest(){
+  if(DET_MANIFEST) return Promise.resolve(DET_MANIFEST);
+  if(DET_MANIFEST_P) return DET_MANIFEST_P;
+  DET_MANIFEST_P = fetchManifest().catch(()=>null).then(m => {
     const ver = (m && m.v) ? '?v=' + m.v : '';
-    return fetchJSON(BASE + 'data/idx/detail-' + bucket + '.json' + ver);
-  }).then(d => { DET_CACHE.set(bucket, d || {}); return d || {}; })
-    .catch(() => { DET_CACHE.set(bucket, {}); return {}; });
+    return fetchJSON(BASE + 'data/idx/detail-manifest.json' + ver);
+  }).then(dm => {
+    if(!dm || dm.v !== 1 || !dm.buckets || !Array.isArray(dm.buckets.other))
+      throw new Error('bad detail manifest');
+    DET_MANIFEST = dm; return dm;
+  }).catch(err => { DET_MANIFEST_P = null; throw err; });
+  return DET_MANIFEST_P;
+}
+function loadDetailBucket(bucket, key){
+  // 懒加载：只在用户点「详情」时拉一个桶；other 按 key 从 detail-manifest 选唯一子片。
+  if(bucket !== 'other'){
+    if(DET_CACHE.has(bucket)) return Promise.resolve(DET_CACHE.get(bucket));
+    return fetchManifest().catch(()=>null).then(m => {
+      const ver = (m && m.v) ? '?v=' + m.v : '';
+      return fetchJSON(BASE + 'data/idx/detail-' + bucket + '.json' + ver);
+    }).then(d => { DET_CACHE.set(bucket, d || {}); return d || {}; })
+      .catch(() => { DET_CACHE.set(bucket, {}); return {}; });
+  }
+  return loadDetailManifest().then(dm => {
+    const shard = pickOtherDetailShard(dm, key);
+    if(!shard) return {};
+    const ck = 'other:' + shard.f;
+    if(DET_CACHE.has(ck)) return DET_CACHE.get(ck);
+    return fetchManifest().catch(()=>null).then(m => {
+      const ver = (m && m.v) ? '?v=' + m.v : '';
+      return fetchJSON(BASE + shard.f + ver);
+    }).then(d => { const dd = d || {}; DET_CACHE.set(ck, dd); return dd; })
+      .catch(() => { DET_CACHE.set(ck, {}); return {}; });
+  }).catch(err => {
+    // 分片 manifest 不可用（旧产物/网络失败）：仅 other 回退旧的整份 detail-other.json。
+    if(window.console && console.warn) console.warn('detail manifest unavailable, fallback detail-other.json', err);
+    if(DET_CACHE.has('other:legacy')) return DET_CACHE.get('other:legacy');
+    return fetchManifest().catch(()=>null).then(m => {
+      const ver = (m && m.v) ? '?v=' + m.v : '';
+      return fetchJSON(BASE + 'data/idx/detail-other.json' + ver);
+    }).then(d => { const dd = d || {}; DET_CACHE.set('other:legacy', dd); return dd; })
+      .catch(() => ({}));
+  });
 }
 function findEntryByKey(k){
   if(!RES_GROUPS) return null;
@@ -12141,6 +12265,17 @@ function whySidName(id){
       var ids = whySidSet(e);
       if(ids.length === 1 && !WHY_NAME_BY_ID[ids[0]]){
         WHY_NAME_BY_ID[ids[0]] = ingredientLabel(e) || e.x || e.d || ids[0];
+      }
+    }
+    // ANTI-1B：分片模式下 IDX 只有当前首字母片；按需 xmap 桶里的单成分条目也补进名字表。
+    if(typeof XMAP_STATE !== 'undefined' && XMAP_STATE && XMAP_STATE.rows){
+      for(var j = 0; j < XMAP_STATE.rows.length; j++){
+        var ex = XMAP_STATE.rows[j];
+        if(!ex) continue;
+        var xids = whySidSet(ex);
+        if(xids.length === 1 && !WHY_NAME_BY_ID[xids[0]]){
+          WHY_NAME_BY_ID[xids[0]] = ingredientLabel(ex) || ex.x || ex.d || xids[0];
+        }
       }
     }
   }
@@ -12766,9 +12901,7 @@ function acUpdate(){
   if(nq.length < 2 && atcQuery(rawName) === ''){ AC_WANT = false; acClose(); return; }
   if(!IDX_READY && !POOL_READY){
     AC_WANT = true; acClose();
-    // v0.10.2：快车道/分片正在路上时不再抢跑 core（原来这里会为了补全提示立刻拉 9.9 MB，
-    // 把「core 后台门控」整条抵消掉）。分片或 core 任一到位后都会回到这里重算补全。
-    if(!SHARD_P && !LANE_BUSY) loadIndex();
+    // ANTI-1B：自动完成也不再为了补全提示自动拉整份 core；等分片/快车道到位后重算。
     return;
   }
   AC_WANT = false;
@@ -13298,8 +13431,8 @@ function renderCategory(cat, q){
 }
 // ── v0.10.2 快车道渲染（cats.json + 预生成切片，首查不等 core.json）──────────
 // 与 renderCategory() 输出同构（解析条 + 说明 + 类目页链接 + 分组表），只是数据源换成
-// 构建期切片；随后 loadIndex(true) 在后台补国家视图/同成分/分页，core 到位后 render() 重绘。
-// 切片 404 / JSON 坏 / 用语改词 → 返回 false，调用方回退 loadShardedIndex / loadIndex。
+// 构建期切片；不再在后台预取 core（ANTI-1B，普通搜索不下载整份 core）。
+// 切片 404 / JSON 坏 / 用语改词 → 返回 false，调用方回退分片路径。
 function catxCat(id){
   return (CATX && CATX.cats || []).find(c => c.id === id) || null;
 }
@@ -13331,9 +13464,6 @@ function renderCategoryFast(cx, id, q){
       if(repEl){ repEl.style.display = 'block'; const a = document.getElementById('reportLink');
                  if(a) a.href = reportURL(q); }
       FAST_SHOWN = 1;
-      // 后台补全走与分片路径同一个门控（省流 / 2g-3g 不预取、空闲再拉、后台挂起），
-      // 不在这里直接 loadIndex()——否则「类别词首查」又变成一次 9.9 MB 的强制下载。
-      ensureCoreInBackground();
       return true;
     })
     .catch(() => false);
@@ -13361,8 +13491,7 @@ function renderATCFast(cx, code, q){
       const label = (zh && nm[1]) ? nm[1] : (nm[0] || r[0]);
       return `<li><a href="${BASE}drug/${esc(r[0])}.html">${esc(label)}</a></li>`;
     }).join('');
-    // 不静默截断：成分表只带前 N 个，页面必须说明「还有多少」，并且等 core 到位后
-    // renderATC() 会用完整结果整块替换这一屏（不是追加，所以不会留下半截列表）。
+    // 不静默截断：成分表只带前 N 个，页面必须说明「还有多少」（不再后台拉 core 替换这一屏）。
     const total = totals[code] || rows.length;
     const more = (total > rows.length)
       ? `<p class="sub">${esc(T('atc.ing_more').replace('{n}', String(total - rows.length)))}</p>`
@@ -13377,7 +13506,6 @@ function renderATCFast(cx, code, q){
     if(repEl){ repEl.style.display = 'block'; const a = document.getElementById('reportLink');
                if(a) a.href = reportURL(q); }
     FAST_SHOWN = 1;
-    ensureCoreInBackground();   // 同上：补全走门控，不强制拉 core
     return true;
   }).catch(() => false);
 }
@@ -13418,7 +13546,16 @@ const T11 = {
   },
   entry(){
     if(!this.pick) return null;
-    return IDX.find(x => x.k === this.pick) || null;
+    let e = IDX.find(x => x.k === this.pick);
+    if(e) return e;
+    if(LAST_DISPLAY){
+      for(const x of LAST_DISPLAY){ if(x && x[2] && x[2].k === this.pick) return x[2]; }
+    }
+    if(XMAP_STATE && XMAP_STATE.rows){
+      e = XMAP_STATE.rows.find(x => x.k === this.pick);
+      if(e) return e;
+    }
+    return null;
   }
 };
 T11.parse();
@@ -13500,10 +13637,11 @@ function f1f2Paint(q, hits, c, T){
   }
   if(hint && hits && hits.length){ hint.hidden = true; hint.textContent = ''; }
 }
-function t11CompareHTML(pe, mk, hits, T){
+function t11CompareHTML(pe, mk, hits, T, rows){
   const subs = t11Subs(pe);
+  const pool = rows || IDX;
   // 目标市场里「至少有同一个成分」的候选（不是「答案」，只是可比的登记记录）
-  const others = IDX.filter(x => x !== pe && (x.c || []).includes(mk)
+  const others = pool.filter(x => x !== pe && (x.c || []).includes(mk)
     && t11Subs(x).some(s => subs.indexOf(s) >= 0));
   const mineSpec = (pe.s || []).slice().sort().join(' / ');
   const theirSpec = [...new Set(others.flatMap(x => x.s || []))].sort().join(' / ');
@@ -13547,7 +13685,7 @@ function t11CompareHTML(pe, mk, hits, T){
     + `</tbody></table></div><p class="sub cmp-note">${esc(T('t11.cmp_note'))}</p></div>`;
 }
 
-function t11AfterRender(hits, c, T){
+function t11AfterRender(hits, c, T, rows){
   t11RenderChips(T);
   const bar = document.getElementById('pickbar');
   if(!bar) return;
@@ -13579,7 +13717,7 @@ function t11AfterRender(hits, c, T){
     + `<button type="button" class="linkbtn" data-pickset="0">${esc(T('t11.reselect'))}</button> `
     + `<a class="linkbtn" href="${drugHref}">${esc(T('t11.compare_link'))}</a></div>`
     + `<p class="sub picknote">${esc(T('t11.still_candidates').replace('{n}', String(hits.length)))}</p>`;
-  if(target) out.insertAdjacentHTML('beforeend', t11CompareHTML(pe, target, hits, T));
+  if(target && rows) out.insertAdjacentHTML('beforeend', t11CompareHTML(pe, target, hits, T, rows));
 }
 
 document.addEventListener('click', function(ev){
@@ -13883,12 +14021,13 @@ function r1RowHTML(e, T, extras, whyTr){
   return '<li class="r1row"><div class="r1name">' + whyHTML + name + flags + '</div>'
     + '<p class="sub r1ing">' + esc(sub) + extra + '</p>' + mk + '</li>';
 }
-function r1RecordsHTML(anchor, target, T){
+function r1RecordsHTML(anchor, target, T, rows){
   var aset = r1SidSet(anchor).slice().sort();
   if(!aset.length) return '';
+  var pool = rows || IDX;
   var nameById = {}, seen = {}, same = [], extra = [], part = [];
-  for(var i = 0; i < IDX.length; i++){
-    var e = IDX[i];
+  for(var i = 0; i < pool.length; i++){
+    var e = pool[i];
     if(!e) continue;
     // 成分 id → 本语言可读名（额外成分标注用；同名只取第一次遇到的写法）
     var eids = r1SidSet(e);
@@ -14051,8 +14190,9 @@ function render(){
   // 只有「没有对应成分」的叫法（如海洛因的 Hammer）时，不要再拿商品名做包含匹配：
   // 否则会倒出一堆名字里刚好有 hammer 的保健品，和这个词没关系。
   const onlyUnmapped = nicks.length > 0 && nicks.every(a => !a.v);
-  // P2：分片阶段先出结果；core 未到位时标记 partial，跨条目的区块延后到补全后
-  const partial = !!(POOL_READY && !IDX_READY && !LEGACY);
+  // ANTI-1B：分片结果即稳定态，不再把「core 未预取」当部分结果；只有显式完整索引
+  // 正在加载（IDX_P，如显式 ATC 码路径）时才算 partial。
+  const partial = !!(POOL_READY && !IDX_READY && IDX_P);
   const matched = collectHits(nq, st, nicks, nickSids, onlyUnmapped, c);
   let hits = matched.hits;
   const fuzzyUsed = matched.fuzzyUsed;
@@ -14083,20 +14223,43 @@ function render(){
   // UI P0 ④：不再 40 行/80 行硬截断——保留至多 200 条候选交给前端
   // 「成分聚合 + 品牌折叠 + 加载更多」分页展示（默认每页 25 行可见品牌）。
   const shown = hits.slice(0, 200);
+  // ANTI-1B：跨国映射 / 同成分 / 品牌家族按需拉 xmap 桶（当前仅 1–3 个成分 → 1–3 个桶）。
+  // core 已加载（?legacy=1 或显式 ATC 回退）时继续用 IDX，行为与旧版一致。
+  const coreLoaded = !!(IDX_READY || LEGACY);
+  const xNeedSids = [];
+  const _xAddSid = (e) => {
+    for(const s of r1SidSet(e)) if(s && xNeedSids.indexOf(s) < 0) xNeedSids.push(s);
+  };
+  for(let _xi = 0; _xi < shown.length && _xi < 3; _xi++) _xAddSid(shown[_xi][2]);
+  for(const _hx of shown){
+    if(_hx[1] === 'exact' || _hx[1] === 'compact') _xAddSid(_hx[2]);
+  }
+  const _xSeed = r1Anchor(shown) || (shown[0] && shown[0][2]);
+  if(_xSeed) _xAddSid(_xSeed);
+  // 只有当前视图真的需要跨条目聚合（选了目标国 / 精确命中后的同成分区块）才取桶；
+  // 普通模糊命中不额外下载（品牌家族用单独的 ~KB 级 xmap-family.json，见下）。
+  const _needAgg = !!(shown.length &&
+    (c || shown.some(x => x[1] === 'exact' || x[1] === 'compact')));
+  let _xReady = true;
+  if(!coreLoaded && _needAgg && xNeedSids.length) _xReady = xmapEnsureRows(xNeedSids);
+  const _xSig = (_needAgg && xNeedSids.length) ? xmapSidSig(xNeedSids) : '';
+  const xmapErr = (!coreLoaded && XMAP_STATE.err && XMAP_STATE.sig === _xSig) ? XMAP_STATE.err : '';
+  const aggRows = coreLoaded ? IDX
+    : (_needAgg ? (xNeedSids.length ? (_xReady && !xmapErr ? XMAP_STATE.rows : null) : []) : []);
   // 选了国家 = 「这个药在那个国家叫什么」，不是「只显示那个国家的搜索命中」。
   // 先用查询词定位成分（不受国家限制），再把这个成分在目标国的商品名列出来。
   let display = shown;
   let countryMiss = false;    // 选了国家但该国没有任何该成分产品（不再静默回退到各国列表）
   let countryView = false;    // 当前展示的是「该国该成分的商品名」
   // T11（v0.11.7）：**只有不带 pick 时才允许整表替换**（老深链 ?country= 行为不变）。
-  if(c && hits.length && !partial && !T11.pick){
+  if(c && hits.length && !partial && !T11.pick && aggRows){
     try{
       const sids = new Set();
       for(const [, , e] of hits.slice(0,3)){
         const list = (e.vs && e.vs.length) ? e.vs : [e.v];
         list.filter(Boolean).forEach(s => sids.add(s));
       }
-      const inCountry = IDX.filter(x => (x.c || []).includes(c) &&
+      const inCountry = aggRows.filter(x => (x.c || []).includes(c) &&
         ((x.vs && x.vs.length) ? x.vs : [x.v]).filter(Boolean).some(s => sids.has(s)));
       // display 的每一项必须是 [score, tier, entry] 三元组，和 shown 同构，
       // 否则下面 for(const [, , e] of display) 会解构出 undefined。
@@ -14136,7 +14299,7 @@ function render(){
            : `${T('res.none')} — ${T('res.caveat')}.`);
   }
   // v0.10.2：core 被省流/弱网门控时不再谎称「正在加载完整索引」，只有真的在拉才提示；
-  // 用户换国家（聚合视图）时 ensureIndexOnDemand() 会按需加载并重绘。
+  // ANTI-1B：换国家不拉 core，由下面 aggRows（xmap 桶）按需重绘。
   if(partial && coreLoadPending()) meta.textContent += ' · ' + T('res.partial');
   // 国家无匹配：显式提示 + 「看成分卡」/「换国家」，不再静默回退到各国列表。
   let countryMissHTML = '';
@@ -14231,8 +14394,13 @@ function render(){
     }
   }
   let extraHTML = '';
+  const _famLabels = Array.from(byFam.keys());
+  let _famReady = coreLoaded;
+  if(!coreLoaded && _famLabels.length) _famReady = xmapEnsureFamily(_famLabels);
   for(const [label, f] of byFam){
-    const members = IDX.filter(x=>x.g===label && !shownKeys.has(x.k));
+    const members = coreLoaded
+      ? IDX.filter(x=>x.g===label && !shownKeys.has(x.k))
+      : ((_famReady && XMAP_FAMILY) ? (XMAP_FAMILY[label] || []).filter(x=>!shownKeys.has(x.k)) : []);
     if(!members.length) continue;
     // v0.11.6 task-1（T12 C2）：标题不再暗示「同一品牌在各国的写法」——这里是同族
     // 但配方可能不同的名字，只做身份对应。
@@ -14280,7 +14448,7 @@ function render(){
     if(t !== 'exact' && t !== 'compact') continue;
     (e.vs && e.vs.length ? e.vs : [e.v]).forEach(s => { if(s) exactSubs.add(s); });
   }
-  if(exactSubs.size && exactSubs.size <= 6){
+  if(aggRows && exactSubs.size && exactSubs.size <= 6){
     const anchorSet = exactSubs;
     function sidSet(e){
       return new Set((e.vs && e.vs.length ? e.vs : [e.v]).filter(Boolean));
@@ -14291,7 +14459,7 @@ function render(){
       for(const x of s){ if(!anchorSet.has(x)) return false; }
       return true;
     }
-    const others = IDX.filter(x => !shownKeys.has(x.k));
+    const others = aggRows.filter(x => !shownKeys.has(x.k));
     const sameRows = [], relatedRows = [];
     for(const e of others){
       const s = sidSet(e);
@@ -14383,9 +14551,9 @@ function render(){
       if(norm(e.d || '') === _nq){ var k2 = f19IngKey(e); if(k2 && _wantSets.indexOf(k2) < 0) _wantSets.push(k2); }
     });
   }
-  if(_wantSets.length === 1 && _tgt){
-    for(var _i = 0; _i < IDX.length && _directRows.length < 12; _i++){
-      var _e = IDX[_i];
+  if(_wantSets.length === 1 && _tgt && aggRows){
+    for(var _i = 0; _i < aggRows.length && _directRows.length < 12; _i++){
+      var _e = aggRows[_i];
       if(!_e || !_e.c || _e.c.indexOf(_tgt) < 0) continue;
       if(f19IngKey(_e) !== _wantSets[0]) continue;
       _directRows.push(_e);
@@ -14406,12 +14574,20 @@ function render(){
     : ((_setKeys.length === 1 && _directRows.length) ? f19TargetTable(_directRows, T, _f19Anchor, _tgt) : resHTML);
   // R1（v1.2.10）：选了目标市场 → 给「{market}的相关记录」列表（同一组 / 多成分复方 / 部分相同）；
   // 列表为空（例如目标国只有名称层条目）时退回老视图，不静默丢内容。
-  var r1HTML = (hasResult && c && r1AnchorE && !partial) ? r1RecordsHTML(r1AnchorE, c, T) : '';
+  var r1HTML = (hasResult && c && r1AnchorE && !partial && aggRows) ? r1RecordsHTML(r1AnchorE, c, T, aggRows) : '';
+  var xmapPending = !!(c && hasResult && !partial && !coreLoaded && !aggRows);
   if(r1HTML){
     out.innerHTML = confHTML + nickHTML + warnHTML + r1HTML + extraHTML + emptyHTML;
+  } else if(xmapPending && xmapErr){
+    out.innerHTML = '<div class="notice">' + esc(T('error.index_failed')) + ' '
+      + esc(T('error.local_file')) + '<br>' + esc(xmapErr)
+      + '<br><button type="button" data-retry="1">' + esc(T('error.retry')) + '</button></div>';
+  } else if(xmapPending){
+    // ANTI-1B：目标国视图等按需成分桶（1–3 个 xmap 桶）到位后重绘；不拉整份 core。
+    out.innerHTML = '<p class="sub r1loading" role="status">'
+      + esc(T('r1.loading').replace('{market}', mktName(c))) + '</p>';
   } else if(c && partial && coreLoadPending()){
-    // R1：目标市场已选、完整索引还在拉 → 结果区原位说「正在查找{市场}的记录」，
-    // 不再先铺一张各市场的表（那正是「candidate 1 of 180 与地区不一致」的来源）。
+    // 显式完整索引（ATC 等）加载中：结果区原位说「正在查找{市场}的记录」。
     out.innerHTML = '<p class="sub r1loading" role="status">'
       + esc(T('r1.loading').replace('{market}', mktName(c))) + '</p>';
   } else {
@@ -14423,7 +14599,7 @@ function render(){
   out.setAttribute('aria-busy', 'false');
   // T11（v0.11.7）：三步确认的「已选」条 + 目标市场 chips + 逐项对照块（无 pick 时什么都不做，
   // 老深链 `?country=` 仍走上面的 countryView 老路径，行为逐字节不变）。
-  t11AfterRender(hits, c, T);
+  t11AfterRender(hits, c, T, aggRows);
   f1f2Paint(q, hits, c, T);
   // 产品层没命中时，再去 ARTG 名称层找「登记存在、成分未收录」的条目；
   // 选了澳洲但澳洲产品为空时同样触发（很多 listed OTC 只有 ARTG 名字）。
@@ -14702,74 +14878,106 @@ function loadShardedIndex(q){
   const nq = norm(splitDose(q)[0]);
   return Promise.all([fetchManifest(), loadSupport()]).then(()=>{
     const files = shardsForQuery(nq);
-    if(!files) throw new Error('no shard for query');
+    // ANTI-1B：该首字符没有任何分片 = 真零结果（不再为了这个回退整份 core）。
+    if(!files){ POOL_READY = true; return IDX; }
     return loadShards(files);
   });
 }
-// ── v0.10.2 M-2：core.json（≈9.9 MB gz）后台预取门控 ──────────────────────
-// core 只补「国家视图 / 同成分 / 品牌家族 / 拼音重试」这些跨条目的聚合区块；
-// identity 卡与命中表在分片阶段已经出来，所以搜完立刻白拉 9.9 MB 对手机是纯浪费：
-//   1) 网络：saveData（省流）或 slow-2g / 2g / 3g 完全不预取；
-//   2) 首屏：先让首屏安顿，用 requestIdleCallback(…, {timeout: 8000}) 空闲再拉
-//      （Safari 没有 idle callback，退化成 3s setTimeout）；
-//   3) 页面不可见（切到后台 tab）时挂起，回到前台再试一次。
-// 用户主动要聚合视图（换国家下拉）时走 ensureIndexOnDemand()，按需加载并重绘，
-// 失败降级保持原样（分片结果继续可用 + 「重试」按钮，见 loadIndex 的 catch）。
-const CORE_BG = {pending: 0, timer: 0, waiting: 0};
-const CORE_BG_DELAY = 9000;          // 首屏安静这么久之后才考虑拉 core（不抢首屏带宽）
-const CORE_BG_IDLE_TIMEOUT = 8000;   // 安静期过后，空闲回调最长再等 8s
-const CORE_BG_FALLBACK_DELAY = 3000; // 兼容位：无 requestIdleCallback 时的等价延后
-function coreNetAllowsPrefetch(){
-  const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  if(!c) return true;                // Safari 没有 connection API → 交给空闲/可见性门控
-  if(c.saveData) return false;       // 用户开了省流模式：不预取
-  const et = c.effectiveType || '';
-  return et !== 'slow-2g' && et !== '2g' && et !== '3g';
+// ── ANTI-1B：跨国映射 / 目标国 / 同成分 / 品牌家族按需拉轻量桶 ─────────────
+// 不再在普通搜索后自动预取 core.json（68.6 MB raw）：只在当前查询需要「同成分的其它
+// 条目」时，按 substance_id 哈希取 1–N 个 xmap 桶（单桶通常 < 1 MB gzip），并缓存。
+function xmapFetchManifest(){
+  if(XMAP_MAN) return Promise.resolve(XMAP_MAN);
+  if(XMAP_MAN_P) return XMAP_MAN_P;
+  XMAP_MAN_P = Promise.all([fetchManifest().catch(()=>null)]).then(([m]) => {
+    const ver = (m && m.v) ? '?v=' + m.v : '';
+    return fetchJSON(BASE + 'data/idx/xmap.json' + ver);
+  }).then(man => {
+    if(!man || man.v !== 1 || !(man.nb > 0) || !Array.isArray(man.buckets))
+      throw new Error('bad xmap manifest');
+    XMAP_MAN = man; return man;
+  }).catch(err => { XMAP_MAN_P = null; throw err; });
+  return XMAP_MAN_P;
 }
-function coreLoadPending(){ return !!(IDX_P || CORE_BG.pending); }
-function ensureCoreInBackground(){
-  if(IDX_READY || IDX_P || LEGACY) return;
-  if(!coreNetAllowsPrefetch()) return;
-  if(document.visibilityState === 'hidden'){
-    if(CORE_BG.waiting) return;
-    CORE_BG.waiting = 1;
-    document.addEventListener('visibilitychange', function onVisible(){
-      if(document.visibilityState === 'hidden') return;
-      document.removeEventListener('visibilitychange', onVisible);
-      CORE_BG.waiting = 0;
-      ensureCoreInBackground();
-    });
-    return;
+function loadXmapBucket(man, b){
+  if(XMAP_BUCKETS.has(b)) return Promise.resolve(XMAP_BUCKETS.get(b));
+  if(XMAP_BUCKET_P.has(b)) return XMAP_BUCKET_P.get(b);
+  const meta = (man.buckets || []).find(x => x && x.b === b);
+  if(!meta || !meta.f){ XMAP_BUCKETS.set(b, []); return Promise.resolve([]); }
+  const p = fetchManifest().catch(()=>null).then(m => {
+    const ver = (m && m.v) ? '?v=' + m.v : '';
+    return fetchJSON(BASE + meta.f + ver);
+  }).then(obj => {
+    const rows = decodeXmapBucket(obj);
+    XMAP_BUCKETS.set(b, rows); XMAP_BUCKET_P.delete(b); return rows;
+  }).catch(err => { XMAP_BUCKET_P.delete(b); throw err; });
+  XMAP_BUCKET_P.set(b, p);
+  return p;
+}
+function xmapSidSig(sids){
+  return Array.from(new Set((sids || []).filter(Boolean))).sort().join('\u0001');
+}
+function xmapEnsureRows(sids){
+  // 返回 true：当前 sids 的桶已解码可用；false：已发起加载，完成后 render() 重绘。
+  const sig = xmapSidSig(sids);
+  if(XMAP_STATE.sig === sig && XMAP_STATE.ready) return true;
+  if(!sig){
+    XMAP_STATE = {sig: '', ready: true, pending: '', rows: [], err: ''};
+    return true;
   }
-  if(CORE_BG.pending) return;
-  CORE_BG.pending = 1;
-  const fire = function(){
-    CORE_BG.pending = 0;
-    if(CORE_BG.timer){ clearTimeout(CORE_BG.timer); CORE_BG.timer = 0; }
-    if(IDX_READY || IDX_P) return;
-    loadIndex(true);
-  };
-  // 先等一段「安静期」再排空闲回调：requestIdleCallback 在空闲页面里几乎立刻触发，
-  // 只靠它等于「输入 2 个字就拉 9.9 MB」——那是 M-2 要修的问题本身。
-  // CORE_BG_DELAY 之内用户还在打字/切词，就不该为补全抢带宽。
-  try{
-    CORE_BG.timer = setTimeout(function(){
-      CORE_BG.timer = 0;
-      try{
-        if(window.requestIdleCallback){
-          window.requestIdleCallback(fire, {timeout: CORE_BG_IDLE_TIMEOUT});
-        }else{
-          fire();
-        }
-      }catch(e){ fire(); }
-    }, CORE_BG_DELAY);
-  }catch(e){ fire(); }
+  if(XMAP_STATE.pending === sig) return false;
+  XMAP_STATE.pending = sig;
+  xmapFetchManifest().then(man => {
+    const uniq = Array.from(new Set((sids || []).filter(Boolean)));
+    const bs = Array.from(new Set(uniq.map(s => xmapBucketOf(s, man.nb)))).sort((a, b) => a - b);
+    return Promise.all(bs.map(b => loadXmapBucket(man, b))).then(parts => {
+      if(XMAP_STATE.pending !== sig) return;
+      const seen = new Set(), rows = [];
+      for(const part of parts) for(const e of part){
+        if(!seen.has(e.k)){ seen.add(e.k); rows.push(e); }
+      }
+      XMAP_STATE = {sig: sig, ready: true, pending: '', rows: rows, err: ''};
+      WHY_NAME_BY_ID = null;
+      if(box && box.value.trim()) render();
+    });
+  }).catch(err => {
+    if(XMAP_STATE.pending !== sig) return;
+    XMAP_STATE = {sig: sig, ready: true, pending: '', rows: [],
+                  err: String((err && err.message) || err)};
+    if(window.console && console.warn) console.warn('xmap index unavailable', err);
+    if(box && box.value.trim()) render();
+  });
+  return false;
 }
-// 用户明确要聚合视图（换国家/地区）：不等空闲，直接按需加载 core 后重绘。
-function ensureIndexOnDemand(){
-  if(IDX_READY || IDX_P || LEGACY) return;
-  loadIndex().then(ok => { if(ok && box.value.trim()) render(); });
+function xmapEnsureFamily(labels){
+  const need = (labels || []).filter(Boolean);
+  if(!need.length) return true;
+  if(XMAP_FAMILY) return true;
+  if(XMAP_FAMILY_P) return false;
+  XMAP_FAMILY_P = xmapFetchManifest().then(man => {
+    const meta = man.family;
+    if(!meta || !meta.f) throw new Error('no family index');
+    return fetchManifest().catch(()=>null).then(m => {
+      const ver = (m && m.v) ? '?v=' + m.v : '';
+      return fetchJSON(BASE + meta.f + ver);
+    });
+  }).then(obj => {
+    const fams = {}, src = (obj && obj.families) || {};
+    for(const g in src) fams[g] = decodeXmapBucket(src[g]);
+    XMAP_FAMILY = fams; XMAP_FAMILY_P = null;
+    return fams;
+  }).catch(err => {
+    XMAP_FAMILY = {}; XMAP_FAMILY_P = null;
+    if(window.console && console.warn) console.warn('xmap family index unavailable', err);
+    return {};
+  }).then(fams => {
+    if(box && box.value.trim()) render();
+    return fams;
+  });
+  return false;
 }
+// 仅保留给「显式 ATC 码/完整索引回退」路径的加载状态提示；普通搜索/换国家不再调用它。
+function coreLoadPending(){ return !!(IDX_P); }
 function loadIndex(quiet){
   if(IDX_READY) return Promise.resolve(true);
   if(IDX_P) return IDX_P;
@@ -14846,35 +15054,44 @@ function startSearch(){
     if(!taken) startSlowLane(q);
   });
 }
-// 老路径（v0.10.1 行为逐字节不变）：分片先出结果，core 后台补；ATC 码直接等 core。
+function showSearchLoadError(err){
+  setHint(HINT_IDLE);
+  out.innerHTML = '<div class="notice">' + esc(Tr('error.index_failed')) + ' '
+    + esc(Tr('error.local_file'))
+    + '<br>' + esc(String((err && err.message) || err || ''))
+    + '<br><button type="button" data-retry="1">' + esc(Tr('error.retry')) + '</button></div>';
+}
+function retrySearchLoad(){
+  out.innerHTML = '';
+  SHARD_P = null;
+  if(XMAP_STATE && XMAP_STATE.err) XMAP_STATE = {sig:'', ready:false, pending:'', rows:[], err:''};
+  if(LEGACY){ loadIndex().then(ok => { if(ok) render(); }); return; }
+  if(box.value.trim()) startSearch(); else render();
+}
+// 老路径：分片先出结果；跨条目聚合由 xmap 桶按需补，不再自动拉整份 core。
 function startSlowLane(q){
-  FAST_SHOWN = 0;    // 这一轮不是快车道渲染的：core 失败要照常报错，别保留旧内容
-  // v0.6.4 A2：ATC 码查询需要完整索引（分片里的条目不一定带 atc 聚合），先确保 core 到位。
+  FAST_SHOWN = 0;
+  // ATC 码查询是显式的「完整索引聚合」入口（非普通药名搜索）：仍按旧行为加载 core。
   if(atcQuery(splitDose(q)[0])){ loadIndex().then(ok => { if(ok) render(); }); return; }
   const nq = norm(splitDose(q)[0]);
   if(POOL_READY){
     const files = shardsForQuery(nq);
     if(files && files.some(f=> !POOL_FILES.has(f.f))){
-      // v0.10.2：先排后台预取（同步置 pending），再 render()——否则首帧算不出
-      // 「partial 且 core 在拉」这个状态，#meta 会漏掉「部分结果」提示。
-      loadShards(files).then(()=>{ ensureCoreInBackground(); render(); })
-        .catch(()=>{ ensureCoreInBackground(); render(); });
+      loadShards(files).then(()=>render()).catch(()=>render());
     }else{
-      ensureCoreInBackground();
       render();
     }
     return;
   }
-  SHARD_P = loadShardedIndex(q).then(()=>{ ensureCoreInBackground(); render(); })
-    .catch(()=> loadIndex().then(ok => { if(ok) render(); }));
+  SHARD_P = loadShardedIndex(q).then(()=>{ render(); })
+    .catch(err => { SHARD_P = null; showSearchLoadError(err); });
 }
 // 结果区事件委托：失败重试 / 加载更多 / 品牌折叠展开 / 换国家。
 out.addEventListener('click', ev => {
   const t = ev.target;
   if(!t || !t.closest) return;
   if(t.closest('[data-retry]')){
-    out.innerHTML = '';
-    loadIndex().then(ok => { if(ok) render(); });
+    retrySearchLoad();
     return;
   }
   if(t.closest('[data-loadmore]')){
@@ -14942,7 +15159,7 @@ out.addEventListener('click', ev => {
     row.innerHTML = `<td colspan="${ncol}" class="detcell">${esc(Tr('a1.loading'))}</td>`;
     tr.parentNode.insertBefore(row, tr.nextSibling);
     detBtn.setAttribute('aria-expanded', 'true');
-    loadDetailBucket(detBucketOf(e)).then(payload => Promise.all([loadMakerMap(), loadExportOnly()]).then(() => {
+    loadDetailBucket(detBucketOf(e), k).then(payload => Promise.all([loadMakerMap(), loadExportOnly()]).then(() => {
       const cell = row.querySelector('.detcell');
       if(cell) cell.innerHTML = detPanelHTML(payload, k, e, Tr);
     }));
@@ -15007,9 +15224,7 @@ ctry.addEventListener('change', ()=>{
   gcEvent('country-' + (ctry.value || 'ALL'));
   updateCtryLabel();
   acClose();
-  // v0.10.2：选了国家/地区就是「要按国家看的聚合视图」，这需要完整 core；
-  // 后台预取被省流/弱网门控时，这里按需加载（HINT_LOADING + 失败重试照旧）。
-  if(ctry.value) ensureIndexOnDemand();
+  // ANTI-1B：换目标国家不再拉整份 core；render() 按当前成分 id 取 xmap 桶并缓存。
   startSearch();
 });
 // v0.11.2（条目 10）：来源市场只过滤候选集（登记库），不触发国家聚合视图。
@@ -25297,6 +25512,135 @@ def encode_shards(entries) -> dict:
     return manifest
 
 
+# ── ANTI-1B：跨国映射轻量桶（按 substance_id 分桶）──────────────────────
+# 目标国视图 / 同成分 / 品牌家族不再为了「找同成分的其它条目」拉整份 core.json
+# （2026-12-22 现测 68.6 MB raw）：改为按成分 id 的 FNV-1a 32 位哈希取 64 桶之一。
+# 每个桶是一份轻量列式 JSON（只含结果行渲染需要的字段，不含 atc/ml/mu 等大列），
+# 客户端 decodeXmapBucket() 解码成和 core 条目同构的对象；多成分条目按每个 vs 成分
+# 分别落入对应桶（同一桶内按 key 去重）。桶选择算法 Python/JS 必须一致（ASCII id）。
+XMAP_BUCKETS = 64
+XMAP_FIELDS = ("x", "xz", "s", "f", "fs", "vs", "v", "c", "t", "n",
+               "g", "gn", "m", "eo", "rl", "sl", "wi", "l", "cu", "db", "nc")
+XMAP_ARRAY_COLS = ("xz", "s", "fs", "vs", "c")
+XMAP_NUM_COLS = ("t", "n", "eo", "nc")
+
+
+def _xmap_hash(s: str) -> int:
+    """FNV-1a 32-bit（UTF-8 字节）；客户端 xmapHash() 复刻同一算法。"""
+    h = 2166136261
+    for b in (s or "").encode("utf-8"):
+        h = ((h ^ b) * 16777619) & 0xFFFFFFFF
+    return h
+
+
+def xmap_bucket_of(sid: str, nb: int = XMAP_BUCKETS) -> int:
+    return _xmap_hash(sid) % nb if sid else 0
+
+
+def _encode_xmap_bucket(rows) -> dict:
+    """一组条目 → 轻量列式桶（客户端 decodeXmapBucket 解码后与 core 条目同构）。"""
+    n = len(rows)
+    d_col: list[str] = []
+    dp_col: list[str] = []
+    for e in rows:
+        k, d = e.get("k") or "", e.get("d") or ""
+        if d == k:
+            d_col.append("")
+            dp_col.append("")
+            continue
+        pat = _d_case_pattern(d, k)
+        if pat is None:
+            d_col.append(d)
+            dp_col.append("")
+        else:
+            d_col.append("")
+            dp_col.append(pat)
+    cols: dict[str, object] = {}
+    for f in XMAP_FIELDS:
+        vals = [e.get(f) for e in rows]
+        if all(v is None or v == "" or v == [] for v in vals):
+            continue
+        if f in XMAP_NUM_COLS:
+            cols[f] = vals
+        elif f in XMAP_ARRAY_COLS:
+            raw = [json.dumps(v, ensure_ascii=False, separators=(",", ":")) for v in vals]
+            uniq = list(dict.fromkeys(raw))
+            pos = {u: i for i, u in enumerate(uniq)}
+            cols[f] = {"d": [json.loads(u) for u in uniq],
+                       "i": [pos[u] for u in raw]}
+        else:
+            uniq = list(dict.fromkeys(vals))
+            pos = {u: i for i, u in enumerate(uniq)}
+            cols[f] = {"d": uniq, "i": [pos[v] for v in vals]}
+    # u（name/ 文件名）和 core 一样由客户端 slugFile(k) 推导，仅异常值稀疏存。
+    unsafe = re.compile(r"[^\S \t\n\r\f\v]|[\U00010000-\U0010FFFF]")
+    ux: list[int] = []
+    uxv_i: list[int] = []
+    uxv_d: list[str] = []
+    for i, e in enumerate(rows):
+        k = e.get("k") or ""
+        u = e.get("u") or ""
+        if unsafe.search(k):
+            if u:
+                uxv_i.append(i)
+                uxv_d.append(u)
+            else:
+                ux.append(i)
+            continue
+        if u == _client_slug(k):
+            continue
+        if not u:
+            ux.append(i)
+        else:
+            uxv_i.append(i)
+            uxv_d.append(u)
+    out: dict[str, object] = {"v": 1, "n": n, "k": [e.get("k") or "" for e in rows],
+                              "d": d_col, "dp": dp_col, "cols": cols}
+    if ux:
+        out["ux"] = ux
+    if uxv_i:
+        out["uxv"] = {"i": uxv_i, "d": uxv_d}
+    return out
+
+
+def encode_xmap(entries) -> dict:
+    """按 substance_id 写 64 桶 + 品牌家族小文件，返回 manifest（含每桶字节数）。"""
+    idx_dir = OUT / "data" / "idx"
+    idx_dir.mkdir(parents=True, exist_ok=True)
+    nb = XMAP_BUCKETS
+    buckets: list[dict[str, dict]] = [{} for _ in range(nb)]
+    for e in entries:
+        sids = e.get("vs") or ([e["v"]] if e.get("v") else [])
+        for sid in sorted({s for s in sids if s}):
+            buckets[xmap_bucket_of(sid, nb)][e["k"]] = e
+    manifest: dict[str, object] = {"v": 1, "nb": nb, "n": len(entries), "buckets": []}
+    bucket_list: list[dict] = []
+    total_bytes = 0
+    for b in range(nb):
+        rows = [buckets[b][k] for k in sorted(buckets[b])]
+        data = json.dumps(_encode_xmap_bucket(rows), ensure_ascii=False,
+                          separators=(",", ":")).encode("utf-8")
+        fn = f"xmap-{b:02d}.json"
+        (idx_dir / fn).write_bytes(data)
+        bucket_list.append({"b": b, "f": "data/idx/" + fn,
+                            "n": len(rows), "bytes": len(data)})
+        total_bytes += len(data)
+    manifest["buckets"] = bucket_list
+    fams: dict[str, list] = {}
+    for e in entries:
+        if e.get("g"):
+            fams.setdefault(e["g"], []).append(e)
+    fam_obj = {"v": 1,
+               "families": {g: _encode_xmap_bucket(sorted(fams[g], key=lambda x: x["k"]))
+                            for g in sorted(fams)}}
+    fam_data = json.dumps(fam_obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    (idx_dir / "xmap-family.json").write_bytes(fam_data)
+    manifest["family"] = {"f": "data/idx/xmap-family.json",
+                          "n": sum(len(v) for v in fams.values()), "bytes": len(fam_data)}
+    manifest["bytes"] = total_bytes + len(fam_data)
+    return manifest
+
+
 def main() -> None:
     global BUILD_V
     # task-14：版本号由输入内容决定（不是时间），必须在写任何产物之前定下来。
@@ -26407,6 +26751,14 @@ def main() -> None:
     print(f"  manifest.json ({shards['shardCount']} shards, "
           f"{shards['shardBytes'] / 1e6:.1f} MB) "
           f"{(OUT / 'data' / 'idx' / 'manifest.json').stat().st_size / 1e3:.1f} KB", flush=True)
+
+    # ANTI-1B：按 substance_id 分桶的轻量跨国映射（目标国视图/同成分/品牌家族按需拉）。
+    xmap = encode_xmap(entries)
+    (OUT / "data" / "idx" / "xmap.json").write_bytes(
+        json.dumps(xmap, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    print(f"  xmap.json  : {xmap['nb']} buckets → {xmap['bytes'] / 1e6:.1f} MB raw "
+          f"(family {xmap['family']['bytes'] / 1e3:.1f} KB; lazy-load per substance bucket)",
+          flush=True)
 
     # A1（v0.5.6）：产品明细桶由 etl/build_detail_buckets.py（index-perf task-58）
     # 预生成到 data/idx/；构建时原样复制到 OUT（懒加载，不进主索引/首屏）。

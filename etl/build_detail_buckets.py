@@ -50,9 +50,19 @@
 输出
 ----
 - `data/idx/detail-<bucket>.json`（51 桶 / 196,211 key 量级；与 build.py `_shard_bucket` 一致）；
+- `data/idx/detail-other-NN.json` + `data/idx/detail-manifest.json`（ANTI-1，见下）；
 - `.tmp/a1-detail/stats.json`：体积/行数/桶分布/编码收益/降级记录；
 - `.tmp/a1-detail/sample_check.json`：抽样 key 的明细与 DB 对拍结果；
-- 旧 `data/idx/detail-*.json` 先清理（只删本脚本产物）。
+- 旧 `data/idx/detail-other.json` 与过期分片先清理（只删本脚本命名空间）。
+
+ANTI-1 分片（2026-12-23）
+-------------------------
+- `other` 桶（Hangul / kana 等）按 key 的 Python 字符串序切成连续闭区间分片
+  `detail-other-00.json`、`detail-other-01.json`…，每片原始字节严格 ≤1,500,000 B；
+  每片保留同一 `v/t/r/s/p` 共享表，`k` 只装该区间 key，全量无漏无重、明细逐 key 等价；
+- `data/idx/detail-manifest.json`：`{"v":1,"buckets":{"other":[{"f","first","last","n","bytes"}]}}`，
+  供客户端按区间二分选一片懒加载；其余桶文件名 `detail-<bucket>.json` 不变；
+- 旧的未拆分 `detail-other.json` 与过期分片由本脚本清理（只清本脚本命名空间）。
 
 用法
 ----
@@ -60,6 +70,7 @@
     python etl/build_detail_buckets.py --max-rows 12   # 上限从 12 起（仍可自动降级）
     python etl/build_detail_buckets.py --no-auto-degrade
     python etl/build_detail_buckets.py --stats-only    # 只算体积，不写文件
+    python etl/build_detail_buckets.py --out-dir .tmp/x --shard-bytes 1500000  # 隔离测试
 
 变更（v0.11.0，2026-11-11）
 --------------------------
@@ -77,6 +88,7 @@ import argparse
 import ast
 import gzip
 import json
+import re
 import sqlite3
 import sys
 import time
@@ -96,6 +108,13 @@ RELEASES = ["none", "IR", "ER", "SR", "DR", "MR", "GITS"]
 ROW_FIELDS = ["product_id", "country", "brand", "pack", "approval_id", "status_idx",
               "status_date", "release_idx", "strength", "mah", "source_url_suffix",
               "source_idx"]
+OTHER_BUCKET = "other"
+OTHER_SHARD_MAX_BYTES = 1_500_000   # ANTI-1：other 单片原始字节硬上限（严格 ≤）
+MANIFEST_FILENAME = "detail-manifest.json"
+MANIFEST_VERSION = 1
+# 只清本脚本命名空间：detail-a.json / detail-digit.json / detail-cjk-a.json /
+# detail-other.json / detail-other-00.json；其它 detail-*.json 一律不碰。
+_SCRIPT_OUTPUT_RE = re.compile(r"detail-(?:[a-z]|digit|cjk-[a-z]|other|other-\d+)\.json")
 _BUCKET_FN = None
 _BUILD_PY = ROOT / "site" / "build.py"
 
@@ -340,43 +359,227 @@ def _common_prefix(strs: list[str]) -> str:
     return lo[:i]
 
 
+def split_other_bucket(kmap: dict[str, list[list]], pref_list: list[str],
+                       src_names: list[str],
+                       max_bytes: int = OTHER_SHARD_MAX_BYTES) -> list[dict]:
+    """ANTI-1：按 key 的 Python 字符串序把 other 切成 ≤max_bytes 的连续区间分片。
+
+    每项：{"first","last","n","rows","bytes","data"}；data 与
+    `json.dumps(payload, ensure_ascii=False, separators=(",", ":"))` 逐字节同构。
+    分片共享同一 v/t/r/s/p，只有 k 是该区间的有序子集。
+    """
+    keys = sorted(kmap)
+    if not keys:
+        return []
+    if max_bytes <= 0:
+        raise ValueError("max_bytes 必须 > 0")
+    header = json.dumps(
+        {"v": 1, "t": STATUSES, "r": RELEASES, "s": src_names, "p": pref_list},
+        ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    head = header[:-1] + b',"k":{'
+    tail = b"}}"
+    frags = [
+        json.dumps(k, ensure_ascii=False, separators=(",", ":")).encode("utf-8") + b":" +
+        json.dumps(kmap[k], ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        for k in keys
+    ]
+    base = len(head) + len(tail)
+    shards: list[dict] = []
+    start = 0
+    rows_n = 0
+    size = base
+
+    def emit(end: int) -> None:
+        data = head + b",".join(frags[start:end]) + tail
+        if len(data) > max_bytes:
+            raise AssertionError(f"分片超限：{len(data)} > {max_bytes}")
+        shards.append({"first": keys[start], "last": keys[end - 1], "n": end - start,
+                       "rows": rows_n, "bytes": len(data), "data": data})
+
+    i = 0
+    n = len(keys)
+    while i < n:
+        add = len(frags[i]) + (1 if i > start else 0)
+        if i == start and size + add > max_bytes:
+            raise ValueError(
+                f"单个 key 的序列化结果超过分片上限 {max_bytes}B：{keys[i]!r}（{size + add}B）")
+        if i > start and size + add > max_bytes:
+            emit(i)
+            start = i
+            size = base
+            rows_n = 0
+            continue
+        size += add
+        rows_n += len(kmap[keys[i]])
+        i += 1
+    emit(n)
+    return shards
+
+
+def _encode_bucket(kmap: dict[str, list[list]], pref_list: list[str],
+                   src_names: list[str]) -> bytes:
+    payload = {"v": 1, "t": STATUSES, "r": RELEASES, "s": src_names,
+               "p": pref_list, "k": {k: kmap[k] for k in sorted(kmap)}}
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
 def encode_buckets(rows_by_key: dict[str, list[list]], prefixes: dict[str, dict[int, str]],
-                   src_names: list[str]) -> tuple[dict[str, bytes], dict]:
-    """key → 桶文件 bytes；返回 {bucket: bytes} + 明细统计。"""
+                   src_names: list[str], max_other_bytes: int = OTHER_SHARD_MAX_BYTES
+                   ) -> tuple[dict[str, bytes], dict]:
+    """key → 输出文件 bytes（filename → bytes；other 按 key 区间拆片）+ 明细统计。"""
     per_bucket: dict[str, dict[str, list[list]]] = defaultdict(dict)
     for key, rows in rows_by_key.items():
         per_bucket[bucket_of(key)][key] = rows
     out: dict[str, bytes] = {}
     sizes = []
+    other_shards: list[dict] = []
     for b, kmap in sorted(per_bucket.items()):
         pref_list = [""] * len(src_names)
         for sidx, p in prefixes.get(b, {}).items():
             pref_list[sidx] = p
-        payload = {
-            "v": 1,
-            "t": STATUSES,
-            "r": RELEASES,
-            "s": src_names,
-            "p": pref_list,
-            "k": {k: kmap[k] for k in sorted(kmap)},
-        }
-        data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-        out[b] = data
+        if b == OTHER_BUCKET:
+            shards = split_other_bucket(kmap, pref_list, src_names, max_other_bytes)
+            width = max(2, len(str(max(0, len(shards) - 1))))
+            for i, sh in enumerate(shards):
+                fname = f"detail-other-{i:0{width}d}.json"
+                out[fname] = sh["data"]
+                other_shards.append({"file": fname, "first": sh["first"], "last": sh["last"],
+                                     "n": sh["n"], "rows": sh["rows"], "bytes": sh["bytes"]})
+                sizes.append({"bucket": b, "shard": fname, "keys": sh["n"], "rows": sh["rows"],
+                              "raw": sh["bytes"],
+                              "gzip": len(gzip.compress(sh["data"], 9, mtime=0)),
+                              "first": sh["first"], "last": sh["last"]})
+            continue
+        data = _encode_bucket(kmap, pref_list, src_names)
+        fname = f"detail-{b}.json"
+        out[fname] = data
         sizes.append({"bucket": b, "keys": len(kmap), "rows": sum(len(v) for v in kmap.values()),
                       "raw": len(data), "gzip": len(gzip.compress(data, 9, mtime=0))})
-    return out, {"buckets": sizes}
+    return out, {"buckets": sizes, "other_shards": other_shards}
+
+
+def manifest_ref(out_dir: Path, filename: str) -> str:
+    """manifest 的 f：相对仓库根的 POSIX 路径（默认 data/idx/detail-other-NN.json）。"""
+    try:
+        return (out_dir / filename).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return f"data/idx/{filename}"
+
+
+def build_manifest(out_dir: Path, other_shards: list[dict]) -> dict:
+    """ANTI-1：detail 分片 manifest（v1，条目顺序 = key 升序）。"""
+    entries = [{"f": manifest_ref(out_dir, sh["file"]), "first": sh["first"],
+                "last": sh["last"], "n": sh["n"], "bytes": sh["bytes"]}
+               for sh in other_shards]
+    return {"v": MANIFEST_VERSION, "buckets": {OTHER_BUCKET: entries}}
+
+
+def verify_other_shards(rows_by_key: dict[str, list[list]],
+                        prefixes: dict[str, dict[int, str]], src_names: list[str],
+                        files: dict[str, bytes], other_shards: list[dict],
+                        max_bytes: int) -> dict:
+    """ANTI-1 自检：字节上限 / 共享表 / 区间有序连续 / 覆盖无漏无重 / 明细逐 key 等价。"""
+    errors: list[str] = []
+    expected_keys = sorted(k for k in rows_by_key if bucket_of(k) == OTHER_BUCKET)
+    pref_list = [""] * len(src_names)
+    for sidx, p in prefixes.get(OTHER_BUCKET, {}).items():
+        pref_list[sidx] = p
+    seen: list[str] = []
+    prev_last: str | None = None
+    total_rows = 0
+    max_seen = 0
+    total_bytes = 0
+    for sh in other_shards:
+        fname = sh["file"]
+        data = files.get(fname)
+        if data is None:
+            errors.append(f"缺分片文件 {fname}")
+            continue
+        total_bytes += len(data)
+        max_seen = max(max_seen, len(data))
+        if len(data) > max_bytes:
+            errors.append(f"{fname} 超过上限：{len(data)} > {max_bytes}")
+        if len(data) != sh["bytes"]:
+            errors.append(f"{fname} 的 bytes 与清单记录不符")
+        try:
+            payload = json.loads(data.decode("utf-8"))
+        except Exception as exc:
+            errors.append(f"{fname} 不是合法 JSON：{exc!r}")
+            continue
+        if (payload.get("v") != 1 or payload.get("t") != STATUSES
+                or payload.get("r") != RELEASES or payload.get("s") != src_names
+                or payload.get("p") != pref_list):
+            errors.append(f"{fname} 的 v/t/r/s/p 与预期共享表不一致")
+        kmap = payload.get("k")
+        if not isinstance(kmap, dict):
+            errors.append(f"{fname} 缺 k 映射")
+            continue
+        ks = list(kmap)
+        if ks != sorted(ks):
+            errors.append(f"{fname} 的 key 未按 Python 字符串序升序")
+        if len(ks) != sh["n"] or not ks:
+            errors.append(f"{fname} 的 n 不符或为空（{len(ks)} vs {sh['n']}）")
+            continue
+        if ks[0] != sh["first"] or ks[-1] != sh["last"]:
+            errors.append(f"{fname} 的 first/last 与 k 首尾不符")
+        if prev_last is not None and not prev_last < ks[0]:
+            errors.append(f"{fname} 与上一片区间不连续或重叠")
+        prev_last = ks[-1]
+        bad = next((k for k in ks if kmap[k] != rows_by_key.get(k)), None)
+        if bad is not None:
+            errors.append(f"{fname} 的 key {bad!r} 明细与生成的 rows 不等价")
+        seen.extend(ks)
+        total_rows += sum(len(v) for v in kmap.values())
+    set_seen = set(seen)
+    set_exp = set(expected_keys)
+    if seen != expected_keys:
+        errors.append(
+            f"key 覆盖不符：分片 {len(seen)}（去重 {len(set_seen)}）/ 预期 {len(expected_keys)}；"
+            f"漏 {len(set_exp - set_seen)}；多 {len(set_seen - set_exp)}；"
+            f"重复 {len(seen) - len(set_seen)}")
+    exp_rows = sum(len(rows_by_key[k]) for k in expected_keys)
+    if total_rows != exp_rows:
+        errors.append(f"行数不符：分片 {total_rows} / 预期 {exp_rows}")
+    return {"all_ok": not errors, "shards": len(other_shards), "keys": len(seen),
+            "unique_keys": len(set_seen), "expected_keys": len(expected_keys),
+            "rows": total_rows, "expected_rows": exp_rows,
+            "max_shard_bytes": max_seen, "total_bytes": total_bytes,
+            "max_bytes_limit": max_bytes, "errors": errors[:20]}
+
+
+def _payload_for_key(bucket: str, key: str, files: dict[str, bytes]) -> dict | None:
+    """按桶名找包含 key 的 payload（other 可能有多片）。"""
+    if bucket == OTHER_BUCKET:
+        names = sorted(n for n in files if n.startswith("detail-other-") and n.endswith(".json"))
+    else:
+        names = [f"detail-{bucket}.json"]
+    for name in names:
+        data = files.get(name)
+        if data is None:
+            continue
+        payload = json.loads(data.decode("utf-8"))
+        if key in payload.get("k", {}):
+            return payload
+    return None
 
 
 def sample_check(conn: sqlite3.Connection, rows_by_key: dict[str, list[list]],
                  prefixes: dict[str, dict[int, str]], src_names: list[str],
                  bucket_files: dict[str, bytes]) -> dict:
-    """抽 3 个不同桶的 key：重建行（url/status/release/source）并与 DB 对拍。"""
+    """抽 3 个不同桶的 key（有 other 时必抽其一）：重建行并与 DB 对拍。"""
     by_bucket: dict[str, str] = {}
     for key in rows_by_key:
         by_bucket.setdefault(bucket_of(key), key)
+    picked = list(by_bucket.items())[:3]
+    if OTHER_BUCKET in by_bucket and OTHER_BUCKET not in dict(picked):
+        picked[-1] = (OTHER_BUCKET, by_bucket[OTHER_BUCKET])
     samples = []
-    for b, key in list(by_bucket.items())[:3]:
-        payload = json.loads(bucket_files[b].decode("utf-8"))
+    for b, key in picked:
+        payload = _payload_for_key(b, key, bucket_files)
+        if payload is None:
+            samples.append({"bucket": b, "key": key, "ok": False,
+                            "error": "找不到包含该 key 的详情文件"})
+            continue
         rows = payload["k"][key]
         recs = []
         ok = True
@@ -402,6 +605,23 @@ def sample_check(conn: sqlite3.Connection, rows_by_key: dict[str, list[list]],
     return {"samples": samples, "all_ok": all(s["ok"] for s in samples)}
 
 
+def write_outputs(out_dir: Path, files: dict[str, bytes], manifest: dict) -> list[str]:
+    """写详情桶/分片 + manifest；清理本脚本命名空间里过期的旧文件。"""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name in sorted(files):
+        (out_dir / name).write_bytes(files[name])
+    manifest_bytes = json.dumps(manifest, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    (out_dir / MANIFEST_FILENAME).write_bytes(manifest_bytes)
+    removed: list[str] = []
+    for old in out_dir.glob("detail-*.json"):
+        if old.name == MANIFEST_FILENAME or old.name in files:
+            continue
+        if _SCRIPT_OUTPUT_RE.fullmatch(old.name):
+            old.unlink()
+            removed.append(old.name)
+    return removed
+
+
 # ---------------------------------------------------------------- 主流程
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="A1 产品详情桶生成（data/idx/detail-*.json）")
@@ -410,7 +630,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-auto-degrade", action="store_true", help="超预算也不降级（只报告）")
     ap.add_argument("--stats-only", action="store_true", help="只算体积，不写输出文件")
     ap.add_argument("--limit-keys", type=int, default=0, help="只取前 N 个 key（调试）")
+    ap.add_argument("--out-dir", type=Path, default=OUT_DIR,
+                    help="输出目录（默认 data/idx；隔离测试用）")
+    ap.add_argument("--shard-bytes", type=int, default=OTHER_SHARD_MAX_BYTES,
+                    help=f"detail-other 单片原始字节上限（默认 {OTHER_SHARD_MAX_BYTES:,}）")
     args = ap.parse_args(argv)
+    if args.shard_bytes <= 0:
+        ap.error("--shard-bytes 必须 > 0")
+    out_dir = args.out_dir.resolve()
 
     global _BUCKET_FN
     _BUCKET_FN, bucket_src = load_shard_bucket()
@@ -446,20 +673,25 @@ def main(argv: list[str] | None = None) -> int:
     for cap in caps:
         rows_by_key, src_names = build_rows(conn, key_set, brands, strengths, cap)
         prefixes, url_stats = compress_urls(rows_by_key, len(src_names))
-        files, enc = encode_buckets(rows_by_key, prefixes, src_names)
+        files, enc = encode_buckets(rows_by_key, prefixes, src_names, args.shard_bytes)
         raw = sum(len(v) for v in files.values())
         gz = sum(len(gzip.compress(v, 9, mtime=0)) for v in files.values())
         rows = sum(len(v) for v in rows_by_key.values())
+        logical_buckets = len({x["bucket"] for x in enc["buckets"]})
         cand = {
             "max_rows": cap, "keys_out": len(rows_by_key), "rows": rows,
-            "buckets": len(files), "raw_bytes": raw, "gzip_bytes": gz,
+            "buckets": logical_buckets, "files": len(files),
+            "other_shards": len(enc["other_shards"]),
+            "raw_bytes": raw, "gzip_bytes": gz,
             "fits": raw <= RAW_BUDGET and gz <= GZ_BUDGET,
             "url_chars_total": url_stats["url_chars_total"],
             "url_prefix_saved": url_stats["url_prefix_saved"],
             "avg_row_bytes": round(raw / max(1, rows), 1),
         }
         base["candidates"].append(cand)
-        print(f"  cap={cap}: keys={len(rows_by_key):,} rows={rows:,} buckets={len(files)} "
+        print(f"  cap={cap}: keys={len(rows_by_key):,} rows={rows:,} "
+              f"buckets={logical_buckets} files={len(files)} "
+              f"other_shards={len(enc['other_shards'])} "
               f"raw={raw/1e6:.1f}MB gz={gz/1e6:.1f}MB fits={cand['fits']}")
         if chosen is None and cand["fits"]:
             chosen = (cap, rows_by_key, prefixes, src_names, files, enc, cand)
@@ -472,11 +704,14 @@ def main(argv: list[str] | None = None) -> int:
         cap = caps[-1]
         rows_by_key, src_names = build_rows(conn, key_set, brands, strengths, cap)
         prefixes, url_stats = compress_urls(rows_by_key, len(src_names))
-        files, enc = encode_buckets(rows_by_key, prefixes, src_names)
+        files, enc = encode_buckets(rows_by_key, prefixes, src_names, args.shard_bytes)
         raw = sum(len(v) for v in files.values())
         gz = sum(len(gzip.compress(v, 9, mtime=0)) for v in files.values())
+        logical_buckets = len({x["bucket"] for x in enc["buckets"]})
         cand = {"max_rows": cap, "keys_out": len(rows_by_key),
-                "rows": sum(len(v) for v in rows_by_key.values()), "buckets": len(files),
+                "rows": sum(len(v) for v in rows_by_key.values()),
+                "buckets": logical_buckets, "files": len(files),
+                "other_shards": len(enc["other_shards"]),
                 "raw_bytes": raw, "gzip_bytes": gz, "fits": False,
                 "url_chars_total": url_stats["url_chars_total"],
                 "url_prefix_saved": url_stats["url_prefix_saved"],
@@ -484,39 +719,67 @@ def main(argv: list[str] | None = None) -> int:
         chosen = (cap, rows_by_key, prefixes, src_names, files, enc, cand)
 
     cap, rows_by_key, prefixes, src_names, files, enc, cand = chosen
+    manifest = build_manifest(out_dir, enc["other_shards"])
+    manifest_bytes = len(json.dumps(manifest, ensure_ascii=False,
+                                    separators=(",", ":")).encode("utf-8"))
+    sample = sample_check(conn, rows_by_key, prefixes, src_names, files)
+    other_check = verify_other_shards(rows_by_key, prefixes, src_names, files,
+                                      enc["other_shards"], args.shard_bytes)
+    conn.close()
+
+    logical_buckets = len({x["bucket"] for x in enc["buckets"]})
     stats = dict(base)
     stats.update({
         "max_rows": cap,
         "degraded": cap != args.max_rows,
         "degraded_from": args.max_rows if cap != args.max_rows else None,
         "chosen": cand,
-        "buckets_written": len(files),
+        "buckets_written": logical_buckets,
+        "files_written": len(files),
         "bucket_sizes": sorted(enc["buckets"], key=lambda x: -x["raw"]),
         "url_encoding": {"total_chars": cand["url_chars_total"],
                           "prefix_saved": cand["url_prefix_saved"],
                           "saved_pct": round(100 * cand["url_prefix_saved"] /
                                              max(1, cand["url_chars_total"]), 1)},
+        "other_shards": {
+            "count": len(enc["other_shards"]),
+            "keys": sum(sh["n"] for sh in enc["other_shards"]),
+            "rows": sum(sh["rows"] for sh in enc["other_shards"]),
+            "total_bytes": sum(sh["bytes"] for sh in enc["other_shards"]),
+            "max_bytes": max((sh["bytes"] for sh in enc["other_shards"]), default=0),
+            "limit_bytes": args.shard_bytes,
+            "manifest": MANIFEST_FILENAME,
+            "manifest_bytes": manifest_bytes,
+        },
+        "other_shards_check": other_check,
+        "manifest": manifest,
+        "sample_check": sample,
     })
-    stats["sample_check"] = sample_check(conn, rows_by_key, prefixes, src_names, files)
-    conn.close()
 
     if not args.stats_only:
-        OUT_DIR.mkdir(parents=True, exist_ok=True)
-        for old in OUT_DIR.glob("detail-*.json"):
-            old.unlink()
-        for b, data in sorted(files.items()):
-            (OUT_DIR / f"detail-{b}.json").write_bytes(data)
-        print(f"写文件：{len(files)} 个桶 → {OUT_DIR.relative_to(ROOT)}")
+        removed = write_outputs(out_dir, files, manifest)
+        try:
+            disp = out_dir.relative_to(ROOT)
+        except ValueError:
+            disp = out_dir
+        print(f"写文件：{len(files)} 个详情文件 + {MANIFEST_FILENAME} → {disp}；"
+              f"清理过期旧产物 {len(removed)} 个")
     WORK.mkdir(parents=True, exist_ok=True)
     (WORK / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1),
                                      encoding="utf-8")
     (WORK / "sample_check.json").write_text(
         json.dumps(stats["sample_check"], ensure_ascii=False, indent=1), encoding="utf-8")
+    (WORK / "other_shards_check.json").write_text(
+        json.dumps(other_check, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"raw={cand['raw_bytes']/1e6:.2f}MB gz={cand['gzip_bytes']/1e6:.2f}MB "
           f"rows={cand['rows']:,} keys={cand['keys_out']:,} buckets={cand['buckets']} "
-          f"cap={cap} degraded={stats['degraded']} sample_ok={stats['sample_check']['all_ok']}")
+          f"files={cand['files']} other_shards={cand['other_shards']} "
+          f"max_shard={stats['other_shards']['max_bytes']:,}B "
+          f"cap={cap} degraded={stats['degraded']} "
+          f"sample_ok={stats['sample_check']['all_ok']} "
+          f"shards_ok={other_check['all_ok']}")
     print(f"统计：{(WORK / 'stats.json').relative_to(ROOT)}")
-    return 0 if stats["sample_check"]["all_ok"] else 1
+    return 0 if stats["sample_check"]["all_ok"] and other_check["all_ok"] else 1
 
 
 if __name__ == "__main__":

@@ -47,7 +47,9 @@ plavix 首行是 `Clopidogrel + Clopidogrel Hydrogen Sulfate`（有的市场登�
     0 = 全部通过，或 SKIP（找不到本机 Chrome / `site/dist` 不存在 / 浏览器·CDP 起不来 ——
         照 `ui_surface_check.py` 的惯例，环境缺失不判红）；词表漂移默认只 WARN，不影响退出码；
     1 = 有 FAIL（打印「哪条查询、哪一项、期望什么、实测什么」；`--strict-words` 时词表漂移也算）；
-    2 = 采集异常（core 索引等不到 / 页面没有结果表 / CDP 中途掉线）—— 不是排序结论，需重跑。
+    2 = 采集异常（检索索引等不到 / 页面没有结果表 / CDP 中途掉线）—— 不是排序结论，需重跑。
+        普通路径就绪 = 分片稳定态（POOL_READY && !IDX_P，且当前查询所需分片已加载）；
+        ?legacy=1 路径就绪 = core 解码完成（IDX_READY）。
 
 用法
 ----
@@ -59,6 +61,7 @@ plavix 首行是 `Clopidogrel + Clopidogrel Hydrogen Sulfate`（有的市场登�
     python deploy/ui_sort_smoke.py --no-rules                         # 只跑数据层
     python deploy/ui_sort_smoke.py --strict-words                     # 两端去盐词表不一致也判红
     python deploy/ui_sort_smoke.py --deep-link                        # 数据层每条查询各自导航（慢，排查用）
+    python deploy/ui_sort_smoke.py --legacy                           # 用 ?legacy=1 旧完整索引路径跑（兼容验证）
     python deploy/ui_sort_smoke.py --override index.html=.tmp/x.html   # 用补丁页验证「门禁会不会红」
     python deploy/ui_sort_smoke.py --json .tmp/q10/ui-sort.json       # 结果落 JSON（留证）
     python deploy/ui_sort_smoke.py --list                             # 只列查询集，不跑
@@ -218,6 +221,44 @@ RULE_PROBE_JS = r"""(function(cases){
   })});
 })(%s)"""
 
+# 检索索引就绪态：普通路径看分片稳定态（POOL_READY 且 !IDX_P，并且当前查询所需
+# 分片都在 POOL_FILES 里——避免同页连续提交首字母不同的查询时，POOL_READY 还是上一题
+# 留下的 true、读过尚未刷新的旧结果）；?legacy=1（LEGACY 为真）仍等 core 解码完成。
+READY_STATE_JS = r"""(function(){
+  var out = {
+    idx_ready: (typeof IDX_READY !== 'undefined') ? IDX_READY === true : null,
+    pool_ready: (typeof POOL_READY !== 'undefined') ? POOL_READY === true : null,
+    idx_pending: (typeof IDX_P !== 'undefined') ? !!IDX_P : null,
+    legacy: (typeof LEGACY !== 'undefined') ? !!LEGACY : null,
+    manifest_ready: (typeof MANIFEST !== 'undefined' && !!MANIFEST),
+    ready: false, mode: '', missing_shards: [], query: ''
+  };
+  try {
+    var box = document.getElementById('q');
+    out.query = box ? String(box.value || '').trim() : '';
+    if (out.idx_ready) { out.ready = true; out.mode = 'core'; return out; }
+    if (out.legacy) { out.mode = 'legacy-wait-core'; return out; }
+    if (!out.pool_ready) { out.mode = 'wait-pool'; return out; }
+    if (out.idx_pending) { out.mode = 'wait-core-pending'; return out; }
+    if (!out.manifest_ready) { out.mode = 'wait-manifest'; return out; }
+    if (out.query && typeof norm === 'function' && typeof splitDose === 'function'
+        && typeof shardsForQuery === 'function') {
+      var files = shardsForQuery(norm(splitDose(out.query)[0]));
+      if (files) for (var i = 0; i < files.length; i++) {
+        if (typeof POOL_FILES === 'undefined' || !POOL_FILES.has(files[i].f))
+          out.missing_shards.push(files[i].f);
+      }
+      if (out.missing_shards.length) { out.mode = 'wait-shards'; return out; }
+    }
+    out.ready = true; out.mode = 'shard';
+  } catch (e) {
+    out.mode = 'error'; out.error = String((e && e.message) || e);
+  }
+  return out;
+})()"""
+
+READY_JS = READY_STATE_JS + ".ready"
+
 # 数据层探针：普通名字查询走扁平表（`flatTableHTML`），一行 = 一个名字 key；
 # 行序就是 hits 排序后的顺序（`g3PreferBase` 在 render() 里刚换过位）。
 PROBE_JS = r"""(function(){
@@ -235,19 +276,25 @@ PROBE_JS = r"""(function(){
   var meta = document.getElementById('meta');
   var h1 = document.getElementById('h1');
   var q = document.getElementById('q');
+  var st = """ + READY_STATE_JS + r""";
   return JSON.stringify({
     rows: rows.length,
     all: all.slice(0, 40),
     meta: txt(meta).slice(0, 140),
     h1: txt(h1),
     box: q ? String(q.value || '') : '',
-    idx_ready: (typeof IDX_READY !== 'undefined') ? IDX_READY : null,
+    ready: st.ready,
+    ready_mode: st.mode,
+    pool_ready: st.pool_ready,
+    idx_ready: st.idx_ready,
+    idx_pending: st.idx_pending,
+    legacy: st.legacy,
+    manifest_ready: st.manifest_ready,
+    missing_shards: st.missing_shards,
+    ready_error: st.error || '',
     idx_len: (typeof IDX !== 'undefined' && IDX) ? IDX.length : null
   });
 })()"""
-
-# core 索引是否已解码完成（`let IDX_READY` 是脚本顶层词法变量，Runtime.evaluate 里能按名访问）。
-READY_JS = "typeof IDX_READY !== 'undefined' && IDX_READY === true"
 
 # ③ 词表一致性：页面里的 `G3_SALT_WORDS`（客户端去盐词表）与 lib/search.py 的 `SALT_WORDS` 比。
 WORDLIST_JS = ("JSON.stringify(typeof G3_SALT_WORDS !== 'undefined' ? G3_SALT_WORDS : null)")
@@ -481,42 +528,80 @@ def validate_rows(case: dict, rows: list[dict]) -> dict:
     }
 
 
+def readiness_error_detail(p: dict, index_timeout: float) -> str:
+    """未就绪时给出准确原因（分片路径 / legacy / core 仍在加载），不再一律怪 IDX_READY。"""
+    if p.get("legacy"):
+        return (f"legacy 模式 core 索引 {index_timeout:.0f}s 内没就绪"
+                f"（IDX_READY 仍为假；POOL_READY={p.get('pool_ready')}）—— "
+                "采集异常，不是排序结论")
+    if p.get("idx_pending"):
+        return (f"检索索引 {index_timeout:.0f}s 内没就绪：显式完整索引仍在加载"
+                "（IDX_P 未结束，IDX_READY 仍为假）—— 采集异常，不是排序结论")
+    if not p.get("pool_ready"):
+        state = (f"POOL_READY={p.get('pool_ready')}，IDX_READY={p.get('idx_ready')}"
+                 + ("，MANIFEST 未就绪" if not p.get("manifest_ready") else ""))
+        return (f"普通分片路径 {index_timeout:.0f}s 内没就绪（{state}；"
+                "等 POOL_READY 且 !IDX_P）—— 采集异常，不是排序结论")
+    if p.get("missing_shards"):
+        ms = p["missing_shards"]
+        shown = "、".join(str(x) for x in ms[:4]) + ("…" if len(ms) > 4 else "")
+        return (f"普通分片路径 {index_timeout:.0f}s 内没就绪：当前查询所需分片未进入 POOL_FILES"
+                f"（{shown}）—— 采集异常，不是排序结论")
+    if not p.get("manifest_ready"):
+        return ("普通分片路径等不到就绪：POOL_READY 为真但 MANIFEST 未就绪"
+                " —— 采集异常，不是排序结论")
+    return (f"检索索引 {index_timeout:.0f}s 内没就绪（ready_mode={p.get('ready_mode') or '未知'}；"
+            "普通分片路径应为 POOL_READY && !IDX_P，legacy 应为 IDX_READY）"
+            "—— 采集异常，不是排序结论")
+
+
 def check_case(cdp: CDP, base: str, case: dict, *, deep_link: bool,
-               index_timeout: float) -> dict:
-    """跑一条查询：打开页面（或页内提交）→ 等 core 就绪 → 读行 → 断言。"""
+               index_timeout: float, legacy: bool = False) -> dict:
+    """跑一条查询：打开页面（或页内提交）→ 等检索索引就绪（分片稳定态或 legacy core）→ 读行 → 断言。"""
     started = time.time()
     q = case["q"]
+    suffix = "&legacy=1" if legacy else ""
     if deep_link:
-        goto(cdp, f"{base}index.html?q={quote(q)}&lang=en")
-        wait_for(cdp, READY_JS, index_timeout)
+        goto(cdp, f"{base}index.html?q={quote(q)}&lang=en{suffix}")
+        ready_ok = wait_for(cdp, READY_JS, index_timeout)
     else:
         mode = cdp.eval(SUBMIT_JS + f"({json.dumps(q)})")
         if mode == "NO_INPUT":
             raise RuntimeError("页面上没有 #q（不是首页结构？）")
-        # 首次搜索才会拉 core；分片阶段的「部分结果」不算，等 IDX_READY 再读。
-        wait_for(cdp, READY_JS, index_timeout)
+        # 普通路径等分片稳定态（POOL_READY 且 !IDX_P，当前查询所需分片已进 POOL_FILES）；
+        # ?legacy=1 仍等 core 解码完成（IDX_READY）。不再一律等 90s core。
+        ready_ok = wait_for(cdp, READY_JS, index_timeout)
     has_rows = wait_for(
         cdp,
         "document.querySelectorAll('#reswrap table.res.rows tbody tr.br').length > 0 "
         f"&& (document.getElementById('q')||{{}}).value === {json.dumps(q)}",
-        40)
-    time.sleep(0.2)                       # core 到位后那次 render() 收尾
-    p = probe(cdp) if has_rows else {}
+        40) if ready_ok else False
+    if has_rows:
+        time.sleep(0.2)                   # render() 收尾（xmap/警示等二次绘制）
+    try:
+        p = probe(cdp)
+    except Exception:                     # noqa: BLE001 —— 页面异常时错误提示仍要尽量准确
+        p = {}
     rows = p.get("all") or []
     rec = {
         "q": q, "kind": case["kind"], "expect_first": case["first"],
         "rows": p.get("rows", 0), "top": rows[:6], "all_rows": rows,
         "meta": p.get("meta", ""), "h1": p.get("h1", ""), "idx_len": p.get("idx_len"),
+        "ready_mode": p.get("ready_mode", ""), "pool_ready": p.get("pool_ready"),
+        "idx_ready": p.get("idx_ready"), "idx_pending": p.get("idx_pending"),
+        "legacy": p.get("legacy"), "missing_shards": p.get("missing_shards") or [],
         "elapsed_s": round(time.time() - started, 2), "note": case.get("note", ""),
     }
-    if not p.get("idx_ready"):
+    if not p.get("ready"):
         rec.update({"status": "ERROR", "ok": False, "checks": [], "warnings": [],
-                    "detail": f"core 索引 {index_timeout:.0f}s 内没就绪（IDX_READY 仍为假）—— "
-                              "采集异常，不是排序结论"})
+                    "detail": readiness_error_detail(p, index_timeout)})
     elif not rows:
         rec.update({"status": "ERROR", "ok": False, "checks": [], "warnings": [],
                     "detail": "页面上没有结果表（`#reswrap table.res.rows tbody tr.br` 为空）；"
-                              f"#meta={p.get('meta')!r}、h1={p.get('h1')!r}"})
+                              f"#meta={p.get('meta')!r}、h1={p.get('h1')!r}、"
+                              f"ready_mode={p.get('ready_mode')!r}、"
+                              f"pool_ready={p.get('pool_ready')!r}、"
+                              f"idx_ready={p.get('idx_ready')!r}"})
     else:
         res = validate_rows(case, rows)
         rec.update({"status": res["status"], "ok": res["status"] == "PASS",
@@ -528,7 +613,7 @@ def check_case(cdp: CDP, base: str, case: dict, *, deep_link: bool,
 # ── 主流程 ─────────────────────────────────────────────────────────────────
 def run(dist: Path | None, base_url: str | None, browsers: list[Path],
         cases: list[dict], *, deep_link: bool, index_timeout: float, rules: bool,
-        overrides: dict[str, Path] | None) -> dict:
+        overrides: dict[str, Path] | None, legacy: bool = False) -> dict:
     site = Site(dist, overrides) if dist is not None else None
     srv = site.start(0) if site is not None else None
     base = (f"http://127.0.0.1:{srv.server_address[1]}/" if srv is not None
@@ -537,7 +622,7 @@ def run(dist: Path | None, base_url: str | None, browsers: list[Path],
         base += "/"
 
     out: dict = {"dist": str(dist) if dist else None, "base": base, "browser": None,
-                 "rules": [], "cases": [], "unavailable": None,
+                 "rules": [], "cases": [], "unavailable": None, "legacy": bool(legacy),
                  "overrides": {k: str(v) for k, v in (overrides or {}).items()},
                  "generated": time.strftime("%Y-%m-%dT%H:%M:%S")}
     state: dict = {"proc": None, "cdp": None, "profile": None}
@@ -565,7 +650,7 @@ def run(dist: Path | None, base_url: str | None, browsers: list[Path],
         cdp.call("Emulation.setDeviceMetricsOverride", width=1280, height=900,
                  deviceScaleFactor=1, mobile=False)
         if not deep_link:                    # 只加载一次首页，后面都走页内提交（快 8 倍）
-            goto(cdp, base + "index.html?lang=en")
+            goto(cdp, base + "index.html?lang=en" + ("&legacy=1" if legacy else ""))
         if rules:
             print("\n== ① 规则层：直接调页面里的 g3PreferBase()（合成用例，不依赖数据）")
             try:
@@ -596,12 +681,14 @@ def run(dist: Path | None, base_url: str | None, browsers: list[Path],
             print(f"\n== q={case['q']}（{case['kind']}）{case['note']}")
             try:
                 rec = check_case(cdp, base, case, deep_link=deep_link,
-                                 index_timeout=index_timeout)
+                                 index_timeout=index_timeout, legacy=legacy)
             except Exception as exc:         # noqa: BLE001 —— 中途掉线也别把整轮丢掉
                 rec = {"q": case["q"], "kind": case["kind"], "expect_first": case["first"],
                        "status": "ERROR", "ok": False, "checks": [], "warnings": [],
                        "rows": 0, "top": [], "all_rows": [], "meta": "", "h1": "",
-                       "idx_len": None, "elapsed_s": 0.0, "note": case.get("note", ""),
+                       "idx_len": None, "ready_mode": "", "pool_ready": None,
+                       "idx_ready": None, "idx_pending": None, "legacy": legacy,
+                       "missing_shards": [], "elapsed_s": 0.0, "note": case.get("note", ""),
                        "detail": f"采集异常（CDP 求值失败）：{str(exc)[:200]}"}
             out["cases"].append(rec)
             flag = {"PASS": "PASS", "FAIL": "FAIL", "ERROR": "ERR "}[rec["status"]]
@@ -681,7 +768,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dist", default=str(DEFAULT_DIST), help="产物目录（默认 site/dist）")
     ap.add_argument("--base-url", default=None, help="改用已起的服务（给了就不起内置服务）")
     ap.add_argument("--only", default=None, help="只跑这些数据层查询（逗号分隔，如 plavix,tylenol）")
-    ap.add_argument("--no-data", action="store_true", help="只跑规则层（秒级，不拉 core 索引）")
+    ap.add_argument("--no-data", action="store_true", help="只跑规则层（秒级，不检索）")
     ap.add_argument("--no-rules", action="store_true", help="只跑数据层")
     ap.add_argument("--strict-words", action="store_true",
                     help="词表不一致也判红（默认只 WARN；对齐词表归 site/build.py 负责工位）")
@@ -691,7 +778,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="用补丁页验证门禁会不会红（如 index.html=.tmp/x.html）；正式验收别用")
     ap.add_argument("--json", default=None, help="结果 JSON 落盘路径")
     ap.add_argument("--index-timeout", type=float, default=90.0,
-                    help="等 core 索引解码完成的上限秒数（默认 90）")
+                    help="等检索索引就绪（分片稳定态或 legacy core 解码完成）的上限秒数（默认 90）")
+    ap.add_argument("--legacy", action="store_true",
+                    help="用 ?legacy=1 旧完整索引路径验证（兼容性检查；普通默认走分片稳定态）")
     ap.add_argument("--list", action="store_true", help="只列查询集，不跑")
     args = ap.parse_args(argv)
 
@@ -744,10 +833,11 @@ def main(argv: list[str] | None = None) -> int:
     print(f"== 客户端排序冒烟 == dist={dist or '(用 --base-url)'} "
           f"浏览器候选={[p.name for p in browsers]} "
           f"规则 {0 if args.no_rules else len(RULE_CASES)} 条 / 数据 {len(cases)} 条 "
-          f"模式={'deep-link' if args.deep_link else 'page-submit'}")
+          f"模式={'deep-link' if args.deep_link else 'page-submit'}"
+          + (" + ?legacy=1" if args.legacy else ""))
     out = run(dist, base_url, browsers, cases, deep_link=args.deep_link,
               index_timeout=args.index_timeout, rules=not args.no_rules,
-              overrides=overrides or None)
+              overrides=overrides or None, legacy=args.legacy)
     out["elapsed_s"] = round(time.time() - started, 1)
     out["salt_words_drift"] = drift
     if args.json:
