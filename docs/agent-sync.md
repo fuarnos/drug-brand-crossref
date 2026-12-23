@@ -2,19 +2,19 @@
 
 > **只读快照，不是真相源。** 供 DSH 其他会话、工位及其他 AI 工具共用。
 > 待办 → [docs/谷段需求队列.md](谷段需求队列.md)；规则 → [AGENTS.md](../AGENTS.md)；版本 → [CHANGELOG.md](../CHANGELOG.md) 第一节；数字 → 现查 `data/drugs.db`。
-> 冲突以真相源为准，快照会过期。快照时点：**2026-12-22 06:27（北京，收尾 + 上海申请关闭）**。维护：谷段交付会话收尾。
+> 冲突以真相源为准，快照会过期。快照时点：**2026-12-23 08:20（北京，谷段收尾）**。维护：谷段交付会话收尾。
 
 ## 1. 当前状态快照
 
 | 项 | 值 | 来源 / 现查 |
 |---|---|---|
-| 线上版本 | **v1.2.19** — 2026-12-22（数据证据卡 + 搜索命中依据可点开 / 首屏恢复 + 静态产品页资源修复；tag `v1.2.19` → `8d9bb5737de` / Release `491932935`） | [`CHANGELOG.md`](../CHANGELOG.md) 第一节 `## v1.2.19 — 2026-12-22`；`reports/2026-12-22-v1219-release.md` |
-| 数据 · 截至 2026-12-22（北京） | `product` **736,189**；`product_name` **950,207**；市场 **18**（`COALESCE(country,region)` 口径） | 只读 `db/q.py` 现查，与 [docs/现状.md](现状.md) §2 一致；命令见下 |
+| 线上版本 | **v1.2.20** — 2026-12-23（日韩详情按 manifest 22 片懒加载 + 跨国对照按 `substance_id` 64 桶按需加载、停掉普通搜索/换国家/空闲整份 core 预取；搜索统计周报恢复；tag `v1.2.20` → `a66ad5e2f46` / Release `493324786`） | [`CHANGELOG.md`](../CHANGELOG.md) 第一节 `## v1.2.20 — 2026-12-23`；`reports/2026-12-23-v1220-release.md` |
+| 数据 · 截至 2026-12-23（北京） | `product` **736,189**；`product_name` **950,207**；市场 **18**（`COALESCE(country,region)` 口径）；本段写库 = 0 | 只读 `db/q.py` 现查，与 [docs/现状.md](现状.md) §2 一致；命令见下 |
 | ⛔ 首页冻结 | 保持 **v1.2.14 版式**；未经用户下一次明确要求，不得改首页实现、模板、CSS、JS、文案或首页 i18n | 用户 2026-12-17 定；[AGENTS.md](../AGENTS.md) §12、[队列顶部冻结 banner](谷段需求队列.md) |
-| 每日 00:30 自动开工 | **运行中（active）**：2026-12-22 00:30 北京自动开出本谷段会话；下次 **2026-12-23 00:30（北京）**（`schedule-1ef25825-b30a-4c13-8280-2d773b37bd07`） | 开工 `schedule_list` 现查：`status=active`、`scheduledAtLocal=2026-12-23T00:30:00+08:00` |
-| 构建 / 写库 / 发布 | **无在跑**；v1.2.19 已上线（2026-12-22 06:10 北京）：`verify_live` **61/0/0**、CI **15/0/0**、A/A′ 0、首屏 24 扫描 0 退化；本次 PUT **162,712**、12 月累计 **484,995 = 48.50%**；无 DB 写入 | `reports/2026-12-22-v1219-release.md`；Lead 独立 `verify_live --expect-version v1.2.19` 通过（exit 0 / 0 failures / 0 warnings） |
+| 每日 00:30 自动开工 | **运行中（active）**：2026-12-23 00:30 北京自动开出本轮会话；下次 **2026-12-24 00:30（北京）**（`schedule-1ef25825-b30a-4c13-8280-2d773b37bd07`） | 开工 `schedule_list` 现查：`status=active`、`scheduledAtLocal=2026-12-24T00:30:00+08:00` |
+| 构建 / 写库 / 发布 | **无在跑**；v1.2.20 已上线（2026-12-23 02:19 北京）：`verify_live` **61/0/0**（Lead 独立复核 61/0/0）、全量 CI **15/0/0**、A/A′ 0、A/B 197≤500、首屏 24 扫描 0 退化；本次 PUT **221**、12 月累计 **485,216 = 48.52%**；无 DB 写入。⚠️ 下版前处理 **INFRA-R2-1**（runtime 缺 botocore，本次 lang-root 经官方 helper 补 7 PUT） | `reports/2026-12-23-v1220-release.md`；Lead 独立 `verify_live --expect-version v1.2.20 --compare-dist` 通过（exit 0 / 0 failures / 0 warnings） |
 | 自有代码许可 | **MITNC-1.0（MIT + NO CLAUDE）**，SPDX `LicenseRef-MITNC-1.0`；仅覆盖自有代码，数据按来源逐个许可；非 OSI 开源 | [LICENSE](../LICENSE)；<https://github.com/the-shop/mitnc> |
-| 下一个入口 | 先看 [docs/谷段需求队列.md](谷段需求队列.md) 顶部；状态摘要看 [docs/现状.md](现状.md)；下一步建议 = ANTI-1 性能/索引 → ANTI-6/7 统计与防漂移（按 PLAIN-1 人话路线） | 待办唯一真相源；不复制待办 |
+| 下一个入口 | 先看 [docs/谷段需求队列.md](谷段需求队列.md) 顶部；状态摘要看 [docs/现状.md](现状.md)；下一步建议 = **INFRA-R2-1** 发布依赖/预检 → **ANTI-7** 防漂移 → NEXT-3/4/5 等（按 PLAIN-1 人话路线） | 待办唯一真相源；不复制待办 |
 | 需要用户拍板 | **ANTI-2** collision 公开口径；**LEGACY-1** 两条到期旧哈希最终删除；其余待批 / 待定只看 [队列顶部](谷段需求队列.md)。上海医保局申请已由用户 2026-12-22 告知已回复、不考虑 → **关闭，取消 12-24 节点** | [queued](谷段需求队列.md) · [跟进提醒](跟进提醒.md) |
 
 数据现查（`$py` 见 [AGENTS.md](../AGENTS.md) §2；均为只读 `db/q.py`）：
@@ -31,7 +31,7 @@
 
 | 任务 | 会话 / 工位 | 写作用域 | 开始（北京） | 状态 |
 |---|---|---|---|---|
-| 当前无在跑（2026-12-22 06:15 已收尾；今日工位交付完成，见 §6） | — | — | — | — |
+| 当前无在跑（2026-12-23 已收尾；今日工位交付完成，见 §6） | — | — | — | — |
 
 **硬规则**（摘自 [AGENTS.md](../AGENTS.md) §7 / §12 与 [docs/工作组与流程.md](工作组与流程.md) §三）：
 
@@ -53,7 +53,7 @@
 | 状态 | [docs/现状.md](现状.md)；[docs/每日开工卡.md](每日开工卡.md) §1 |
 | 版本（唯一来源） | [CHANGELOG.md](../CHANGELOG.md) 第一节 |
 | 流程 / 工位 | [docs/工作组与流程.md](工作组与流程.md) |
-| 交接 | `docs/交接-YYYYMMDD.md`（模式占位；当前最新：[docs/交接-20261222.md](交接-20261222.md)） |
+| 交接 | `docs/交接-YYYYMMDD.md`（模式占位；当前最新：[docs/交接-20261223.md](交接-20261223.md)） |
 | 证据 | [reports/](../reports/) |
 | 决策 | [docs/决策.md](决策.md) |
 | 手机指令 | [mobile/inbox.py](../mobile/inbox.py)（`inbox/commands.jsonl` 为运行时文件，首次有留言才生成，见 [inbox/README.md](../inbox/README.md)） |
@@ -89,6 +89,7 @@
 
 | 最近变更（倒序，最多 10 条） |
 |---|
+| 2026-12-23 — v1.2.20 上线（ANTI-1 日韩详情 22 分片 + 64 个 xmap 桶按需加载、普通搜索/换国家不拉整份 core；ANTI-6 搜索周报恢复）· 全量 CI 15/0/0 · verify 61/0/0 · 221 PUT / 12 月 485,216（48.52%）· A/B 197≤500 / HTML removed 0 / 长尾 0 · 首次 ui-sort 误报停手修测试后过 · lang-root botocore 异常补 7 PUT → INFRA-R2-1；tag v1.2.20 a66ad5e2f46 / Release 493324786 |
 | 2026-12-22 — 上海医保局申请关闭（用户：已回复、不考虑）；取消 12-24 节点，不据此入库/改口径 |
 | 2026-12-22 — v1.2.19 上线（NEXT-1B 数据证据卡 + NEXT-2b 首屏恢复 + 静态产品页资源路径修复）· 全量 CI 15/0/0 · verify 61/0/0 · 162,712 PUT / 12 月 48.50% · NEXT-6 审计 + NEXT-9 矩阵 + NL 到期复核 · PLAIN-1 人话公告/路线 · LIC-1 MITNC-1.0 · 到期旧哈希保留 LEGACY-1 |
 | 2026-12-20 — v1.2.18 上线（NEXT-2 v1 逐行命中依据；首屏 results items 退化接受 → NEXT-2b）· NEXT-1 审计 + NEXT-1A `data/source_evidence.json` · TOOL-1 `db/q.py` 只读 · 每日 00:30 任务恢复 |
