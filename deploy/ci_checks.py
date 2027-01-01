@@ -313,7 +313,9 @@ def check_trilingual(verbose: bool, jobs: int = 8) -> None:
     unknown = [f for f in fails if f not in ALLOWED_TRILINGUAL_FAILURES]
     detail = (f"{cases} 例通过 {passed}，跨国 {cross}，已知缺口 {len(fails)}："
               + ", ".join(f"{a}/{b}" for a, b in fails))
-    if unknown:
+    if cases - passed != len(fails) or proc.returncode != int(passed < cases):
+        record("FAIL", "trilingual", f"退出码 {proc.returncode}、汇总与失败明细不一致；" + detail)
+    elif unknown:
         record("FAIL", "trilingual", f"出现未登记的失败 {unknown}；" + detail)
     elif cases < TRILINGUAL_MIN_CASES or passed < TRILINGUAL_MIN_PASS:
         record("FAIL", "trilingual", f"低于基线（≥{TRILINGUAL_MIN_CASES} 例/≥{TRILINGUAL_MIN_PASS} 通过）；" + detail)
