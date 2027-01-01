@@ -217,7 +217,7 @@ function Test-FallbackPython([string]$Exe) {
     # Probe: must start AND import botocore (fix_fr_root.py's only third-party dep).
     $ErrorActionPreference = 'SilentlyContinue'   # function scope only; rest of script unaffected
     try {
-        $null = & $Exe -c 'import botocore' 2>$null
+        $null = & $Exe -c 'from botocore.auth import SigV4Auth; from botocore.awsrequest import AWSRequest; from botocore.credentials import Credentials' 2>$null
         return ($LASTEXITCODE -eq 0)
     } catch {
         return $false
@@ -497,6 +497,28 @@ if ($ShowAssetExcludes) {
     exit 0
 }
 
+function Assert-LangRootReady($Python, [string]$Directory, [string[]]$Languages) {
+    if (-not $Python) {
+        throw 'lang-root: no usable Python with botocore. Run python -m pip install -r deploy/requirements-r2.txt and set PYTHON to that interpreter.'
+    }
+    foreach ($lang in $Languages) {
+        $page = Join-Path $Directory "$lang/index.html"
+        if (-not (Test-Path -LiteralPath $page -PathType Leaf)) {
+            throw "lang-root: missing $page"
+        }
+    }
+}
+
+function Assert-LangRootResult([int]$Code) {
+    if ($Code -ne 0) { throw "lang-root: fix_fr_root.py exit $Code after sync; check remote state before retrying." }
+}
+
+# Validate before planning or uploading. CheckOnly never writes language roots.
+if (-not $CheckOnly) {
+    $fallbackPy = Resolve-FallbackPython
+    Assert-LangRootReady $fallbackPy $Dist $FallbackLangs
+}
+
 $dotenv = Read-DotEnv (Join-Path $Root '.env')
 $need = @('R2_ACCOUNT_ID', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY', 'R2_BUCKET')
 $missing = @($need | Where-Object { -not $dotenv[$_] })
@@ -772,29 +794,8 @@ try {
             Write-Host ("WARN: assets/ not found under {0}; Cache-Control pass skipped" -f $Dist)
         }
 
-        # TEMPORARY FIX (approved 2026-11-13; generalised to a language list 2026-11-18):
-        # Cloudflare Transform Rules currently only cover /, /zh/, /es/, /zh-hant/ - NOT
-        # /fr/ and NOT /ko/ - so https://drugcrossref.com/fr/ and /ko/ 404 while
-        # /fr/index.html and /ko/index.html are fine. We PUT <lang>/index.html as object
-        # key "<lang>/" for every language in $FallbackLangs to work around it.
-        # Those keys are not part of site/dist, so every sync deletes them -> replay after
-        # each sync. FINAL FIX: add Transform Rules for each language (/fr/, /ko/, ...);
-        # then drop this. A failure here only warns (upload success still exits 0), but the
-        # language root 404s until fixed, and verify_live.py gates every LANG_ROOT
-        # (incl. /fr/ and /ko/) - so a release cannot pass silently with a broken root.
-        try {
-            $fallbackPy = Resolve-FallbackPython
-            if ($fallbackPy) {
-                & $fallbackPy.Exe (Join-Path $PSScriptRoot 'fix_fr_root.py') --dist $Dist --langs ($FallbackLangs -join ',')
-                if ($LASTEXITCODE -ne 0) {
-                    Write-Host ("WARN: language-root fallback object(s) NOT written for {0} (fix_fr_root.py exit {1}, python={2}); https://drugcrossref.com/<lang>/ will 404 until the Transform Rule is added in Cloudflare." -f ($FallbackLangs -join ', '), $LASTEXITCODE, $fallbackPy.Exe)
-                }
-            } else {
-                Write-Host ("WARN: language-root fallback NOT written for {0} (no usable python: tried `$env:PYTHON, python, py, runtime path; all missing or lacking botocore); those roots will 404 until the Transform Rules are added in Cloudflare." -f ($FallbackLangs -join ', '))
-            }
-        } catch {
-            Write-Host ("WARN: language-root fallback not executed ({0}); {1} may 404 until the Transform Rules are added in Cloudflare." -f $_.Exception.Message, ($FallbackLangs -join ', '))
-        }
+        & $fallbackPy.Exe (Join-Path $PSScriptRoot 'fix_fr_root.py') --dist $Dist --langs ($FallbackLangs -join ',')
+        Assert-LangRootResult $LASTEXITCODE
     }
     Write-Host 'OK'
     exit 0
