@@ -16,7 +16,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", type=Path, default=DEFAULT_DB)
     args = ap.parse_args()
-    db = sqlite3.connect(args.db)
+    db = sqlite3.connect(args.db.resolve().as_uri() + "?mode=ro", uri=True)
     print(f"== db: {args.db} ==")
     print("== coverage ==")
     for row in db.execute("SELECT * FROM coverage"):
